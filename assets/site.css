@@ -20,11 +20,11 @@ html[data-font="cormorant"]{--display:'Cormorant Garamond',Georgia,serif;--displ
   --hero-veil:rgba(15,14,13,.38);
 }
 [data-theme="salong"]{
-  /* Oxblood from the current karpati-violins.com header, Old Town green from the workshop door and shutters, cream from the brand */
-  --base-bg:#F4EDE0; --base-fg:#1C1A18; --base-muted:#4A4236; --base-accent:#8E2A1E; --base-line:#CFC3AE;
+  /* Black base like Nocturne. Oxblood from the current karpati-violins.com header and Old Town green from the workshop door carry the feature sections; cream for the repair section */
+  --base-bg:#1C1A18; --base-fg:#F4EDE0; --base-muted:#B8AC97; --base-accent:#E0A07C; --base-line:#3A342C;
   --red-bg:#4A1014;  --red-fg:#F4EDE0;  --red-muted:#E6CFC4;  --red-accent:#F0B48E;  --red-line:#6E2A2C;
   --green-bg:#24342A;--green-fg:#F4EDE0;--green-muted:#CFD6C8;--green-accent:#E9C38F;--green-line:#3E5044;
-  --light-bg:#EAE0CF;--light-fg:#1C1A18;--light-muted:#4A4236;--light-accent:#8E2A1E;--light-line:#C2B49B;
+  --light-bg:#F4EDE0;--light-fg:#1C1A18;--light-muted:#4A4236;--light-accent:#8E2A1E;--light-line:#C2B49B;
   --hero-veil:rgba(58,10,12,.42);
 }
 .tone-base{--bg:var(--base-bg);--fg:var(--base-fg);--muted:var(--base-muted);--accent:var(--base-accent);--line:var(--base-line)}
