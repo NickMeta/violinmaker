@@ -1,9 +1,10 @@
 # Karpati Violins — Website 2.0 (preview)
 
-Static preview of the new karpati-violins.com home page in three versions:
+Static preview of the new karpati-violins.com home page in four versions:
 
 - `/nocturne/` — Option B: black, cream, lacquer accent (preferred direction)
 - `/salong/` — Option B with black base, oxblood (from the current site) and Old Town green sections
+- `/verde/` — British green, Libre Caslon + Cinzel, large crest, image-led with dense craft details and Cremonese-style sketches
 - `/bottega/` — classic luthier catalogue: parchment, Garamond, plates, catalogue list, lineage, outline drawing
 
 Nocturne and Salong have a preview panel (bottom right) to switch display font: Bodoni Moda, Libre Caslon Display, Gloock, Cormorant Garamond.
