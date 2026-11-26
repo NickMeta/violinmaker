@@ -6,7 +6,7 @@ Static preview of the new karpati-violins.com home page in three versions:
 - `/atelier/` — built directly on the Brand Identity Kit 2026: papper/ebenholts/fiollack, Cormorant Garamond + Inter, the kit's f-hole mark and rule
 - `/verde/` — British green, Libre Caslon + Cinzel, large crest, image-led with dense craft details and Cremonese-style sketches
 
-Nocturne has a preview panel (bottom right) to switch display font: Bodoni Moda, Libre Caslon Display, Gloock, Cormorant Garamond.
+All versions use the Brand Identity Kit typography (Cormorant Garamond + Inter), the kit's f-hole mark and rule. Colours differ per version.
 
 **This is a preview, not the live site.** Every page carries `noindex` and `robots.txt` blocks crawling, so it cannot compete with karpati-violins.com in Google. Remove both, and the preview panel, only when the site goes live on the real domain.
 
