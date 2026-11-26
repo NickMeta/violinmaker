@@ -1,0 +1,169 @@
+/* Karpati Violins — Atelier: built directly on the Brand Identity Kit 2026 (project folder "Karpati Violins").
+   Kit tokens are marked KIT. Tokens the kit lacks but the web needs are marked ADDED — see README / analysis. */
+:root{
+  /* KIT */
+  --papper:#F4EDE0;      /* ground, 70 % */
+  --ebenholts:#1C1A18;   /* text and dark sections, 20 % */
+  --fiollack:#A8532C;    /* accent: mark, rules, buttons, 3 % */
+  --mork-lack:#6E2F17;   /* links and accent-coloured text on paper (8.7:1) */
+  --varm-gra:#7A6E5D;    /* captions ≥19 px or bold only (4.3:1) */
+  --varm-gra-text:#6A5F50; /* small text (5.4:1) */
+  --hyvelspan:#EDE3D2;   /* section surfaces */
+  --linje:#DED2BC;       /* hairlines */
+  --brod:#3C352C;        /* body text tone used in the kit's hero */
+  --lack-hover:#93401F;  /* button hover, from the kit's start-page draft */
+  /* ADDED — the kit has no colours for small text on ebenholts */
+  --lack-ljus:#C9895F;   /* accent on ebenholts (6.0:1); fiollack is only 3.3:1 there */
+  --gra-ljus:#B8AC97;    /* muted text on ebenholts (7.8:1); varm grå is only 3.5:1 */
+  --serif:'Cormorant Garamond','EB Garamond',Georgia,serif;
+  --sans:Inter,system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--papper);color:var(--ebenholts);font:300 17px/1.7 var(--sans);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:var(--mork-lack);text-decoration:none}
+a:hover{color:var(--lack-hover)}
+:focus-visible{outline:2px solid var(--fiollack);outline-offset:3px}
+::selection{background:#E8D3C4}
+p{max-width:62ch;text-wrap:pretty}
+.wrap{max-width:1280px;margin:0 auto;padding:0 clamp(22px,5vw,80px)}
+.over{font:500 11px/1.4 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--varm-gra-text)}
+.over.lack{color:var(--fiollack)}
+h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;line-height:1.12;text-wrap:balance}
+h1{font-weight:300;font-size:clamp(44px,5.4vw,80px);line-height:1.04;letter-spacing:-.012em}
+h2{font-size:clamp(32px,3.4vw,44px)}
+h3{font:500 19px/1.45 var(--sans);letter-spacing:.02em}
+.cap{font:400 13px/1.55 var(--sans);letter-spacing:.03em;color:var(--varm-gra-text);margin-top:12px}
+
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 30px;font:500 12.5px var(--sans);letter-spacing:.13em;text-transform:uppercase;background:var(--fiollack);color:var(--papper);transition:background .25s}
+.btn:hover{background:var(--lack-hover);color:var(--papper)}
+.link{display:inline-flex;align-items:center;min-height:48px;font:500 12.5px var(--sans);letter-spacing:.13em;text-transform:uppercase;color:var(--ebenholts);border-bottom:1px solid currentColor}
+.link:hover{color:var(--mork-lack)}
+
+/* Mark and the f-hole rule (from the kit's fh-mark.js) */
+.mark{display:block;color:currentColor}
+.rule{display:flex;align-items:center;gap:14px;width:100%;color:var(--fiollack)}
+.rule span{flex:1;height:1px;background:currentColor;opacity:.4}
+.rule svg{flex:none;transform:rotate(90deg)}
+.rule.muted{color:var(--varm-gra)}
+
+/* Header */
+header.top{border-bottom:1px solid #E4D9C4}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:84px}
+.lockup{display:flex;align-items:center;gap:16px;color:var(--ebenholts)}
+.lockup .word{font:500 17px var(--serif);letter-spacing:.28em;text-transform:uppercase;margin-right:-.28em}
+header nav{display:flex;gap:32px;align-items:center}
+header nav a{font:400 12.5px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ebenholts)}
+header nav a:hover{color:var(--mork-lack)}
+header nav .lang{color:var(--varm-gra-text)}
+
+/* Hero — the kit's split layout */
+.hero{display:grid;grid-template-columns:1.05fr 1fr;min-height:min(88vh,860px)}
+.hero .txt{display:flex;flex-direction:column;justify-content:center;gap:28px;padding:clamp(72px,9vw,128px) clamp(22px,5vw,88px)}
+.hero p{margin:0;font-size:17px;color:var(--brod);max-width:48ch}
+.hero .ctas{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.hero figure{margin:0;position:relative}
+.hero figure img{width:100%;height:100%;object-fit:cover}
+.rating{display:flex;align-items:baseline;gap:12px;font-size:14px;color:var(--varm-gra-text)}
+.rating b{font:400 28px var(--serif);color:var(--ebenholts)}
+.rating .s{color:var(--fiollack);letter-spacing:.1em}
+
+.sec{padding:clamp(88px,10vw,128px) 0}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;margin-bottom:48px}
+.head>div{display:flex;flex-direction:column;gap:12px}
+.head p{margin:0;color:var(--brod);max-width:46ch}
+
+/* Reviews */
+.reviews{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px}
+.reviews figure{margin:0;border-top:1px solid var(--linje);padding-top:22px}
+.reviews blockquote{margin:0 0 14px;font:italic 400 23px/1.4 var(--serif)}
+.reviews figcaption{font-size:13px;letter-spacing:.03em;color:var(--varm-gra-text)}
+
+/* Instruments */
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.card img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.card h3{margin-top:18px}
+.card p{margin:6px 0 0;font-size:15.5px;color:var(--brod)}
+.card .more{display:inline-block;margin-top:10px;font:500 12px var(--sans);letter-spacing:.12em;text-transform:uppercase}
+.terms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:64px}
+.terms div{border-top:1px solid var(--linje);padding-top:20px}
+.terms .n{font:300 52px/1 var(--serif);color:var(--ebenholts)}
+.terms p{margin:10px 0 0;font-size:15.5px;color:var(--brod)}
+
+/* Dark sections (ebenholts) */
+.dark{background:var(--ebenholts);color:var(--papper)}
+.dark .over{color:var(--gra-ljus)}
+.dark .over.lack{color:var(--lack-ljus)}
+.dark a{color:var(--lack-ljus)}
+.dark .cap{color:var(--gra-ljus)}
+.dark .rule{color:var(--lack-ljus)}
+.quote{text-align:center}
+.quote blockquote{margin:36px auto 0;max-width:24ch;font:italic 300 clamp(34px,4vw,56px)/1.2 var(--serif)}
+.quote footer{margin-top:24px}
+
+/* Method on hyvelspån */
+.spån{background:var(--hyvelspan)}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(40px,6vw,88px);align-items:start}
+.g2 figure{margin:0}
+.g2 figure img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.spec{width:100%;border-collapse:collapse;margin-top:28px;font-size:15px}
+.spec th,.spec td{text-align:left;vertical-align:baseline;padding:12px 0;border-top:1px solid var(--linje);font-weight:300}
+.spec tr:last-child th,.spec tr:last-child td{border-bottom:1px solid var(--linje)}
+.spec th{width:38%;font:500 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--varm-gra-text)}
+
+/* Repair */
+.honest{font:300 clamp(32px,3.6vw,48px)/1.18 var(--serif);margin:0;max-width:none}
+.price{width:100%;border-collapse:collapse;font-size:15.5px;margin-top:8px}
+.price th,.price td{padding:15px 0;border-top:1px solid var(--linje);text-align:left;font-weight:300}
+.price tr:last-child th,.price tr:last-child td{border-bottom:1px solid var(--linje)}
+.price td.p{text-align:right;font:400 22px var(--serif);white-space:nowrap}
+.price td.t{color:var(--varm-gra-text);font-size:14px}
+
+/* Maker timeline */
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;padding:16px 0;border-top:1px solid var(--linje)}
+.tl li:last-child{border-bottom:1px solid var(--linje)}
+.tl b{font:400 24px/1.2 var(--serif)}
+
+/* FAQ */
+.faq details{border-top:1px solid var(--linje);padding:20px 0}
+.faq details:last-child{border-bottom:1px solid var(--linje)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;font:400 24px var(--serif)}
+.faq summary::after{content:"+";color:var(--fiollack)}
+.faq details[open] summary::after{content:"–"}
+.faq p{margin:10px 0 0;color:var(--brod)}
+
+/* Visit */
+.visit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.visit figure{margin:0}
+.visit img{width:100%;height:100%;min-height:560px;object-fit:cover;object-position:50% 40%}
+.visit .txt{padding:clamp(56px,7vw,104px) clamp(22px,5vw,80px);display:flex;flex-direction:column;gap:22px;justify-content:center}
+.visit address{font-style:normal;font-size:17px;line-height:1.8}
+.visit .btn{background:var(--papper);color:var(--ebenholts)}
+.visit .btn:hover{background:var(--lack-ljus);color:var(--ebenholts)}
+
+footer.site{background:var(--ebenholts);color:var(--gra-ljus);padding:28px 0 44px;font-size:13px}
+footer.site .row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:28px}
+footer.site a{color:var(--gra-ljus)}
+footer.site a:hover{color:var(--papper)}
+
+@media (prefers-reduced-motion:no-preference){
+  .reveal{opacity:0;transform:translateY(16px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+}
+@media (max-width:900px){
+  header nav a:not(.lang){display:none}
+  .hero,.g2,.visit{grid-template-columns:minmax(0,1fr)}
+  .hero figure{min-height:360px;order:-1}
+  .g3,.terms,.reviews{grid-template-columns:minmax(0,1fr);gap:36px}
+  .visit img{min-height:380px}
+  .tl li{grid-template-columns:96px minmax(0,1fr)}
+}
+
+/* Preview switcher (remove before launch) */
+.pv{position:fixed;right:16px;bottom:16px;z-index:50;background:#F4EDE0;color:#1C1A18;border:1px solid #C2B49B;border-radius:14px;padding:12px 14px;font:500 12px/1.3 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.18);display:flex;flex-direction:column;gap:8px;max-width:calc(100vw - 32px)}
+.pv b{font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:10px;color:#4A4236}
+.pv .row{display:flex;gap:6px;flex-wrap:wrap}
+.pv a{font:inherit;border:1px solid #C2B49B;color:#1C1A18;border-radius:999px;padding:7px 11px;text-decoration:none}
+.pv a[aria-current="page"]{background:#1C1A18;color:#F4EDE0;border-color:#1C1A18}

@@ -1,8 +1,9 @@
 # Karpati Violins — Website 2.0 (preview)
 
-Static preview of the new karpati-violins.com home page in two versions:
+Static preview of the new karpati-violins.com home page in three versions:
 
 - `/nocturne/` — Option B: black, cream, lacquer accent (preferred direction)
+- `/atelier/` — built directly on the Brand Identity Kit 2026: papper/ebenholts/fiollack, Cormorant Garamond + Inter, the kit's f-hole mark and rule
 - `/verde/` — British green, Libre Caslon + Cinzel, large crest, image-led with dense craft details and Cremonese-style sketches
 
 Nocturne has a preview panel (bottom right) to switch display font: Bodoni Moda, Libre Caslon Display, Gloock, Cormorant Garamond.
@@ -17,6 +18,8 @@ assets/site.css     shared styles; themes map four section tones (base, red, gre
 assets/site.js      reveal-on-scroll + preview font switcher
 verde/index.html    Verde version
 assets/verde.css    styles for Verde
+atelier/index.html  Atelier version
+assets/atelier.css  styles for Atelier (kit tokens + two added dark-section tokens)
 assets/img/         placeholder images captured from the Wix draft (replace with originals)
 ```
 
