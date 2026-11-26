@@ -74,6 +74,7 @@ p{max-width:58ch}
 .sketches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 .sketches figure{margin:0;border:1px solid #C9B894;padding:28px 28px 18px;background:#F4ECDC}
 .sketch{width:100%;height:auto;color:#3B2A1C;--paper:#F4ECDC}
+.sketches img{width:100%;aspect-ratio:3/4;object-fit:contain;mix-blend-mode:multiply}
 .sketches figcaption{font-family:var(--display);font-size:18px;font-style:italic;color:#5A4A38;font-size:16px;margin-top:12px;text-align:center}
 
 /* Tiles */
