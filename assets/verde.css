@@ -46,20 +46,20 @@ button.btn{background:transparent;cursor:pointer}
 .hero-txt h1{font-weight:300;font-size:clamp(38px,4.4vw,60px);max-width:20ch;margin:0 auto 20px}
 .hero-txt p{margin:0 auto 34px;color:var(--muted);font-size:20px}
 
-/* Background film behind header, crest and hero text */
-.vhero{position:relative;overflow:hidden;min-height:min(100svh,940px);display:flex;flex-direction:column;background:var(--green-deep)}
+/* Hero: still from the film, violin kept small and clear of the text */
+.vhero{position:relative;overflow:hidden;min-height:max(min(100svh,960px),760px);display:flex;flex-direction:column;background:#050507}
 .vhero>.wrap{position:relative;z-index:1;width:100%}
-.vhero>.wrap:last-of-type{flex:1;display:flex;flex-direction:column;justify-content:space-between}
-.vhero-film{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
-/* No overlay: text sits straight on the film. Hero text to the right so the violin stays clear */
-.vhero{background:#050505}
-.vhero .crest{padding-top:28px;padding-bottom:0}
-.hero-side{margin-left:auto;width:min(34%,440px);padding:24px 0 96px}
+.vhero>.wrap:last-of-type{flex:1;display:flex;flex-direction:column}
+.vhero-still{position:absolute;left:50%;bottom:0;height:64%;width:auto;max-width:none;transform:translateX(-50%);z-index:0;
+  -webkit-mask-image:radial-gradient(ellipse 50% 55% at 50% 55%,#000 60%,transparent 100%);mask-image:radial-gradient(ellipse 50% 55% at 50% 55%,#000 60%,transparent 100%)}
+.vhero .crest{padding:8px 0 0}
+.vhero .crest svg{width:84px;height:84px}
+.vhero .crest .word{font-size:clamp(22px,2.2vw,30px);margin-top:18px}
+.vhero .crest .est{margin-top:10px}
+.hero-side{margin:auto 0 0 auto;width:min(36%,470px);padding:0 0 clamp(56px,9vh,110px)}
 .hero-side .hero-txt{text-align:left;padding:0}
-.hero-side .hero-txt h1{margin:0 0 18px;max-width:none;font-size:clamp(34px,3.4vw,52px)}
-.hero-side .hero-txt p{margin:0 0 30px;font-size:18px;text-shadow:0 1px 12px rgba(0,0,0,.6)}
-.vhero .hero-txt p{color:#D9DFD3}
-@media (prefers-reduced-motion:reduce){.vhero-film{display:none}.vhero{background:#050505 url(video/hero-verde-poster.jpg) center/cover}}
+.hero-side .hero-txt h1{margin:0 0 18px;max-width:none;font-size:clamp(32px,3vw,46px)}
+.hero-side .hero-txt p{margin:0 0 30px;font-size:17px;color:#D9DFD3}
 
 /* Image triptych and mosaic */
 .trip{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:6px}
@@ -123,8 +123,8 @@ footer a{color:var(--muted)}
   .reveal.in{opacity:1;transform:none}
 }
 @media (max-width:900px){
-  .hero-side{width:100%;margin:0;padding:48px 0 64px;position:relative}
-  .vhero::after{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(transparent 35%,rgba(5,5,5,.85) 75%)}
+  .vhero-still{position:relative;left:auto;transform:none;height:auto;width:100%;order:2;margin:8px 0 0}
+  .hero-side{width:100%;margin:0;padding:24px 0 56px}
   .wrap{padding:0 22px}
   .bar nav{display:none}
   .trip{grid-template-columns:1fr 1fr}.trip img:first-child{grid-column:span 2}
