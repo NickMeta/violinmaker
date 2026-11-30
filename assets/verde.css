@@ -22,6 +22,7 @@ p{max-width:58ch}
 .display{font-family:var(--display);font-weight:400;line-height:1.08;margin:0}
 .muted{color:var(--muted)}
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 28px;font:500 12.5px var(--roman);letter-spacing:.13em;text-transform:uppercase;text-decoration:none;border:1px solid var(--brass);color:var(--cream);transition:background .3s,color .3s}
+button.btn{background:transparent;cursor:pointer}
 .btn:hover{background:var(--brass);color:var(--green-deep)}
 .btn.solid{background:var(--brass);color:var(--green-deep)}
 .btn.solid:hover{background:var(--cream);border-color:var(--cream)}
@@ -44,6 +45,15 @@ p{max-width:58ch}
 .hero-txt{text-align:center;padding-bottom:72px}
 .hero-txt h1{font-weight:300;font-size:clamp(38px,4.4vw,60px);max-width:20ch;margin:0 auto 20px}
 .hero-txt p{margin:0 auto 34px;color:var(--muted);font-size:20px}
+
+/* Background film behind header, crest and hero text */
+.vhero{position:relative;overflow:hidden;min-height:min(100svh,940px);display:flex;flex-direction:column;background:var(--green-deep)}
+.vhero>.wrap{position:relative;z-index:1;width:100%}
+.vhero>.wrap:last-of-type{flex:1;display:flex;flex-direction:column;justify-content:center}
+.vhero-film{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.vhero::after{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(rgba(8,28,20,.72),rgba(8,28,20,.55) 45%,rgba(14,42,31,.92))}
+.vhero .hero-txt p{color:#D9DFD3}
+@media (prefers-reduced-motion:reduce){.vhero-film{display:none}.vhero{background:var(--green-deep) url(img/hero-violin.jpg) center/cover}}
 
 /* Image triptych and mosaic */
 .trip{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:6px}

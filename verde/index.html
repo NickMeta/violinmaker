@@ -35,6 +35,11 @@
 <symbol id="fh-ring" viewBox="-102 -102 204 204"><circle r="98" fill="none" stroke="currentColor" stroke-width="4"/><g transform="scale(0.8)"><use href="#fh" fill="currentColor"/><use href="#fh" fill="currentColor" transform="rotate(180)"/></g></symbol>
 </defs></svg>
 
+<section class="vhero" aria-label="Karpati Violins">
+<video class="vhero-film" autoplay muted loop playsinline preload="metadata" poster="../assets/img/hero-violin.jpg" aria-hidden="true">
+<source src="../assets/video/hero-verde.webm" type="video/webm">
+<source src="../assets/video/hero-verde.mp4" type="video/mp4">
+</video>
 <header class="wrap">
 <div class="bar">
 <nav aria-label="Main"><a href="#workshop">Workshop</a><a href="#instruments">Instruments</a><a href="#repair">Repair</a><a href="#maker">The maker</a></nav>
@@ -42,8 +47,7 @@
 </div>
 </header>
 
-<main id="top">
-<div class="wrap">
+<div class="wrap" id="top">
 <a class="crest" href="#top" aria-label="Karpati Violins, home">
 <svg aria-hidden="true"><use href="#fh-ring"/></svg>
 <span class="word">Karpati Violins</span>
@@ -53,10 +57,13 @@
 <div class="hero-txt">
 <h1 class="display">Violins, violas and cellos, made in Stockholm’s Old Town</h1>
 <p>Around fifteen instruments a year, after Guarneri, Stradivari and Matteo Goffriller.</p>
-<div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap"><a class="btn solid" href="#instruments">View instruments</a><a class="btn" href="#film">Watch the film</a></div>
+<div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap"><a class="btn solid" href="#instruments">View instruments</a><button class="btn" type="button" id="film-toggle" aria-pressed="false">Pause film</button></div>
 </div>
 </div>
 
+</section>
+
+<main>
 <div class="trip" aria-label="From the workshop">
 <img src="../assets/img/d-fholes.jpg" alt="F-holes and ribs of violins hanging in the workshop">
 <img src="../assets/img/mikael-portrait.jpg" alt="Mikael Karpati in his workshop, holding a violin" style="object-position:50% 30%">
