@@ -130,8 +130,12 @@ footer a{color:var(--muted)}
   .vhero .bar nav{display:none}
   .vhero .crest{justify-self:start;flex-direction:row;gap:12px}
   .vhero .crest svg{width:40px;height:40px}
-  .vhero .crest .word{margin:0;font-size:14px}
-  .vhero-still{position:relative;left:auto;top:auto;transform:none;height:auto;width:100%;margin:0}
+  .vhero .crest .word{margin:0;font-size:14px;letter-spacing:.18em;white-space:nowrap}
+  .bar-right{gap:14px}
+  .bar-right .btn{display:none}
+  .vhero-still{position:relative;left:auto;top:auto;transform:none;height:auto;width:100%;margin:0;order:1}
+  .vhero>header.wrap{order:0}
+  .vhero-body{order:2}
   .vhero-body{display:block}
   .hero-side{width:100%;padding:8px 0 56px}
   .wrap{padding:0 22px}
