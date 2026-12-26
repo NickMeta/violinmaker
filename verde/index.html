@@ -7,15 +7,10 @@
 <meta name="description" content="Mikael Karpati builds around fifteen instruments a year in Stockholm's Old Town, after Guarneri, Stradivari and Goffriller. Older master instruments, French bows, repairs. Try before you buy.">
 <!-- PREVIEW BUILD: keep out of search until launch on karpati-violins.com -->
 <meta name="robots" content="noindex, nofollow">
-<link rel="alternate" hreflang="en" href="https://www.karpati-violins.com/">
-<link rel="alternate" hreflang="sv" href="https://www.karpati-violins.com/sv/">
-<link rel="alternate" hreflang="x-default" href="https://www.karpati-violins.com/">
 <meta name="theme-color" content="#0E2A1F">
 <link rel="icon" href="../assets/favicon-kit.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&amp;family=Inter:wght@300;400;500&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/verde.css?v=20261224">
+<link rel="preload" href="../assets/fonts/im-fell-english-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/verde.css?v=20261226">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
 {"@type":["MusicStore","LocalBusiness"],"@id":"https://www.karpati-violins.com/#business","name":"Karpati Violins","legalName":"Karpati Violins AB","alternateName":["Karpaty Violins","Karpati Violin AB"],"description":"Violin maker in Stockholm's Old Town. New violins, violas and cellos, older master instruments, French master bows, repair and restoration.","url":"https://www.karpati-violins.com/","telephone":"+46730203806","email":"mikael@karpaty.se","address":{"@type":"PostalAddress","streetAddress":"Bollhusgränd 3C","postalCode":"111 31","addressLocality":"Stockholm","addressCountry":"SE"},"geo":{"@type":"GeoCoordinates","latitude":59.3255355,"longitude":18.0734393},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"09:00","closes":"17:00"}],"foundingDate":"2002","founder":{"@id":"https://www.karpati-violins.com/#mikael"},"sameAs":["https://www.instagram.com/karpati_violins/","https://www.facebook.com/karpativiolins"],"hasOfferCatalog":{"@type":"OfferCatalog","name":"Repairs","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Bow rehair, including cleaning"},"price":"1300","priceCurrency":"SEK"},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Standard violin service"},"priceSpecification":{"@type":"PriceSpecification","minPrice":"1500","maxPrice":"6000","priceCurrency":"SEK"}}]}},
@@ -35,132 +30,131 @@
 <symbol id="fh-ring" viewBox="-102 -102 204 204"><circle r="98" fill="none" stroke="currentColor" stroke-width="4"/><g transform="scale(0.8)"><use href="#fh" fill="currentColor"/><use href="#fh" fill="currentColor" transform="rotate(180)"/></g></symbol>
 </defs></svg>
 
-<section class="vhero" aria-label="Karpati Violins">
-<img class="vhero-still" src="../assets/video/hero-verde-poster.jpg" alt="A violin standing on a wooden block against a dark background">
-<header class="wrap">
-<div class="bar">
+<section class="hero" id="top">
+<video src="../assets/video/verde-hero.mp4" poster="../assets/video/verde-hero.jpg" autoplay muted loop playsinline preload="auto" aria-label="A violin on the workbench, with a row of violins hanging behind it"></video>
+<header class="bar">
 <nav aria-label="Main"><a href="#workshop">Workshop</a><a href="#instruments">Instruments</a><a href="#repair">Repair</a><a href="#maker">The maker</a></nav>
-<a class="crest" href="#top" aria-label="Karpati Violins, home">
-<svg aria-hidden="true"><use href="#fh-ring"/></svg>
-<span class="word">Karpati Violins</span>
-</a>
-<div class="bar-right"><a href="#sv">EN · SV</a><a class="btn" href="#visit">Book a visit</a></div>
-</div>
+<a class="crest" href="#top" aria-label="Karpati Violins, home"><svg aria-hidden="true"><use href="#fh-ring"/></svg><span>KARPATI VIOLINS</span></a>
+<a class="tel" href="tel:+46730203806">+46 73-020 38 06</a>
 </header>
-
-<div class="wrap vhero-body" id="top">
-<div class="hero-side">
-<div style="max-width:420px;margin:0 0 36px"><div class="rule " aria-hidden="true"><span></span><svg width="18" height="18" aria-hidden="true"><use href="#fh-pair"/></svg><span></span><svg width="18" height="18" aria-hidden="true"><use href="#fh-pair"/></svg><span></span><svg width="18" height="18" aria-hidden="true"><use href="#fh-pair"/></svg><span></span></div></div>
 <div class="hero-txt">
-<p class="label" style="margin:0 0 14px;font-size:11px">Gamla stan · Stockholm · since 2002</p>
-<h1 class="display">Violins, violas and cellos, made in Stockholm’s Old Town</h1>
+<h1>Violins, violas and cellos, made in Stockholm’s Old Town</h1>
 <p>Around fifteen instruments a year, after Guarneri, Stradivari and Matteo Goffriller.</p>
-<div style="display:flex;gap:14px;flex-wrap:wrap"><a class="btn solid" href="#instruments">View instruments</a><a class="btn" href="#visit">Visit the workshop</a></div>
+<div><a class="btn" href="#visit">Visit the workshop</a></div>
 </div>
-</div>
-</div>
-
 </section>
 
 <main>
-<div class="trip" aria-label="From the workshop">
-<img src="../assets/img/d-fholes.jpg" alt="F-holes and ribs of violins hanging in the workshop">
-<img src="../assets/img/mikael-portrait.jpg" alt="Mikael Karpati in his workshop, holding a violin" style="object-position:50% 30%">
-<img src="../assets/img/d-violin.jpg" alt="A finished violin standing on a wooden block">
+<div class="wrap trip">
+<img src="../assets/img/v-front.jpg" alt="Front of a violin on the workbench" loading="lazy">
+<img src="../assets/img/v-mikael-violin.jpg" alt="Mikael Karpati outside the workshop, looking down at a violin in his hands" loading="lazy" style="object-position:50% 30%">
+<img src="../assets/img/v-scroll.jpg" alt="Scroll and pegs of a violin seen from behind" loading="lazy" style="object-position:50% 60%">
 </div>
 
-<section class="wrap" style="padding-top:64px" aria-labelledby="rev-h">
-<h2 id="rev-h" class="label" style="margin:0 0 18px">From Google reviews</h2>
-<div class="rev reveal">
-<div><div class="score">5.0</div><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><div class="muted" style="font-size:15px;margin-top:6px">39 reviews<br><a href="https://www.google.com/maps/search/?api=1&amp;query=Karpati+Violins+Bollhusgr%C3%A4nd+3C+Stockholm">Read all</a></div></div>
-<figure><blockquote>“A new made viola that sounds and feels like an old italian.”</blockquote><figcaption>Ron Evans · viola</figcaption></figure>
-<figure><blockquote>“The most detailed, perfectly made and with extra care.”</blockquote><figcaption>Daniel Wikslund · bow rehair</figcaption></figure>
-<figure><blockquote>“Repaired with great skill and compassion.”</blockquote><figcaption>Jan Huggare · restoration</figcaption></figure>
+<section class="sec" id="reviews" aria-label="Google reviews">
+<svg class="bg" aria-hidden="true" style="left:-170px;top:56px;width:700px;height:700px;opacity:.055"><use href="#fh-pair"/></svg>
+<div class="wrap rev">
+<blockquote class="lead">“If you are looking for a new made viola that sounds and feels like an old italian? This is the place. I’m so happy with my Karpati viola, made after Matteo Gofriller 1712.”</blockquote>
+<div class="stack">
+<blockquote>“I have had my bow rehaired at many ateliers and I must say this is the most detailed, perfectly made and with extra care.”</blockquote>
+<blockquote>“Crack in my Italian violin was repaired with great skill and compassion and interst to preserve the originality of the instrument.”</blockquote>
+<p>5.0 on Google from 39 reviews. <a href="https://g.page/r/CVMdoNw9KTB7EBM/review">Read or write one</a></p>
+</div>
 </div>
 </section>
 
-<section class="sec" id="workshop">
+<section class="sec" id="workshop" style="background:var(--green-2)">
+<img class="bg" src="../assets/img/line-outline.webp" alt="" loading="lazy" style="left:-330px;top:-60px;height:1180px;transform:rotate(-24deg);opacity:.16">
+<div class="wrap shop">
+<div class="stack">
+<h2>The workshop</h2>
+<p>Spruce from the Alps, maple from Bosnia and Transylvania. The wood is between fifty and a hundred and fifty years old.</p>
+<p>Mikael makes most of his varnish himself, from cold-pressed linseed oil and natural tree resins.</p>
+</div>
+<div class="mosaic">
+<img src="../assets/img/v-top-shavings.jpg" alt="Unvarnished instrument on the workbench with chisels and shavings" loading="lazy" class="w2 h2">
+<img src="../assets/img/v-scrolls.jpg" alt="Unvarnished necks and scrolls on a shelf" loading="lazy">
+<img src="../assets/img/v-bridge-bench.jpg" alt="Bridge lying on the workbench" loading="lazy">
+<img src="../assets/img/v-tools.jpg" alt="Rib mould, knives and files on the tool wall" loading="lazy">
+<img src="../assets/img/v-planes.jpg" alt="Small planes in front of an old violin body" loading="lazy">
+<img src="../assets/img/v-back.jpg" alt="Back of a violin on the workbench" loading="lazy" style="object-position:50% 45%">
+</div>
+</div>
+</section>
+
+<section class="sec draw" id="drawings">
+<img class="bg" src="../assets/img/line-fholes.webp" alt="" loading="lazy" style="right:-260px;bottom:-150px;width:1180px;height:auto;opacity:.18">
 <div class="wrap">
-<div class="intro reveal"><h2 class="display">The workshop</h2><p class="muted" style="margin:0">Wood at least fifty years old. Varnish made at the bench.</p></div>
-<div class="mosaic reveal">
-<figure class="w2 h2"><img src="../assets/img/d-plane.jpg" alt="A block plane and shavings on a spruce top" loading="lazy"><figcaption>Spruce top</figcaption></figure>
-<figure><img src="../assets/img/d-varnish.jpg" alt="Jars of amber varnish on the bench" loading="lazy"><figcaption>Varnish</figcaption></figure>
-<figure class="h2"><img src="../assets/img/d-bow.jpg" alt="A hand holding a bow at the frog" loading="lazy"><figcaption>Bows</figcaption></figure>
-<figure><img src="../assets/img/d-scrolls.jpg" alt="Scrolls of violins hanging from the rack" loading="lazy"><figcaption>Scrolls</figcaption></figure>
-<figure class="w2"><img src="../assets/img/d-back.jpg" alt="Flamed maple back of a violin" loading="lazy"><figcaption>Maple back</figcaption></figure>
-<figure class="w2"><img src="../assets/img/d-tools.jpg" alt="Gouges, a plane and dividers on the workbench" loading="lazy"><figcaption>Tools</figcaption></figure>
+<img class="main" src="../assets/img/line-outline.webp" alt="Construction drawing of a violin outline with compass arcs and reference points" loading="lazy">
+<div class="stack">
+<h2>After the Cremonese masters</h2>
+<p>The violins and violas follow Guarneri and Stradivari. The cellos follow Matteo Goffriller.</p>
+<img src="../assets/img/v-fhole.jpg" alt="F-hole cut in an unvarnished spruce top" loading="lazy" style="width:100%;height:320px;object-fit:cover;margin-top:14px">
 </div>
 </div>
 </section>
 
-<section class="sec paper" id="drawings">
+<section id="instruments">
+<div class="row-film"><video src="../assets/video/verde-row.mp4" poster="../assets/video/verde-row.jpg" autoplay muted loop playsinline preload="auto" aria-label="Violins hanging in a row in the workshop"></video></div>
+<div class="sec" style="padding:84px 0 110px;position:relative">
+<img class="bg" src="../assets/img/line-scroll.webp" alt="" loading="lazy" style="right:-40px;top:-70px;height:880px;opacity:.2">
 <div class="wrap">
-<div class="intro reveal"><div><div class="label">From the drawing table</div><h2 class="display" style="margin-top:14px">After the Cremonese masters</h2></div><p class="muted" style="margin:0">Models after Guarneri and Stradivari, and Matteo Goffriller for cello — made the way it was done in Cremona in the eighteenth century.</p></div>
-<div class="sketches reveal">
-<figure><img src="../assets/img/sketch-outline.jpg" alt="Construction drawing of a violin outline with compass arcs and reference points" loading="lazy"><figcaption>The outline</figcaption></figure>
-<figure><img src="../assets/img/sketch-scroll.jpg" alt="Measured drawing of a scroll from the side and front" loading="lazy"><figcaption>The scroll</figcaption></figure>
-<figure><img src="../assets/img/sketch-measurements.jpg" alt="Measured drawings of a violin: scroll, f-holes and plate thicknesses" loading="lazy"><figcaption>Measurements</figcaption></figure>
+<h2>Try one for a week or two before you decide</h2>
+<div class="kinds">
+<div><h3>New</h3><p>Violins, violas and cellos made by Mikael. A commission takes three to seven months.</p></div>
+<div><h3>Older</h3><p>Older master instruments. Ask what is in the workshop now.</p></div>
+<div><h3>Bows</h3><p>Master bows, mostly French.</p></div>
+</div>
+<p style="padding-bottom:26px">You pay when you have decided, not when you order.</p>
+<a class="btn" href="tel:+46730203806">Call and ask what is finished</a>
 </div>
 </div>
 </section>
 
-<section class="sec" id="instruments">
-<div class="wrap">
-<div class="intro reveal"><h2 class="display">Instruments for sale</h2><p class="muted" style="margin:0">Try for one to two weeks before you decide. Prices on request.</p></div>
-<div class="tiles reveal">
-<a href="#new"><img src="../assets/img/wall-instruments.jpg" alt="Violins and violas hanging in a row in the workshop" loading="lazy"><span class="cap"><span class="label">New</span><b>Violins, violas, cellos</b></span></a>
-<a href="#older"><img src="../assets/img/workshop-film.jpg" alt="A violin standing on the workbench among tools" loading="lazy"><span class="cap"><span class="label">Older</span><b>Master instruments</b></span></a>
-<a href="#bows" id="bows"><img src="../assets/img/bow.jpg" alt="A hand holding the frog of a bow" loading="lazy"><span class="cap"><span class="label">Bows</span><b>Mostly French</b></span></a>
+<section class="sec" id="repair" style="background:var(--green-2)">
+<svg class="bg" aria-hidden="true" style="right:-210px;top:50%;width:820px;height:820px;transform:translateY(-50%);opacity:.06"><use href="#fh-pair"/></svg>
+<div class="wrap half">
+<img src="../assets/img/v-bridge-stamped.jpg" alt="Bridge stamped Mikael Karpaty on the workbench" loading="lazy">
+<div class="stack">
+<h2>If a repair would cost more than the instrument is worth, Mikael will tell you</h2>
+<div style="padding-top:10px"><div class="price"><span>Bow rehair with cleaning, about 1 hour</span><b>SEK&nbsp;1,300</b></div><div class="price"><span>Violin service, 2 to 4 hours</span><b>SEK&nbsp;1,500–6,000</b></div></div>
+<p>Urgent work comes first. If you have a concert tonight, call.</p>
 </div>
-<p class="muted" style="margin:28px 0 0;font-size:17px">Commissions: three to seven months. Payment when you have decided.</p>
-</div>
-</section>
-
-<section class="split" id="repair" style="background:var(--green-2)">
-<img src="../assets/img/shavings.jpg" alt="A violin back, a spruce top and a block plane among shavings" loading="lazy">
-<div class="txt reveal">
-<div class="label">Repair &amp; restoration</div>
-<p class="big-quote">If a repair would cost more than the instrument is worth, Mikael will tell you.</p>
-<div><div class="price"><span>Bow rehair, incl. cleaning</span><b>SEK 1,300</b></div><div class="price"><span>Violin service, 2–4 h</span><b>SEK 1,500–6,000</b></div></div>
-<p class="muted" style="margin:0;font-size:17px">Urgent work first — concert tonight? Call.</p>
-<div><a class="btn" href="#visit">Bring an instrument in</a></div>
 </div>
 </section>
 
-<section class="split" id="maker">
-<div class="txt reveal">
-<div class="label">The maker</div>
-<h2 class="display" style="font-size:clamp(32px,3.2vw,46px)">Mikael Karpati</h2>
-<div class="years"><span><b>1995</b>Jan Larsson</span><span><b>1998</b>Cremona</span><span><b>1999</b>Australia</span><span><b>2000</b>Royal Swedish Academy of Music</span><span><b>2002</b>Stockholm</span></div>
-<div><a href="#about">More about Mikael →</a></div>
+<section class="sec" id="maker">
+<img class="bg" src="../assets/img/line-outline.webp" alt="" loading="lazy" style="left:-260px;bottom:-560px;height:1300px;opacity:.13">
+<div class="wrap half">
+<div class="stack">
+<h2>Mikael Karpati</h2>
+<p>He trained for three years with the violin maker Jan Larsson in Sweden, starting in 1995. In 1998 he worked in Cremona under Giorgio Grisales and Edgar Russ, and after that in Australia with John Simmers.</p>
+<p>In 2000 he received a prize from the Royal Swedish Academy of Music. He opened his own workshop in Stockholm in 2002.</p>
 </div>
-<img src="../assets/img/mikael-alley.jpg" alt="Mikael Karpati in the doorway of the workshop, holding an unvarnished violin" loading="lazy" style="object-position:70% 40%">
+<img src="../assets/img/v-doorway.jpg" alt="Mikael Karpati in the workshop doorway with a violin, another hanging on the door frame" loading="lazy" class="tall">
+</div>
 </section>
 
 <section class="visit" id="visit">
-<img src="../assets/img/mikael-door.jpg" alt="Mikael Karpati holding a violin outside the workshop door on Bollhusgränd" loading="lazy">
-<div class="card">
-<div class="label">Visit the workshop</div>
-<h2 class="display" style="font-size:32px">Bollhusgränd 3C, Gamla stan</h2>
-<p class="muted" style="margin:0;font-size:17px">Mon–Fri 9–17, by appointment</p>
-<p style="margin:0"><a href="tel:+46730203806" style="color:var(--cream);text-decoration:none">+46 73-020 38 06</a> · <a href="mailto:mikael@karpaty.se" style="color:var(--cream);text-decoration:none">mikael@karpaty.se</a></p>
-<div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn solid" href="#contact">Book a visit</a><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Bollhusgr%C3%A4nd+3C+Stockholm">Directions</a></div>
+<img class="photo" src="../assets/img/v-street.jpg" alt="The workshop on Bollhusgränd, with Mikael Karpati in the doorway" loading="lazy">
+<svg class="bg" aria-hidden="true" style="right:-150px;bottom:-190px;width:620px;height:620px;opacity:.06"><use href="#fh-pair"/></svg>
+<div class="txt">
+<h2>Bollhusgränd&nbsp;3C<br>Gamla stan</h2>
+<p>Monday to Friday, 9 to 17, by appointment.</p>
+<p><a href="tel:+46730203806">+46 73-020 38 06</a><br><a href="mailto:mikael@karpaty.se">mikael@karpaty.se</a></p>
+<div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Karpati+Violins+Bollhusgr%C3%A4nd+3C+Stockholm">Find the way</a></div>
 </div>
 </section>
 </main>
 
 <footer>
-<div class="wrap" style="padding-top:28px"><div class="rule muted" aria-hidden="true"><span></span><svg width="12" height="12" aria-hidden="true"><use href="#fh-pair"/></svg><span></span><svg width="12" height="12" aria-hidden="true"><use href="#fh-pair"/></svg><span></span><svg width="12" height="12" aria-hidden="true"><use href="#fh-pair"/></svg><span></span><svg width="12" height="12" aria-hidden="true"><use href="#fh-pair"/></svg><span></span><svg width="12" height="12" aria-hidden="true"><use href="#fh-pair"/></svg><span></span><svg width="12" height="12" aria-hidden="true"><use href="#fh-pair"/></svg><span></span><svg width="12" height="12" aria-hidden="true"><use href="#fh-pair"/></svg><span></span></div></div>
 <div class="wrap">
-<span>© 2026 Karpati Violins AB · Bollhusgränd 3C, 111 31 Stockholm</span>
-<span style="display:flex;gap:22px"><a href="https://www.instagram.com/karpati_violins/">Instagram</a><a href="https://www.facebook.com/karpativiolins">Facebook</a><a href="#privacy">Privacy</a><a href="#sv">Svenska</a></span>
+<div class="rule" aria-hidden="true"><span></span><svg width="14" height="14"><use href="#fh-pair"/></svg><span></span><svg width="14" height="14"><use href="#fh-pair"/></svg><span></span><svg width="14" height="14"><use href="#fh-pair"/></svg><span></span><svg width="14" height="14"><use href="#fh-pair"/></svg><span></span><svg width="14" height="14"><use href="#fh-pair"/></svg><span></span></div>
+<div class="foot"><span>Karpati Violins AB, Bollhusgränd 3C, 111 31 Stockholm</span><span><a href="https://www.instagram.com/karpati_violins/">Instagram</a><a href="https://www.facebook.com/karpativiolins">Facebook</a></span></div>
 </div>
 </footer>
-
-<aside class="pv" aria-label="Preview controls">
-<b>Preview · version</b>
-<div class="row"><a href="../nocturne/">Nocturne</a><a href="../verde/" aria-current="page">Verde</a><a href="../atelier/">Atelier</a></div>
-</aside>
-<script src="../assets/site.js?v=20261224"></script>
+<script>
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('video').forEach(function (v) { v.removeAttribute('autoplay'); v.pause(); });
+</script>
 </body>
 </html>

@@ -7,7 +7,7 @@ Static preview of the new karpati-violins.com home page in six versions:
 - `/fiollack/`: varnish red, Goudy Bookletter 1911 + Pinyon Script, workshop film made from real photos
 - `/nocturne/` — Option B: black, cream, lacquer accent (preferred direction)
 - `/atelier/` — built directly on the Brand Identity Kit 2026: papper/ebenholts/fiollack, Cormorant Garamond + Inter, the kit's f-hole mark and rule
-- `/verde/` — British green, Libre Caslon + Cinzel, large crest, image-led with dense craft details and Cremonese-style sketches
+- `/verde/`: **chosen direction**. British green, IM Fell English headings, Inter text, construction drawing and logo mark as large backgrounds, real photos and film from the workshop (2026)
 
 Nocturne, Verde and Atelier use the Brand Identity Kit typography (Cormorant Garamond + Inter), the kit's f-hole mark and rule. Colours differ per version.
 
