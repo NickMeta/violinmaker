@@ -1,18 +1,19 @@
-/* Karpati Violins — Verde: British green, IM Fell English headings, Inter text */
+/* Karpati Violins — Verde: brand kit colours + British green, IM Fell English headings, Inter text */
 @font-face{font-family:'IM Fell English';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/im-fell-english-latin-400-normal.woff2) format('woff2')}
 @font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/cormorant-garamond-latin-500-normal.woff2) format('woff2')}
 @font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/inter-latin-wght-normal.woff2) format('woff2')}
 :root{
   --green:#0E2A1F; --green-2:#14382A; --green-deep:#081C14;
-  --cream:#F1E9D8; --brass:#C8A46A; --muted:#C3CCBD; --line:rgba(241,233,216,.2);
+  --cream:#F1E9D8; --brass:#C8A46A; --muted:#C3CCBD; --line:rgba(241,233,216,.24);
+  --papper:#F4EDE0; --ebenholts:#1C1A18; --lack:#6E2F17; --fg:#F1E9D8;
   --display:'IM Fell English',Georgia,serif;
   --text:Inter,system-ui,sans-serif;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--green);color:var(--cream);font:300 17px/1.7 var(--text);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{margin:0;background:var(--ebenholts);color:var(--fg);font:300 17px/1.7 var(--text);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img,video{display:block;max-width:100%}
-a{color:var(--cream);text-underline-offset:4px;text-decoration-thickness:1px}
+a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}
 a:hover{color:var(--brass)}
 :focus-visible{outline:2px solid var(--brass);outline-offset:3px}
 p{margin:0;max-width:56ch}
@@ -25,11 +26,24 @@ h3{font-size:25px;line-height:1.2}
 .btn{display:inline-flex;align-items:center;min-height:50px;padding:0 26px;font:500 15px var(--text);text-decoration:none;border:1px solid var(--brass);background:var(--brass);color:var(--green-deep);transition:background .3s,border-color .3s}
 .btn:hover{background:var(--cream);border-color:var(--cream);color:var(--green-deep)}
 
+/* Colour fields from the brand kit */
+.papper,.ebony,.lack,.green{color:var(--fg);background:var(--bg)}
+.papper{--bg:var(--papper);--fg:var(--ebenholts);--line:rgba(28,26,24,.22);font-weight:400}
+.ebony{--bg:var(--ebenholts)}
+.green{--bg:var(--green)}
+.lack{--bg:var(--lack);--line:rgba(241,233,216,.34);font-weight:400}
+.papper a:not(.btn):hover{color:var(--lack)}
+.papper .btn{background:var(--green);border-color:var(--green);color:var(--papper)}
+.papper .btn:hover{background:var(--lack);border-color:var(--lack);color:var(--papper)}
+.papper svg.bg{color:var(--lack)}
+.papper img.bg{filter:brightness(0)}
+
 /* Large marks and drawings behind the content */
-section,footer{position:relative}
+section{position:relative}
 .sec{padding:120px 0;overflow:hidden}
 .sec>.wrap{position:relative;z-index:1}
 .bg{position:absolute;z-index:0;pointer-events:none;max-width:none;width:auto;color:var(--cream)}
+section,.papper{position:relative}
 
 /* Header over the film */
 .hero{--h:max(min(100svh,1100px),680px);height:var(--h);overflow:hidden;background:#070605;display:flex;flex-direction:column}
@@ -51,16 +65,19 @@ section,footer{position:relative}
 /* Reviews */
 .rev{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:72px;align-items:start}
 blockquote{margin:0}
+blockquote footer{font:400 15px/1.5 var(--text);padding-top:8px;opacity:.8}
+.rev .lead footer{padding-top:16px}
 .rev .lead{font:400 clamp(25px,2.4vw,34px)/1.28 var(--display)}
 
 /* Workshop */
-.shop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);gap:64px;align-items:center}
-.mosaic{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:clamp(130px,13.4vw,186px);gap:12px}
+.shop{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:start;padding-bottom:52px}
+.shop p{padding-top:8px}
+.mosaic{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(150px,16.6vw,230px);gap:6px}
 .mosaic img{width:100%;height:100%;object-fit:cover}
 .w2{grid-column:span 2}.h2{grid-row:span 2}
 
 /* Drawing */
-.draw{background:var(--green-deep)}
+.draw{background:var(--green)}
 .draw .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:80px;align-items:center}
 .draw .main{width:100%;max-width:500px;margin:0 auto}
 
@@ -78,11 +95,11 @@ blockquote{margin:0}
 .price b{font:400 24px var(--display);white-space:nowrap}
 
 /* Visit */
-.visit{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);background:var(--green-deep);overflow:hidden}
-.visit>img.photo{width:100%;height:560px;object-fit:cover;object-position:80% 60%}
+.visit{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);overflow:hidden}
+.visit>img.photo{width:100%;height:600px;object-fit:cover;object-position:60% 62%}
 .visit .txt{position:relative;z-index:1;padding:56px max(48px,calc((100vw - 1240px)/2 + 48px)) 56px 64px;display:flex;flex-direction:column;justify-content:center;gap:20px}
 
-footer{background:var(--green-deep);padding:34px 0 40px}
+.end{padding:34px 0 40px}
 .rule{display:flex;align-items:center;gap:14px;color:var(--brass);padding-bottom:28px}
 .rule span{flex:1;height:1px;background:currentColor;opacity:.4}
 .rule svg{flex:none;transform:rotate(90deg)}
@@ -104,7 +121,7 @@ footer{background:var(--green-deep);padding:34px 0 40px}
   .trip{grid-template-columns:1fr 1fr;gap:10px;padding-top:40px}.trip img{height:220px}.trip img:nth-child(2){grid-column:1/-1;grid-row:1;height:270px}
   .rev,.shop,.draw .wrap,.half,.visit{grid-template-columns:minmax(0,1fr);gap:36px}
   .kinds{grid-template-columns:minmax(0,1fr);gap:28px;padding:36px 0}
-  .mosaic{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:140px;gap:10px}.mosaic img:last-child{grid-column:1/-1}
+  .mosaic{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:150px;gap:6px}.shop{gap:14px;padding-bottom:36px}
   .half>img{height:300px}.half>img.tall{max-width:none;justify-self:stretch}
   .visit{gap:0}.visit>img.photo{height:330px}.visit .txt{padding:44px 22px 56px}
   .sec{padding:80px 0}
