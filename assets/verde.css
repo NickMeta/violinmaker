@@ -167,3 +167,11 @@ address{font-style:normal;display:flex;flex-direction:column;gap:4px;font-size:1
   .g3>div,.g2>div,.g2.flip>div{grid-template-columns:1fr 1fr}.g3 img:first-child,.g2 img:first-child{grid-column:1/-1;height:290px}.g2 img:last-child{grid-column:1/-1}
   .foot{flex-direction:column}.foot span{display:flex;flex-wrap:wrap;gap:4px 20px}.foot a{margin-left:0;padding:6px 0}
 }
+/* Site by Nordic Light */
+.nlc-site{width:max-content;align-self:center;display:inline-flex;align-items:center;gap:.5em;min-height:44px;font-size:14px;letter-spacing:0;text-transform:none;text-decoration:none;color:inherit;opacity:.82;transition:opacity .2s}
+.nlc-site img{display:block;width:24px;height:24px;transition:transform .25s}
+.nlc-site:hover{opacity:1}
+.nlc-site:hover img{transform:scale(1.12)}
+.nlc-site:active img{transform:scale(.94)}
+.nlc-site:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:4px}@media(prefers-reduced-motion:reduce){.nlc-site img{transition:none}}
+@media(max-width:760px){.nlc-site{align-self:flex-start}}

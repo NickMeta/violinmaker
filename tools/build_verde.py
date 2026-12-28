@@ -49,7 +49,7 @@ def foot(lang):
 <div class="wrap">
 <div class="rule" aria-hidden="true"><span></span>{(m + '<span></span>') * 5}</div>
 <div class="foot"><span>{links}</span><span><a href="https://www.instagram.com/karpati_violins/">Instagram</a><a href="https://www.facebook.com/karpativiolins">Facebook</a></span></div>
-<div class="foot small"><span>{t['addr']}</span><span>{TEL % t['phone']}{MAIL}</span></div>
+<div class="foot small"><span>{t['addr']}</span><span>{TEL % t['phone']}{MAIL}</span><a class="nlc-site" href="https://www.nicklaskarpaty.com" target="_blank" rel="nofollow noopener" aria-label="Site by Nordic Light">Site by <img src="'''+root(lang)+'''assets/img/site-by-n.svg" width="24" height="24" alt="" loading="lazy"></a></div>
 </div>
 </footer>'''
 
