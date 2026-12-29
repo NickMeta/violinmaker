@@ -25,6 +25,7 @@ L = {
 }
 
 SITE = 'https://www.karpati-violins.com'
+SHARE = 'https://nickmeta.github.io/violinmaker'   # where link pictures are fetched. AT LAUNCH: change to SITE
 UP = ''        # '../' while a blog post is built, because posts live one folder down
 ALT = None     # {lang: path} for a page whose address differs between the languages
 
@@ -93,7 +94,7 @@ def visit(lang, h='h2', film=False):
 BUILT = []
 def shell(lang, page, title, desc, body, extra='', og=None, kind='website'):
     r = root(lang); alts = ALT or {'en': page, 'sv': page}; me = url(lang, page)
-    pic = SITE + '/assets/' + (og or 'img/v-mikael-violin.jpg')
+    pic = SHARE + '/assets/' + (og or 'img/dela-karpati.jpg')
     seo = f'''<link rel="canonical" href="{me}">
 <link rel="alternate" hreflang="en-gb" href="{url('en', alts['en'])}">
 <link rel="alternate" hreflang="sv-se" href="{url('sv', alts['sv'])}">
@@ -105,7 +106,7 @@ def shell(lang, page, title, desc, body, extra='', og=None, kind='website'):
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{me}">
-<meta property="og:image" content="{pic}">
+<meta property="og:image" content="{pic}">{'' if og else chr(10) + '<meta property="og:image:width" content="1200">' + chr(10) + '<meta property="og:image:height" content="630">'}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="google-site-verification" content="IXbR-lTUgvjifmqESAXM42OLSAKafA49xUT2xgtj0XY">'''
     html = f'''<!doctype html>
