@@ -5,7 +5,7 @@ import json, os, re
 from urllib.parse import quote as urlq
 from html import escape as esc
 
-CSS = '20261230d'
+CSS = '20261230e'
 SYMBOLS = open('tools/symbols.html').read()
 SCHEMA = open('tools/schema.json').read().strip()
 TEL = '<a href="tel:+46730203806">%s</a>'
