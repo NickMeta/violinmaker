@@ -5,7 +5,7 @@ import json, os, re
 from urllib.parse import quote as urlq
 from html import escape as esc
 
-CSS = '20261230b'
+CSS = '20261230c'
 SYMBOLS = open('tools/symbols.html').read()
 SCHEMA = open('tools/schema.json').read().strip()
 TEL = '<a href="tel:+46730203806">%s</a>'
@@ -33,7 +33,7 @@ def url(lang, page):
     '''Final public address, the same as on the old Wix site (posts keep their Swedish letters, percent-encoded).'''
     return SITE + ('/sv' if lang == 'sv' else '') + ('' if page == 'index' else '/' + urlq(page)) + ('/' if lang == 'en' and page == 'index' else '')
 def img(lang, name, alt, cls='', style='', eager=False):
-    if name.startswith('v-') and '?' not in name: name += '?v=5'   # graded photos, 29 Dec 2026
+    if name.startswith('v-') and '?' not in name: name += '?v=6'   # graded photos, 29 Dec 2026
     return f'<img src="{root(lang)}assets/img/{name}" alt="{esc(alt)}"' + ('' if eager else ' loading="lazy"') + (f' class="{cls}"' if cls else '') + (f' style="{style}"' if style else '') + '>'
 def bg(lang, name, style): return f'<img class="bg" src="{root(lang)}assets/img/line-{name}.{"svg" if name in ("fholes", "scroll") else "webp"}" alt="" loading="lazy" style="{style}">'
 def mark(style): return f'<svg class="bg" aria-hidden="true" style="{style}"><use href="#fh-pair"/></svg>'
