@@ -5,7 +5,7 @@ import json, os, re
 from urllib.parse import quote as urlq
 from html import escape as esc
 
-CSS = '20261230h'
+CSS = '20261230i'
 SYMBOLS = open('tools/symbols.html').read()
 SCHEMA = open('tools/schema.json').read().strip()
 TEL = '<a href="tel:+46730203806">%s</a>'
@@ -217,7 +217,7 @@ def home(lang):
 <a href="{r}assets/img/full-corner.jpg?v=5">{img(lang,'v-d-corner.jpg',e('Unvarnished spruce top with f-holes and purfling','Olackat granlock med f-hål och inläggning'))}</a>
 <a href="{r}assets/img/full-scroll.jpg?v=6">{img(lang,'v-d-scroll.jpg',e('Scroll of a varnished violin in profile','Snäckan på en lackad fiol, i profil'))}</a>
 <a href="{r}assets/img/full-bridge.jpg?v=6">{img(lang,'v-d-bridge.jpg',e('Newly cut bridge on the workbench','Nyskuret stall på arbetsbänken'))}</a>
-<a href="{r}assets/img/full-fholes.jpg?v=5">{img(lang,'v-d-fholes.jpg',e('F-holes, bridge and tailpiece of a varnished violin','F-hål, stall och stränghållare på en lackad fiol'))}</a>
+<a href="{r}assets/img/full-whole.jpg" class="whole">{img(lang,'v-d-whole.jpg',e('Varnished violin on the workbench','Lackad fiol på arbetsbänken'),style='object-position:50% 50%')}</a>
 <a href="{r}assets/img/full-tools.jpg?v=5">{img(lang,'v-d-tools.jpg',e('Wall of tools in the workshop, with the ribs of a violin on the bench in front','Verktygsväggen i verkstaden, med sargerna till en fiol på bänken framför'))}</a>
 <a href="{r}assets/img/full-back.jpg?v=5">{img(lang,'v-d-back.jpg',e('Maple back of a violin','Lönnbotten på en fiol'))}</a>
 <a href="{r}assets/img/full-planes.jpg?v=5">{img(lang,'v-d-planes.jpg',e('Small planes on a shelf in front of a violin body','Små hyvlar på en hylla framför en fiolkropp'))}</a>
