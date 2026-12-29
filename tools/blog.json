@@ -1,0 +1,2049 @@
+{
+ "images": {
+  "ca78dda8": {
+   "src": "mikael-spruce-board.jpg",
+   "w": 975,
+   "h": 1300,
+   "en": "Mikael Karpati looking at a spruce board with straight grain",
+   "sv": "Mikael Karpati tittar på en granbräda med raka årsringar"
+  },
+  "130e69e3": {
+   "src": "forest-trees.jpg",
+   "w": 770,
+   "h": 433,
+   "en": "Old trees in a green mountain forest",
+   "sv": "Gamla träd i en grön bergsskog"
+  },
+  "b5b51c4d": {
+   "src": "workshop-window.jpg",
+   "w": 1209,
+   "h": 803,
+   "en": "View through the workshop window, with instruments hanging inside",
+   "sv": "Genom verkstadens fönster, med instrument som hänger därinne"
+  },
+  "b85479e4": {
+   "src": "spruce-maple-pieces.jpg",
+   "w": 1024,
+   "h": 1024,
+   "en": "Pieces of flamed maple and spruce on a bench",
+   "sv": "Bitar av flammig lönn och gran på en bänk"
+  },
+  "0de72127": {
+   "src": "f-hole-varnished-top.jpg",
+   "w": 1040,
+   "h": 1300,
+   "en": "F-hole in a varnished violin top",
+   "sv": "F-hål i ett lackat fiollock"
+  },
+  "890dea1f": {
+   "src": "violin-plate-gouge-marks.jpg",
+   "w": 900,
+   "h": 1200,
+   "en": "Violin plate with gouge marks, clamped to the bench",
+   "sv": "Fiolplatta med spår efter skölpen, fastspänd på bänken"
+  },
+  "1c7d815d": {
+   "src": "violin-maker-red-apron.jpg",
+   "w": 917,
+   "h": 1300,
+   "en": "Violin maker in a red apron with a violin in his arms",
+   "sv": "Fiolbyggare i rött förkläde med en fiol i famnen"
+  },
+  "bf1f8bf4": {
+   "src": "visitors-old-town-street.jpg",
+   "w": 975,
+   "h": 1300,
+   "en": "Visitors in a narrow street in the Old Town",
+   "sv": "Besökare i en smal gränd i Gamla stan"
+  },
+  "a1afc821": {
+   "src": "room-renovation.jpg",
+   "w": 1400,
+   "h": 1050,
+   "en": "Room with dark walls and a stepladder during renovation",
+   "sv": "Rum med mörka väggar och en stege under renoveringen"
+  },
+  "d07b854a": {
+   "src": "old-town-dusk.jpg",
+   "w": 600,
+   "h": 400,
+   "en": "Cobbled street in the Old Town at dusk",
+   "sv": "Kullerstensgata i Gamla stan i skymningen"
+  },
+  "4a4c77f3": {
+   "src": "old-town-night.jpg",
+   "w": 635,
+   "h": 1024,
+   "en": "Empty alley in the Old Town at night",
+   "sv": "Tom gränd i Gamla stan om natten"
+  },
+  "91336fb9": {
+   "src": "baggensgatan-sign.jpg",
+   "w": 975,
+   "h": 1300,
+   "en": "Man in a street in the Old Town, beside the sign of the earlier workshop",
+   "sv": "Man i en gränd i Gamla stan, bredvid den tidigare verkstadens skylt"
+  },
+  "931c951f": {
+   "src": "violin-paint-box.jpg",
+   "w": 1000,
+   "h": 650,
+   "en": "Violin beside a paint box and two brushes",
+   "sv": "Fiol bredvid en färglåda och två penslar"
+  },
+  "bf0cb223": {
+   "src": "varnish-jars.jpg",
+   "w": 1053,
+   "h": 1300,
+   "en": "Varnish being taken from a dark jar with a brush",
+   "sv": "Lack tas ur en mörk burk med en pensel"
+  },
+  "2839352f": {
+   "src": "varnish-pouring.jpg",
+   "w": 887,
+   "h": 1300,
+   "en": "Dark varnish running into a glass jar",
+   "sv": "Mörk lack rinner ner i en glasburk"
+  },
+  "ef8a30a7": {
+   "src": "varnishing-violin-top.jpg",
+   "w": 975,
+   "h": 1300,
+   "en": "Varnish brushed onto the top of a violin",
+   "sv": "Lack penslas på locket till en fiol"
+  },
+  "1e4ba2dd": {
+   "src": "varnishing-violin-ribs.jpg",
+   "w": 870,
+   "h": 1300,
+   "en": "Varnish brushed onto the ribs of a violin",
+   "sv": "Lack penslas på sargen till en fiol"
+  },
+  "9084f2c9": {
+   "src": "fingerboard-tool.jpg",
+   "w": 975,
+   "h": 1300,
+   "en": "Hands working on the fingerboard of a violin on the bench",
+   "sv": "Händer som arbetar med greppbrädan på en fiol på bänken"
+  },
+  "8d09797e": {
+   "src": "f-hole-antiqued-varnish.jpg",
+   "w": 975,
+   "h": 1300,
+   "en": "F-hole and edge of a violin with antiqued varnish",
+   "sv": "F-hål och kant på en fiol med antikbehandlad lack"
+  },
+  "d7777651": {
+   "src": "violin-varnish-bench.jpg",
+   "w": 975,
+   "h": 1300,
+   "en": "Newly varnished violin on the bench, among jars and tubes of colour",
+   "sv": "Nylackad fiol på bänken bland burkar och färgtuber"
+  },
+  "7f80e8a3": {
+   "src": "old-town-street-morning.jpg",
+   "w": 975,
+   "h": 1300,
+   "en": "Cobbled street in the Old Town in sunlight",
+   "sv": "Kullerstensgata i Gamla stan i solljus"
+  },
+  "5f42e038": {
+   "src": "bollhusgrand-renovation.jpg",
+   "w": 1400,
+   "h": 1050,
+   "en": "The premises on Bollhusgränd during renovation, the floor torn up",
+   "sv": "Lokalen på Bollhusgränd under renoveringen, med uppbrutet golv"
+  },
+  "9dbfa729": {
+   "src": "violins-tagged.jpg",
+   "w": 975,
+   "h": 1300,
+   "en": "Violins hanging in a row, one with a handwritten tag",
+   "sv": "Fioler som hänger i rad, en med handskriven lapp"
+  },
+  "465a8043": {
+   "src": "old-town-evening.jpg",
+   "w": 975,
+   "h": 1300,
+   "en": "Street in the Old Town in the evening",
+   "sv": "Gränd i Gamla stan på kvällen"
+  },
+  "760ae544": {
+   "src": "bow-frog-hair.jpg",
+   "w": 1400,
+   "h": 1295,
+   "en": "Bow held by the frog, with the hair hanging loose",
+   "sv": "Stråke som hålls vid froschen, med taglet löst"
+  },
+  "06f4f295": {
+   "src": "horsehair-sorting-man.jpg",
+   "w": 374,
+   "h": 435,
+   "en": "Man sorting horsehair outdoors",
+   "sv": "Man sorterar tagel utomhus"
+  },
+  "af01a949": {
+   "src": "horsehair-sorting-hands.jpg",
+   "w": 315,
+   "h": 228,
+   "en": "Four people sorting horsehair by hand",
+   "sv": "Fyra personer sorterar tagel för hand"
+  },
+  "2237b73d": {
+   "src": "mikael-bow-hair.jpg",
+   "w": 975,
+   "h": 1300,
+   "en": "Mikael Karpati holding up a hank of bow hair",
+   "sv": "Mikael Karpati håller upp en tofs stråktagel"
+  },
+  "6c50b189": {
+   "src": "mikael-bow-hair-wide.jpg",
+   "w": 1240,
+   "h": 1300,
+   "en": "Mikael Karpati holding up a hank of bow hair",
+   "sv": "Mikael Karpati håller upp en tofs stråktagel"
+  },
+  "befa892e": {
+   "src": "violins-wall.jpg",
+   "w": 975,
+   "h": 1300,
+   "en": "Row of violins hanging on the workshop wall",
+   "sv": "Rad med fioler på verkstadens vägg"
+  },
+  "11935ca0": {
+   "src": "mikael-visitor-violin.jpg",
+   "w": 975,
+   "h": 1300,
+   "en": "Mikael Karpati showing a violin to a visitor in the workshop",
+   "sv": "Mikael Karpati visar en fiol för en besökare i verkstaden"
+  },
+  "5bcb2963": {
+   "src": "label-f-hole.jpg",
+   "w": 975,
+   "h": 1300,
+   "en": "Label seen through the f-hole of a violin",
+   "sv": "Etikett som syns genom f-hålet på en fiol"
+  },
+  "51de7e30": {
+   "src": "violins-row.jpg",
+   "w": 867,
+   "h": 1300,
+   "en": "Violins hanging in a row under a wooden shelf",
+   "sv": "Fioler som hänger i rad under en trähylla"
+  },
+  "73df316c": {
+   "src": "factory-violins.jpg",
+   "w": 1280,
+   "h": 720,
+   "en": "Factory-made violins hanging close together",
+   "sv": "Fabrikstillverkade fioler som hänger tätt"
+  },
+  "6a06e66e": {
+   "src": "bollhusgrand-street.jpg",
+   "w": 1400,
+   "h": 1050,
+   "en": "Bollhusgränd with its yellow houses and grey shutters",
+   "sv": "Bollhusgränd med gula hus och grå fönsterluckor"
+  },
+  "60257064": {
+   "src": "violin-maker-bench.jpg",
+   "w": 975,
+   "h": 1300,
+   "en": "Violin maker at the bench with a violin in his hands",
+   "sv": "Fiolbyggare vid arbetsbänken med en fiol i händerna"
+  },
+  "50cd9253": {
+   "src": "baggensgatan-snow.jpg",
+   "w": 975,
+   "h": 1300,
+   "en": "Baggensgatan in snow, with the sign of the earlier workshop",
+   "sv": "Baggensgatan i snö, med den tidigare verkstadens skylt"
+  }
+ },
+ "posts": [
+  {
+   "key": "moving",
+   "lang": "en",
+   "slug": "karpati-violin-is-moving-the-workshop",
+   "title": "Karpati Violin is moving the workshop",
+   "pub": "2024-04-26T12:10:22.820Z",
+   "mod": "2025-01-07T22:03:34.953Z",
+   "min": 2,
+   "desc": "Karpati Violins moves from Baggensgatan 24 to Bollhusgränd 3C in Stockholm’s Old Town. About the new premises and why the workshop is moving.",
+   "cover": "6a06e66e",
+   "og": "6a06e66e",
+   "caption": "This building was made back in 1635",
+   "sections": [
+    {
+     "h": "",
+     "b": [
+      [
+       "p",
+       "An exciting change for luthier Karpati's workshop and an historical connection to a master violin builder from the 18th century"
+      ],
+      [
+       "p",
+       "Now the violin maker Karpati is taking a step closer to history by moving his violin studio to a cozier location next to the house where master violin maker Johan Öhberg worked in the 18th century. Johan Öhberg created instruments of high quality. Today, a cello made by Johan Öhberg is considered a coveted treasure and can cost close to a hundered thousand dollars. Having Karpati's atelier close to this historic site creates a unique connection between past and present in the art of violin making."
+      ],
+      [
+       "p",
+       "The new place, located at Bollhusgränd 3C, not only offers a more peaceful environment but also provides a view of the royal palace. Karpati plans to renovate the new workshop to preserve the historic atmosphere. A wooden floor will be installed, carefully selected to mimic the appearance of 18th century buildings. The goal is to create a wonderful union between the modern art of violin making and the historical heritage that surrounds it."
+      ]
+     ],
+     "f": []
+    },
+    {
+     "h": "",
+     "b": [
+      [
+       "p",
+       "A decisive factor for the move is the practical design of the new premises. The new workshop offers its own entrance facing the street, which not only gives a more professional impression, but also makes it easier for customers to find and enter with their large and small instruments."
+      ],
+      [
+       "p",
+       "For those who have followed Karpati Violin's journey, this change will be an exciting chapter. The new studio will be a place for artistic creation and a place where the history of music lives on through each new instrument that takes shape."
+      ],
+      [
+       "p",
+       "During summer of 2024, we say goodbye to the old violin workshop at Baggensgatan 24, a place where countless hours of craftsmanship and passion for violin building have taken place. We carry the memories with us and continue the violin making in the new workshop at Bollhusgränd 3C. A new era for Karpati Violin has begun, and we look forward to the melodies that will be created in this historic environment."
+      ]
+     ],
+     "f": [
+      "60257064",
+      "50cd9253"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "moving",
+   "lang": "sv",
+   "slug": "karpati-violin-flyttar-sin-ateljé-närmare-slottet",
+   "title": "Karpati Violin flyttar sin ateljé",
+   "pub": "2023-12-05T14:51:27.179Z",
+   "mod": "2025-01-07T22:04:32.413Z",
+   "min": 2,
+   "desc": "Karpati Violins flyttar från Baggensgatan 24 till Bollhusgränd 3C i Gamla stan. Om den nya lokalen och varför violinateljén flyttar.",
+   "cover": "6a06e66e",
+   "og": "6a06e66e",
+   "caption": "Just detta bostadshus byggdes år 1635",
+   "sections": [
+    {
+     "h": "",
+     "b": [
+      [
+       "p",
+       "En spännande förändring för fiolbyggaren Karpati's verkstad och historisk koppling till en violinbyggarmästare från 1700-talet"
+      ],
+      [
+       "p",
+       "Nu tar fiolbyggaren Karpati ett steg närmare historien genom att flytta sin violinateljé till en mysigare lokal som ligger granne med huset där violinbyggarmästaren Johan Öhberg verkade på 1700-talet."
+      ],
+      [
+       "p",
+       "Johan Öhberg skapade instrument av hög kvalitet. Idag anses en cello gjord av Johan Öhberg vara en eftertraktad skatt och kan kosta närmare en miljon kronor."
+      ],
+      [
+       "p",
+       "Att ha Karpati's atelje i närheten av denna historiska plats skapar en unik koppling mellan dåtid och nutid inom fiolbyggarkonsten."
+      ],
+      [
+       "p",
+       "Den nya lokalen, belägen på Bollhusgränd 3C, erbjuder inte bara en fridfullare miljö utan ger också en utsikt över det kungliga slottet. Karpati planerar att renovera den nya ateljén för att bevara den historiska atmosfären. Ett trägolv kommer att läggas in, noga utvalt för att efterlikna det utseende som präglade 1700-talets byggnader. Målet är att skapa en härlig förening mellan den moderna fiolbyggarkonsten och det historiska arvet som omger den."
+      ]
+     ],
+     "f": []
+    },
+    {
+     "h": "",
+     "b": [
+      [
+       "p",
+       "En avgörande faktor till flytten är den nya lokalens praktiska utformning. Den nya ateljén erbjuder en egen entré mot gatan, vilket inte bara ger ett mer professionellt intryck utan underlättar också för kunder att hitta och komma in med sina stora som små instrument."
+      ],
+      [
+       "p",
+       "Med den nya ateljén tar vi steget mot framtiden samtidigt som vi bär med oss den rika historien från den gamla lokalen."
+      ],
+      [
+       "p",
+       "För dem som har följt Karpati Violins resa blir denna förändring ett spännande kapitel. Den nya ateljén kommer att bli ett ställe för konstnärligt skapande och en plats där musikens historia lever vidare genom varje nytt instrument som tar form."
+      ],
+      [
+       "p",
+       "Sent februari 2024 säger vi adjö till den gamla lokalen på Baggensgatan 24, ett ställe där otaliga timmar av hantverk och passion för fiolbygge har utspelats."
+      ],
+      [
+       "p",
+       "Vi bär med oss minnena och fortsätter fiolmakeriet i den nya verkstaden på Bollhusgränd 3C. En ny era för Karpati Violin har börjat, och vi ser fram emot de melodier som kommer att skapas i denna historiska miljö."
+      ]
+     ],
+     "f": [
+      "60257064",
+      "50cd9253"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "price",
+   "lang": "en",
+   "slug": "why-are-handmade-violins-so-expensive",
+   "title": "Why are handmade violins so expensive?",
+   "pub": "2024-04-24T14:40:44.805Z",
+   "mod": "2025-01-07T22:07:47.454Z",
+   "min": 2,
+   "desc": "Why a handmade violin costs more than a factory-made one: wood, hours of work, sound and value over time, with pros and cons of each.",
+   "cover": "51de7e30",
+   "og": "51de7e30",
+   "caption": "",
+   "sections": [
+    {
+     "h": "",
+     "b": [
+      [
+       "p",
+       "Handmade violins are often revered for their superior quality and unparalleled sound. Crafted by skilled luthiers who dedicate years to honing their craft, each handmade violin is a masterpiece of precision and artistry. But why do they come with such a hefty price tag?"
+      ],
+      [
+       "ol",
+       [
+        "<strong>Quality of Materials</strong>: Handmade violins are typically constructed using the finest quality woods, carefully selected for their tonal properties. From spruce tops to maple backs, every component is chosen with meticulous attention to detail, ensuring optimal sound resonance and projection. For Karpati's most exclusive instruments, woods aged between 100 to 200 years are handpicked. These seasoned materials have weathered the passage of time, evolving in texture and resonance. They possess a unique tonal quality that is hard to find in cheaper instruments.",
+        "<strong>Craftsmanship</strong>: Unlike factory-made instruments, handmade violins are crafted with painstaking care and attention to detail. Each instrument is meticulously carved, shaped, and varnished by hand, resulting in a level of precision and refinement that simply cannot be replicated by machines.",
+        "<strong>Tonal Superiority</strong>: One of the most significant factors contributing to the high cost of handmade violins is their superior sound quality. Luthiers tune and adjust each instrument to achieve the perfect balance of warmth, clarity, and projection, resulting in a sound that is rich, nuanced, and deeply expressive.",
+        "<strong>Long Term Investment</strong>: Handmade violins are often considered heirloom-quality instruments that can appreciate in value over time. As rare and exceptional examples of craftsmanship, they have the potential to become valuable assets for collectors and musicians alike."
+       ]
+      ]
+     ],
+     "f": []
+    },
+    {
+     "h": "Factory vs. Handmade: Weighing the Pros and Cons",
+     "b": [
+      [
+       "p",
+       "While handmade violins are revered for their craftsmanship and sound quality, factory-made instruments offer their own set of advantages and drawbacks:"
+      ],
+      [
+       "h3",
+       "Factory-Made Violins"
+      ],
+      [
+       "h4",
+       "Pros"
+      ],
+      [
+       "ul",
+       [
+        "<strong>Affordability</strong>: Violins made in factory are more affordable than their handmade counterparts. A handmade made violin depending on different factors could cost anywhere from $4000 to $30,000. Wilst a factory made violin could cost under $500 making them a popular choice for beginners and budget conscious musicians.",
+        "<strong>Accessibility</strong>: They are widely available and accessible, an ideal choice for beginners who just want something fast to start playing on."
+       ]
+      ],
+      [
+       "h4",
+       "Cons"
+      ],
+      [
+       "ul",
+       [
+        "<strong>Lack of Individuality</strong>: Factory-made violins often lack the unique character and personality found in handmade instruments, as they are mass-produced. While some factory-made violins offer limited customization options, they generally cannot match the level of customization available with handmade instruments.",
+        "<strong>Limited Tonal Complexity</strong>: Due to the mass production process, factory-made violins may lack the rich tonal complexity and depth found in handmade instruments. The sound produced by factory-made violins can often be more uniform and less nuanced."
+       ]
+      ],
+      [
+       "p",
+       "In conclusion, handmade violins are more expensive because they're made with great care and skill using the best materials available. Each one is unique, with its own special sound."
+      ],
+      [
+       "p",
+       "While they might seem pricey, they represent a long tradition of craftsmanship and artistry that is worth every penny spent."
+      ]
+     ],
+     "f": [
+      "73df316c"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "price",
+   "lang": "sv",
+   "slug": "varför-är-handgjorda-violiner-så-dyra",
+   "title": "Varför är handgjorda violiner så dyra?",
+   "pub": "2024-04-25T08:23:33.579Z",
+   "mod": "2025-01-07T22:11:12.211Z",
+   "min": 2,
+   "desc": "Varför en handgjord fiol kostar mer än en fabrikstillverkad: trä, arbete, ljud och värde över tid, med för- och nackdelar.",
+   "cover": "51de7e30",
+   "og": "51de7e30",
+   "caption": "",
+   "sections": [
+    {
+     "h": "",
+     "b": [
+      [
+       "p",
+       "Handgjorda violiner är ofta kända för sin överlägsna kvalitet och härliga ljud. Tillverkade av skickliga fiolbyggare som ägnar år att finslipa sina hantverk, varje handgjord fiol är ett mästerverk av precision och konstnärskap. Men varför behöver en handgjord fiol kosta så mycket?"
+      ],
+      [
+       "ol",
+       [
+        "<strong>Materialkvalitet:</strong> De är vanligtvis konstruerade med träslag av högsta kvalitet, noggrant utvalda för sina tonala egenskaper. För Karpatis mest exklusiva instrument handplockas träslag mellan 100 och 200 år. Dessa material har klarat sig egenom tidens gång och utvecklats i textur och resonans. De har en unik tonkvalitet som är svår att hitta i billigare instrument.",
+        "<strong>Hantverket:</strong> Till skillnad från fabrikstillverkade, är handgjorda violiner tillverkade med noggrann omsorg och uppmärksamhet på detaljer. Varje instrument är noggrant snidat, format och lackerat för hand, vilket resulterar i en nivå av precision som helt enkelt inte kan replikeras av maskiner.",
+        "<strong>Ljudkvalitet:</strong> En av de viktigaste faktorerna som bidrar till de höga kostnaderna för handgjorda violiner är deras ljudkvalitet. Fiolbyggare justerar varje instrument för att uppnå den perfekta balansen mellan värme, klarhet och projektion, vilket resulterar i ett ljud som är rikt, djupt och nyanserat.",
+        "<strong>Långsiktig investering:</strong> En etablerad fiolbyggare med stor efterfrågan kommer ofta kräva högre priser, men detta kommer att göra det mer sannolikt att din violin kommer att öka i värde med tiden. Det anses ofta vara äldre instrument som kan öka i värde över tiden. Särskilt sällsynta och exceptionella violiner har potential att bli väldigt värdefulla för både samlare och musiker."
+       ]
+      ]
+     ],
+     "f": []
+    },
+    {
+     "h": "Fabriksgjord VS Handgjord violin - för och nackdelar",
+     "b": [
+      [
+       "p",
+       "Medan handgjorda fioler är prisade för sitt hantverk och ljudkvalitet, så har fabrikstillverkade instrument sina egna fördelar och nackdelar:"
+      ],
+      [
+       "h3",
+       "Fabrikstillverkade instrument"
+      ],
+      [
+       "h4",
+       "Fördelar"
+      ],
+      [
+       "ul",
+       [
+        "<strong>Pris:</strong> Violiner tillverkade i fabrik är betydliggt billigare än handgjorda. En handgjord fiol beroende på olika faktorer kan kosta allt från 40.000kr till 400.000. En fabrikstillverkad fiol skulle kunna kosta under 5000kr.",
+        "<strong>Tillgänglighet:</strong> De är allmänt lätt att få tag i en fabrikstilverkad fiol, vilket gör dem till ett idealiskt val för nybörjare som vill ha något snabbt att börja spela på."
+       ]
+      ],
+      [
+       "h4",
+       "Nackdelar"
+      ],
+      [
+       "ul",
+       [
+        "<strong>Brist på individualitet:</strong> Fabrikstillverkade violiner saknar ofta den unika karaktär och personlighet som finns i handgjorda instrument, eftersom de är massproducerade. Medan vissa fabrikstillverkade fioler erbjuder några få anpassningsmöjligheter, kan de i allmänhet inte matcha nivån som är tillgänglig med handgjorda instrument.",
+        "<strong>Begränsat ljud:</strong> På grund av massproduktionsprocessen kan fabrikstillverkade violiner sakna den rika tonala komplexiteten och djupet som finns i handgjorda instrument. Ljudet som produceras av fabrikstillverkade fioler kan ofta vara mer burkigt och mindre nyanserat."
+       ]
+      ],
+      [
+       "p",
+       "Sammanfattningsvis är handgjorda violiner dyrare eftersom de är gjorda med stor omsorg och skicklighet med de bästa tillgängliga materialen. Var och en är unik, med sitt eget speciella ljud. Även om de kan verka dyra, representerar de en lång tradition av hantverk som är värt varenda krona."
+      ]
+     ],
+     "f": [
+      "73df316c"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "day",
+   "lang": "en",
+   "slug": "a-day-trip-through-the-violin-maker-s-workshop",
+   "title": "A day trip through the violin maker's workshop",
+   "pub": "2024-02-02T12:09:26.898Z",
+   "mod": "2025-01-07T22:14:14.656Z",
+   "min": 2,
+   "desc": "From nine in the morning to seven in the evening with a violin maker in Stockholm’s Old Town: customers, repairs, renovation and building.",
+   "cover": "7f80e8a3",
+   "og": "7f80e8a3",
+   "caption": "",
+   "sections": [
+    {
+     "h": "",
+     "b": [
+      [
+       "p",
+       "The morning sun casts its first rays over Gamla Stan when the violin maker Karpati opens the doors to his workshop. Karpati's workshop, located on Baggensgatan, has been a creative home for violin building. But the winds of change are blowing, and Karpati has begun the renovation of his new workshop at Bollhusgränd 3."
+      ]
+     ],
+     "f": []
+    },
+    {
+     "h": "09:00 – The curtains open",
+     "b": [
+      [
+       "p",
+       "Karpati steps into the workshop, the walls of which are decorated with old violins and work tools. His day begins by inspecting ongoing projects and planning the day's work."
+      ]
+     ],
+     "f": []
+    },
+    {
+     "h": "09:30 – Customer meetings",
+     "b": [
+      [
+       "p",
+       "Karpati receives its first customers for the day. Some come to pick up their repaired instrument, others to find a new instrument to play on. Karpati listens to each customer's musical dreams. Together they form a plan to produce a unique violin that carries the customer's personal tone. Each violin is unique and carries a story that Karpati is dedicated to portraying."
+      ]
+     ],
+     "f": []
+    },
+    {
+     "h": "11:00 – Lunch break",
+     "b": [
+      [
+       "p",
+       "Just as the clock strikes eleven, Karpati takes a well-deserved break. He closes the workshop and walks to one of the old town's lunch spots. The local fish restaurant where the smell of fresh fish meets him is one of the best according to the violin maker."
+      ]
+     ],
+     "f": []
+    },
+    {
+     "h": "12:00 – Renovating the new workshop",
+     "b": [
+      [
+       "p",
+       "After returning to the workshop, Karpati sets about some renovation work. The new location at Bollhusgränd 3 is currently a diamond yet to be polished. Every detail of the renovation is carefully planned to create an inspiring and functional environment for his clients and artistic creations."
+      ]
+     ],
+     "f": [
+      "5f42e038"
+     ]
+    },
+    {
+     "h": "15:30 – Repairs",
+     "b": [
+      [
+       "p",
+       "The afternoon is spent repairing customers' instruments. Customers come in with all kinds of problems. Some have suffered a crack in their instrument and others need to have their bows rehaired. Karpati loves the challenge of giving old violins new life. His skill lies not only in building from scratch but also in nurturing and improving existing masterpieces."
+      ]
+     ],
+     "f": [
+      "9dbfa729"
+     ]
+    },
+    {
+     "h": "17:00 – Building of his own instruments",
+     "b": [
+      [
+       "p",
+       "Karpati reserves this time precisely to work on his own projects. He sits down with wood and tools and builds on his own violins and cellos. It is a time of personal creativity, where he lets his own ideas flow freely and gives life to unique finishes and techniques."
+      ]
+     ],
+     "f": [
+      "465a8043"
+     ]
+    },
+    {
+     "h": "19:00 – The day comes to an end",
+     "b": [
+      [
+       "p",
+       "As the sun sets over the city, Karpati closes the doors to the workshop. He carries today's lessons and experiences with him to the next day of violin building."
+      ]
+     ],
+     "f": []
+    }
+   ]
+  },
+  {
+   "key": "day",
+   "lang": "sv",
+   "slug": "en-dagsresa-genom-fiolbyggarens-verkstad",
+   "title": "En dagsresa genom fiolbyggarens verkstad",
+   "pub": "2023-12-22T14:19:01.887Z",
+   "mod": "2025-01-07T22:14:32.040Z",
+   "min": 2,
+   "desc": "Från nio på morgonen till sju på kvällen hos en fiolbyggare i Gamla stan: kunder, reparationer, renovering och eget bygge.",
+   "cover": "7f80e8a3",
+   "og": "7f80e8a3",
+   "caption": "",
+   "sections": [
+    {
+     "h": "",
+     "b": [
+      [
+       "p",
+       "Morgonsolen kastar sina första strålar över Gamla Stan när fiolbyggaren Karpati öppnar dörrarna till sin verkstad."
+      ],
+      [
+       "p",
+       "Karpati's verkstad, belägen på Baggensgatan, har varit ett kreativt hem för fiolbyggande. Men förändringens vindar blåser, och Karpati har påbörjat renoveringen av sin nya lokal på Bollhusgränd 3."
+      ]
+     ],
+     "f": []
+    },
+    {
+     "h": "09:00 – Gardinerna öppnas",
+     "b": [
+      [
+       "p",
+       "Karpati stiger in i verkstaden, vars väggar är prydda med gamla fioler och arbetsverktyg. Hans dag börjar med att inspektera pågående projekt och planera dagens arbete."
+      ]
+     ],
+     "f": []
+    },
+    {
+     "h": "09:30 – Kundmöten",
+     "b": [
+      [
+       "p",
+       "Karpati tar emot sina första kunder för dagen. Vissa kommer för att hämta sitt lagade instrument, andra för att hitta något nytt att spela på. Karpati lyssnar till varje kunds musikaliska drömmar. Tillsammans formar de en plan för att ta fram en unik fiol som bär på kundens personliga ton. Varje fiol är unik och bär på en historia som Karpati är dedikerad till att gestalta."
+      ]
+     ],
+     "f": []
+    },
+    {
+     "h": "11:00 – Lunchpaus",
+     "b": [
+      [
+       "p",
+       "Precis när klockan slår elva, tar Karpati en välförtjänt paus. Han stänger verkstaden och promenerar till en av gamla stans lunchställen. Den lokala fiskrestaurangen där doften av färsk fisk möter honom är en av de bästa enligt fiolbyggaren."
+      ]
+     ],
+     "f": []
+    },
+    {
+     "h": "12:00 – Renovering av den nya lokalen",
+     "b": [
+      [
+       "p",
+       "Efter att ha återvänt till verkstaden sätter Karpati igång med lite renoveringsarbete. Den nya lokalen vid Bollhusgränd 3 är just nu en oslipad diamant. Varje detalj i renoveringen är noga planerad för att skapa en inspirerande och funktionell miljö för hans kunder och konstnärliga skapelser."
+      ]
+     ],
+     "f": [
+      "5f42e038"
+     ]
+    },
+    {
+     "h": "15:30 – Reparationer",
+     "b": [
+      [
+       "p",
+       "Eftermiddagen ägnas åt reparationer av kunders instrument. Kunder kommer in med alla slags besvär. Vissa har fått en spricka i sitt instrument och andra behöver få sin stråke taglad."
+      ],
+      [
+       "p",
+       "Karpati älskar utmaningen att ge gamla fioler nytt liv. Hans skicklighet ligger inte bara i att bygga från grunden utan också i att vårda och förbättra befintliga mästerverk. Varje ton och resonans är av stor vikt."
+      ]
+     ],
+     "f": [
+      "9dbfa729"
+     ]
+    },
+    {
+     "h": "17:00 – Byggande av egna instrument",
+     "b": [
+      [
+       "p",
+       "Denna tid reserverar Karpati just för att jobba på egna projekt. Han sätter sig ned med trä och verktyg och bygger på sina egna fioler och cellos. Det är en tid för personlig kreativitet, där han låter sina egna idéer flöda fritt och ger liv åt unika lackeringar och tekniker."
+      ]
+     ],
+     "f": [
+      "465a8043"
+     ]
+    },
+    {
+     "h": "19:00 – Dagen avslutas",
+     "b": [
+      [
+       "p",
+       "När solen sjunker över staden stänger Karpati dörrarna till verkstaden. Han bär med sig dagens lärdomar och erfarenheter till nästa dag av fiolbyggande."
+      ]
+     ],
+     "f": []
+    }
+   ]
+  },
+  {
+   "key": "rehair",
+   "lang": "en",
+   "slug": "the-art-of-rehairing-a-bow",
+   "title": "The art of rehairing a bow",
+   "pub": "2024-02-01T12:35:15.812Z",
+   "mod": "2025-01-07T22:19:48.242Z",
+   "min": 2,
+   "desc": "How a violin bow is rehaired: how the horsehair is sorted, how many hairs a bow takes and how they are fitted. With two videos.",
+   "cover": "760ae544",
+   "og": "6c50b189",
+   "caption": "",
+   "sections": [
+    {
+     "h": "",
+     "b": [
+      [
+       "p",
+       "Restoring a violin bow to its best condition requires weird techniques and an unwavering attention to detail. This article provides an insight into how to buy the best quality horsetail and the expertise required to do a rehairing job well."
+      ],
+      [
+       "p",
+       "Restringing a bow involves replacing the worn hair, a component responsible for producing the bow's sound. As time goes by, the hair loses its effectiveness due to wear and tear, making rehairing your violin bow an essential routine for any serious violinist."
+      ]
+     ],
+     "f": []
+    },
+    {
+     "h": "Getting premium horsehair",
+     "b": [
+      [
+       "p",
+       "Choosing the finest horsehair is like going on an expedition. The most sought after hair comes from stallions living in the frigid regions of Mongolia. Here, the harsh climate promotes the growth of thick, coarse hair that is ideal for violin and cello playing."
+      ],
+      [
+       "p",
+       "Once the precious hair is collected, it is carefully hand-sorted and graded based on thickness, color and strength. This selection process, which requires a keen eye, is an art form in itself and a crucial factor in making a bow truly great."
+      ],
+      [
+       "video",
+       "https://www.youtube.com/watch?v=dac8_g0UNnY"
+      ],
+      [
+       "p",
+       "The video in the link shows how the selection process works."
+      ]
+     ],
+     "f": [
+      "06f4f295",
+      "af01a949"
+     ]
+    },
+    {
+     "h": "Mastery of the art",
+     "b": [
+      [
+       "p",
+       "Rehairing a violin bow requires patience and technical skill. Every step, from removing old hair to attaching the new hair, affects the sound quality and balance of the bow. It starts with a thorough arch cleaning and careful preparation of the new hair. Usually between 150-200 hairs are carefully selected for a violin bow. The hair is bundled and soaked in water to increase its flexibility. These hairs are then carefully fitted into the frame."
+      ],
+      [
+       "p",
+       "Violin maker Karpati uses a specialized tool called a bow-tagging clamp to hold the hair in place while he attaches it to the bow. He attaches great importance to the hair being stretched evenly, which is crucial to producing the best possible sound."
+      ],
+      [
+       "p",
+       "Here is a video where Karpati shows from start to finish, the art of rehairing a bow:"
+      ],
+      [
+       "video",
+       "https://youtu.be/ndsN3b4AK8Q?si=mrqOVqflFVIsTveW"
+      ]
+     ],
+     "f": [
+      "2237b73d"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "rehair",
+   "lang": "sv",
+   "slug": "konsten-i-att-tagla-en-stråke",
+   "title": "Konsten i att tagla en stråke",
+   "pub": "2023-10-20T13:05:12.809Z",
+   "mod": "2025-01-07T22:25:08.874Z",
+   "min": 2,
+   "desc": "Så taglas en fiolstråke om: hur taglet sorteras, hur många tagelstrån som går åt och hur de fästs i stråken. Med två filmer.",
+   "cover": "760ae544",
+   "og": "6c50b189",
+   "caption": "",
+   "sections": [
+    {
+     "h": "",
+     "b": [
+      [
+       "p",
+       "Att återställa en fiolsstråke till dess bästa skick kräver underliga tekniker och en känsla för detaljer. Den här artikeln ger en inblick i hur man köper tagel av bästa kvalitet och vilken expertis som krävs för att utföra en omtagling riktigt bra."
+      ],
+      [
+       "p",
+       "Att tagla om en stråke innebär att det utslitna taglet byts ut, en komponent som är ansvarig för att producera stråkens ljud. Allt eftersom tiden går förlorar tagelet sin effektivitet på grund av slitage, vilket gör omtagling av sin fiolstråke till en viktig rutin för alla seriösa violinister."
+      ]
+     ],
+     "f": []
+    },
+    {
+     "h": "Få tag i premium tagelhår",
+     "b": [
+      [
+       "p",
+       "Att välja det finaste tagelhåret är ungefär som att ge sig ut på en expedition. Det mest eftertraktade håret kommer från hingstar som bor i de kyliga områdena i Mongoliet."
+      ],
+      [
+       "p",
+       "Här främjar det hårda klimatet tillväxten av kraftigt, grovt hår som är idealiskt för fiol och cello spel."
+      ],
+      [
+       "p",
+       "När det dyrbara håret samlats in, gör man en noggrann handsortering och gradering baserat på tjocklek, färg och styrka. Denna urvalsprocess, som kräver ett skarpsinnigt öga, är en konstform i sig och en avgörande faktor för att en stråke ska bli riktigt bra."
+      ],
+      [
+       "video",
+       "https://www.youtube.com/watch?v=dac8_g0UNnY"
+      ],
+      [
+       "p",
+       "Videon i länken visar hur urvalsprocessen går till."
+      ]
+     ],
+     "f": [
+      "06f4f295",
+      "af01a949"
+     ]
+    },
+    {
+     "h": "Behärskning av konsten",
+     "b": [
+      [
+       "p",
+       "Att tagla om en fiolstråke kräver tålamod och teknisk skicklighet. Varje steg, från att ta bort gammalt hår till fästning av det nya håret, påverkar stråkens ljudkvalitet och balans."
+      ],
+      [
+       "p",
+       "Det börjar med en noggrann bågrengöring och förberedelse av det nya håret. Vanligtvis är mellan 150-200 hårstrån utvalda för en fiolstråke."
+      ],
+      [
+       "p",
+       "Håret buntas ihop och blötläggs i vatten för att öka dess flexibilitet. Dessa hårstrån är sedan försiktigt inpassade i bågen."
+      ],
+      [
+       "p",
+       "Fiolbyggaren Karpati använder ett specialiserat verktyg som kallas båge-taglings-klämma för att hålla håret på plats medan han fäster det på bågen. Han lägger stor vikt vid att håret spänns jämnt, vilket är avgörande för att få fram bästa möjliga ljud."
+      ],
+      [
+       "p",
+       "Här finns en video där Karpati visar från start till slut, konsten i att tagla om en stråke:"
+      ],
+      [
+       "video",
+       "https://youtu.be/ndsN3b4AK8Q?si=mrqOVqflFVIsTveW"
+      ]
+     ],
+     "f": [
+      "2237b73d"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "wood",
+   "lang": "en",
+   "slug": "from-forest-to-violin-the-journey-of-fine-wood-in-violin-making",
+   "title": "From forest to violin: The journey of fine wood in violin making",
+   "pub": "2023-11-10T14:34:47.660Z",
+   "mod": "2025-01-07T22:28:08.721Z",
+   "min": 2,
+   "desc": "Spruce from the Alps and maple from Transylvania. How the wood for a Karpati violin is chosen, and what happens to it in the workshop.",
+   "cover": "ca78dda8",
+   "og": "ca78dda8",
+   "caption": "",
+   "sections": [
+    {
+     "h": "",
+     "b": [
+      [
+       "p",
+       "In Gamla Stan, Stockholm, there exists a workshop where the art of violin making is elevated to an exquisite form. Meet Karpati, a renowned violin maker whose instruments have captivated the hearts of musicians around the world. This is the story of Karpati's meticulous process, from the selection of wood to the creation of his masterpieces."
+      ]
+     ],
+     "f": []
+    },
+    {
+     "h": "Alpine Slopes of Italy and Transylvanian Maple",
+     "b": [
+      [
+       "p",
+       "At the core of Karpati's craft lies the carefully chosen materials. The spruce he selects hails from the alpine slopes of Italy, where the slow growth and unique climate contribute to the wood's exceptional acoustic properties. This choice is not random; it's a concsius decision to ensure that each note played on a Karpati violin resonates with warmth and clarity."
+      ],
+      [
+       "p",
+       "Karpati understands the significance of using wood with character, and the maple from Transylvania brings a distinct richness and depth to his instruments. The collaboration of these two woods forms the foundation for the sonic masterpiece that is a Karpati violin."
+      ]
+     ],
+     "f": []
+    },
+    {
+     "h": "The Quest for Timeless Beauty: 100 to 200-Year-Old Woods",
+     "b": [
+      [
+       "p",
+       "Karpati's commitment extends to the age of the wood he employs. For his most exclusive instruments, Karpati handpicks woods aged between 100 to 200 years. These seasoned materials have weathered the passage of time, evolving in texture and resonance, and possess a unique tonal quality that is unmatched."
+      ],
+      [
+       "p",
+       "The meticulous selection of aged woods is not just a nod to tradition but a deliberate pursuit of perfection. Karpati knows that the soul of the wood deepens with age, enriching the instrument with a resonance that only time can bestow. It's this dedication to using the finest and most mature materials that sets Karpati's creations apart, making them coveted by musicians and collectors alike."
+      ]
+     ],
+     "f": [
+      "130e69e3"
+     ]
+    },
+    {
+     "h": "The Journey to Gamla Stan: Crafting the Masterpiece",
+     "b": [
+      [
+       "p",
+       "Once the wood is carefully selected and acquired, the next chapter of Karpati's journey unfolds within the walls of his workshop in Gamla Stan. This is where raw materials transform into musical works of art under Karpati's skilled hands."
+      ],
+      [
+       "p",
+       "The crafting process involves precision, patience, and an intimate understanding of the unique qualities of each piece of wood. From carving and shaping to the varnishing and final assembly."
+      ]
+     ],
+     "f": []
+    }
+   ]
+  },
+  {
+   "key": "wood",
+   "lang": "sv",
+   "slug": "från-skog-till-fiol-resan-av-fint-trä-i-fiol-framställning",
+   "title": "Från skog till fiol: Resan av fint trä i fiol framställning",
+   "pub": "2023-11-10T15:14:45.601Z",
+   "mod": "2025-01-07T22:32:02.270Z",
+   "min": 2,
+   "desc": "Gran från Alperna och lönn från Transsylvanien. Så väljs träet till en Karpati-fiol, och det här händer med det i verkstaden.",
+   "cover": "ca78dda8",
+   "og": "ca78dda8",
+   "caption": "",
+   "sections": [
+    {
+     "h": "",
+     "b": [
+      [
+       "p",
+       "I Gamla Stan, Stockholm, finns en verkstad där violinkonsten förhöjs till en utsökt form. Möt Karpati, en känd fiolbyggare vars instrument har charmat musikers hjärtan runt om i världen. Det här är historien om Karpatis noggranna process, från valet av trä till byggandet av hans mästerverk."
+      ]
+     ],
+     "f": []
+    },
+    {
+     "h": "Gran från Italienska alpin sluttningar och Transylvanisk lönn",
+     "b": [
+      [
+       "p",
+       "Kärnan i Karpatis hantverk ligger de noggrant utvalda materialen. Granen han väljer kommer från Italiens alpsluttningar, där den långsamma tillväxten och det unika klimatet bidrar till träets exceptionella akustiska egenskaper. Detta val är inte slumpmässigt; det är ett medvetet beslut att se till att varje ton som spelas på en Karpati-fiol ger en klang med värme och klarhet."
+      ],
+      [
+       "p",
+       "Som komplement till den italienska granen kommer lönnen från den förtrollande regionen Transsylvanien. Karpati förstår betydelsen av att använda trä med karaktär, och lönnen från Transsylvanien tillför en distinkt rikedom och djup till sina instrument. Samarbetet mellan dessa två träslag utgör grunden för det soniska mästerverket; en Karpati-fiol."
+      ]
+     ],
+     "f": []
+    },
+    {
+     "h": "Jakten på tidlös skönhet: 100 till 200 år gammalt trä",
+     "b": [
+      [
+       "p",
+       "En viktig del till Karpati's instrument har med åldern på träet han använder. För sina mest exklusiva instrument handplockar han träslag mellan 100 och 200 år. Dessa gamla material har klarat tidens gång, utvecklats i textur och resonans, och har en unik tonkvalitet som är utöver det vanliga."
+      ],
+      [
+       "p",
+       "Karpati vet att träets själ fördjupas med åldern, vilket berikar instrumentet med en resonans som bara tiden kan ge. Det är denna hängivenhet att använda de finaste och mest mogna materialen som skiljer Karpatis skapelser åt."
+      ]
+     ],
+     "f": [
+      "130e69e3"
+     ]
+    },
+    {
+     "h": "Resan till gamla stan: byggandet av instrumenten",
+     "b": [
+      [
+       "p",
+       "När träet med de rätta egenskaperna har valts ut utspelar sig nästa kapitel av Karpati's resa inom väggarna i hans verkstad i Gamla Stan. Det är här råvaror förvandlas till musikaliska konstverk under Karpatis skickliga händer."
+      ],
+      [
+       "p",
+       "Hantverksprocessen involverar precision, tålamod och en intim förståelse för de unika egenskaperna hos varje trästycke. Sedan börjar det tålmodiga arbetet att snida fram och forma violinens konturer som sedan avslutas med lackering och slutgustering."
+      ]
+     ],
+     "f": []
+    }
+   ]
+  },
+  {
+   "key": "buy",
+   "lang": "en",
+   "slug": "know-how-to-buy-a-violin-that-fits-perfectly-for-you",
+   "title": "Know how to buy a violin that fits perfectly for you",
+   "pub": "2023-09-07T11:18:36.955Z",
+   "mod": "2025-01-13T08:53:21.742Z",
+   "min": 3,
+   "desc": "How to choose a violin and bow: your level and goals, whom to ask, how to try instruments, and what to think about when setting a budget.",
+   "cover": "befa892e",
+   "og": "befa892e",
+   "caption": "",
+   "sections": [
+    {
+     "h": "",
+     "b": [
+      [
+       "p",
+       "Going in search of the perfect violin and bow is an enchanting journey."
+      ],
+      [
+       "p",
+       "But it can also be very clever, some people don't know what they are looking for and can then end up in an eternal search, while others buy the first thing they put their hands on."
+      ],
+      [
+       "p",
+       "In this article, we will explore the journey of choosing the perfect violin and bow to suit your needs, experience level and musical ambitions.."
+      ]
+     ],
+     "f": []
+    },
+    {
+     "h": "Assess your level of play and your goals",
+     "b": [
+      [
+       "p",
+       "Before entering the world of violin selection, it is important to honestly evaluate your level of playing and your goals. Are you a beginner, somewhere in between or an advanced musician?"
+      ],
+      [
+       "p",
+       "Understanding your current skillset will help you decide what kinds of instruments are appropriate to consider. In addition, it is good to reflect on your musical ambitions. Do you want to pursue a professional career or play just for fun? Clarifying your goals will help you choose an instrument that aligns with your long-term vision."
+      ]
+     ],
+     "f": []
+    },
+    {
+     "h": "Seek expert advice",
+     "b": [
+      [
+       "p",
+       "Consulting with an experienced violin teacher or a well-recommended violin builder is invaluable when looking for a new instrument."
+      ],
+      [
+       "p",
+       "Such a person with a lot of experience can assess your playing style, preferences and technical requirements to give you good recommendations. However, you shouldn't put all your focus on what other people think you should play, but their expertise will help you navigate the endless range of stringed instruments, giving you a good foundation to go on."
+      ]
+     ],
+     "f": [
+      "11935ca0"
+     ]
+    },
+    {
+     "h": "Experience",
+     "b": [
+      [
+       "p",
+       "It is important to experience the instruments for real by visiting several violin studios and instrument dealers. Take advantage of the opportunities to play a variety of instruments, experiment with different violin and string combinations. Pay attention to how each instrument feels in your hands, the responsiveness of the strings, and how well it resonates sound. Getting to play the instruments yourself will help you understand what kind of sounds you prefer and which ones you like less."
+      ],
+      [
+       "p",
+       "Do you prefer a warm, mellow sound or a bright, vibrant one? Remember, the perfect violin should fit in with your musical personality and inspire you to be able to play effortlessly."
+      ]
+     ],
+     "f": []
+    },
+    {
+     "h": "Consider budget and long-term investments",
+     "b": [
+      [
+       "p",
+       "When choosing a violin, it's important to consider your budget and the long-term investment that comes with owning a string instrument."
+      ],
+      [
+       "p",
+       "Decide on a comfortable price range that suits you. While it's tempting to pick the most expensive instrument available, remember that the perfect violin is one that sounds perfect to you, not what other teachers or friends think."
+      ],
+      [
+       "p",
+       "It's worth investing in a quality instrument that will serve you well for years to come and may even go up in value over the years."
+      ]
+     ],
+     "f": [
+      "9dbfa729"
+     ]
+    },
+    {
+     "h": "Explore different brands and manufacturers",
+     "b": [
+      [
+       "p",
+       "Although there are well-known violin builders and brands in the industry, you should not limit yourself to just their range. Each violin is unique and different manufacturers build instruments with distinct characteristics."
+      ],
+      [
+       "p",
+       "Visit several artisans, both established and new, to discover hidden gems that may be just what you're looking for."
+      ],
+      [
+       "p",
+       "Engage with other musicians, attend concerts and seek recommendations to gain even more knowledge about the options available."
+      ]
+     ],
+     "f": [
+      "5bcb2963"
+     ]
+    },
+    {
+     "h": "Trust your intuition",
+     "b": [
+      [
+       "p",
+       "Ultimately, the journey to find the perfect stringed instrument is a personal one. Trust your instincts and listen to your intuition."
+      ],
+      [
+       "p",
+       "An instrument should resonate with you on an emotional level and should make you want to play even more. Don't rush the decision-making process; take the time to find an instrument that truly captivates you and sparks joy in your own musical yourney."
+      ]
+     ],
+     "f": []
+    }
+   ]
+  },
+  {
+   "key": "buy",
+   "lang": "sv",
+   "slug": "hur-väljer-man-den-perfekta-fiolen-och-stråken",
+   "title": "Hur väljer man den perfekta fiolen och stråken?",
+   "pub": "2023-09-07T07:36:10.499Z",
+   "mod": "2025-01-13T08:58:11.059Z",
+   "min": 3,
+   "desc": "Så väljer du fiol och stråke: din nivå och dina mål, vem du kan fråga, hur du provar instrument och hur du tänker kring budget.",
+   "cover": "befa892e",
+   "og": "befa892e",
+   "caption": "",
+   "sections": [
+    {
+     "h": "",
+     "b": [
+      [
+       "p",
+       "Att ge sig ut på jakt efter en perfekt fiol och stråke är en förtrollande resa fylld av upptäckter."
+      ],
+      [
+       "p",
+       "Men det kan också vara väldigt klurigt, vissa vet inte vad de letar efter och kan då hamna i ett evigt sökande, medan andra köper det första deras händer sätter stråken på."
+      ],
+      [
+       "p",
+       "I den här artikeln kommer vi att utforska resan av att välja den perfekta fiolen och stråken som passar dina behov, erfarenhetsnivå och musikaliska ambitioner."
+      ]
+     ],
+     "f": []
+    },
+    {
+     "h": "Bedöm din spelnivå och dina mål",
+     "b": [
+      [
+       "p",
+       "Innan du går in i fiol valets värld är det viktigt att ärligt utvärdera din spelnivå och dina mål. Är du en nybörjare, någonstans mittemellan eller en avancerad musiker?"
+      ],
+      [
+       "p",
+       "Att förstå din nuvarande kompetens hjälper dig att avgöra vilka slags instrument som är lämpligt att överväga. Dessutom är det bra att reflektera över dina musikaliska ambitioner. Vill du göra en professionell karriär eller spela enbart för kul skull? Att klargöra dina mål kommer att hjälpa dig att välja ett instrument som är i linje med din långsiktiga vision."
+      ]
+     ],
+     "f": []
+    },
+    {
+     "h": "Sök expertråd",
+     "b": [
+      [
+       "p",
+       "Att rådgöra med en erfaren fiollärare eller en välrekommenderad fiolbyggare är ovärderligt när du är på jakt efter ett nytt instrument."
+      ],
+      [
+       "p",
+       "En sån person med mycket erfarenhet kan bedöma din spelstil, preferenser och tekniska krav för att ge dig bra rekommendationer. Dock ska du inte lägga all din fokus på vad andra tycker att du borde spela på, men deras expertis kommer att hjälpa dig att navigera i det oändliga utbudet av stråkinstrument, vilket ger dig en bra grund att gå på."
+      ]
+     ],
+     "f": [
+      "11935ca0"
+     ]
+    },
+    {
+     "h": "Lek och upplev",
+     "b": [
+      [
+       "p",
+       "Det är viktigt att få uppleva instrumenten på riktigt genom att besöka flera violin ateljer och instrumenthandlare. Dra nytta av möjligheterna att spela en mängd olika instrument, experimentera med olika fiol och stråkkombinationer. Var uppmärksam på hur varje instrument känns i dina händer, strängarnas lyhördhet och hur bra den resonerar ut ljud. Att själv få spela på instrumenten hjälper dig att förstå vilket slags ljud du föredrar och vilka du tycker mindre om."
+      ],
+      [
+       "p",
+       "Föredrar du ett varmt, mjukt ljud eller ett ljust, levande? Kom ihåg att den perfekta fiolen borde passa in med din musikaliska personlighet och inspirera dig att kunna spela utan ansträngning."
+      ]
+     ],
+     "f": []
+    },
+    {
+     "h": "Tänk på budget och långsiktiga investeringar",
+     "b": [
+      [
+       "p",
+       "När du väljer en fiol är det viktigt att överväga din budget och den långsiktiga investeringen som kommer med att äga ett stråkinstrument."
+      ],
+      [
+       "p",
+       "Bestäm en bekväm prisklass som passar dig. Även om det är frestande att välja det dyraste instrumentet som finns, kom ihåg att den perfekta fiolen är en som låter perfekt för just dig och inte vad andra lärare eller vänner tycker."
+      ],
+      [
+       "p",
+       "Det är värt att investera i ett kvalitetsinstrument som kommer att tjäna dig väl under många år framöver och som kanske till och med går upp i pris genom åren."
+      ]
+     ],
+     "f": [
+      "9dbfa729"
+     ]
+    },
+    {
+     "h": "Utforska olika varumärken och tillverkare",
+     "b": [
+      [
+       "p",
+       "Även om det finns kända fiolbyggare och varumärken i branschen, borde du inte begränsa till just deras utbud. Varje fiol är unik och olika tillverkare bygger instrument med distinkta egenskaper."
+      ],
+      [
+       "p",
+       "Besök flera hantverkare, både etablerade och nya, för att upptäcka dolda pärlor som kanske år just det du letar efter."
+      ],
+      [
+       "p",
+       "Engagera dig med andra musiker, gå på konserter och sök rekommendationer för att få ännu mer kunskap om de alternativ som finns att välja på."
+      ]
+     ],
+     "f": [
+      "5bcb2963"
+     ]
+    },
+    {
+     "h": "Lita på dina instinkter",
+     "b": [
+      [
+       "p",
+       "I slutändan är resan att hitta det perfekta stråkinstrumentet en personlig resa. Lita på dina instinkter och lyssna på din intuition."
+      ],
+      [
+       "p",
+       "Ett instrument ska resonera med dig på en känslomässig nivå och ska få dig att vilja spela ännu mer. Förhasta inte beslutsprocessen; ta dig tid att hitta ett instrument som verkligen fängslar dig och väcker glädje i din egna musikaliska resa."
+      ]
+     ],
+     "f": []
+    }
+   ]
+  },
+  {
+   "key": "oldtown",
+   "lang": "en",
+   "slug": "challenges-and-rewards-that-come-with-being-a-professional-violin-maker-in-old-town",
+   "title": "Challenges and rewards that come with being a professional violin maker in Old Town",
+   "pub": "2023-08-23T13:05:46.361Z",
+   "mod": "2025-01-13T09:09:14.828Z",
+   "min": 3,
+   "desc": "What it is like to work as a violin maker in Stockholm’s Old Town: visitors at the window, sloping walls, quiet mornings and ghost stories.",
+   "cover": "91336fb9",
+   "og": "91336fb9",
+   "caption": "",
+   "sections": [
+    {
+     "h": "",
+     "b": [
+      [
+       "p",
+       "Welcome to the streets of Gamla Stan, Stockholm, where the art of violin building can be seen amidst the historic beauty and vibrant culture."
+      ],
+      [
+       "p",
+       "As a professional violin maker embedded in this exciting neighborhood, the journey is not without its challenges. From curious tourists taking pictures to something belonging to the supernatural. Let's explore the obstacles and rewards that come with being a violin maker in this unique place."
+      ]
+     ],
+     "f": []
+    },
+    {
+     "h": "Tourists and distractions",
+     "b": [
+      [
+       "p",
+       "One of the challenges of having a violin studio in Gamla Stan is the influx of tourists."
+      ],
+      [
+       "p",
+       "While the charm of this historic district attracts visitors from all over the world, it can sometimes disturb the peaceful atmosphere required for delicate craftsmanship."
+      ],
+      [
+       "p",
+       "Baggensgatan where Karpati is located happens to be one with a truly vibrant history. Therefore, larger groups of tourists sometimes stroll by with camera in hand and often become curious about the inviting studio. Some with excessive curiosity may sometimes dive in and take pictures without being asked, and some observe the violin construction through the workshop window."
+      ],
+      [
+       "p",
+       "Managing interruptions and visitors' expectations can be a negative for focus and concentration, but can also be refreshing when a stranger comes to share something exciting."
+      ]
+     ],
+     "f": [
+      "bf1f8bf4"
+     ]
+    },
+    {
+     "h": "Renovation situation",
+     "b": [
+      [
+       "p",
+       "Renovating a studio in Gamla Stan can be an endeavor in itself."
+      ],
+      [
+       "p",
+       "The old walls and uneven floors that have stood for centuries can be obstacles when you want to spruce it up a bit. From aligning workbenches to ensuring a suitable environment for violin building, overcoming the structural intricacies can be time consuming and leave one carving more by feel. But it also provides an opportunity to preserve the historic character of the space."
+      ],
+      [
+       "p",
+       "Despite the challenges, being a violin maker in the Old Town offers a cozy and charming atmosphere."
+      ],
+      [
+       "p",
+       "The narrow cobbled streets, the colorful facades and the preserved architecture create a lovely atmosphere that can make anyone a little more creative."
+      ]
+     ],
+     "f": [
+      "a1afc821"
+     ]
+    },
+    {
+     "h": "Quiet environment in the middle of big Stockholm",
+     "b": [
+      [
+       "p",
+       "Although tourists can sometimes disturb the peace, Gamla Stan often offers a quiet break from the busy city. The quiet streets, especially in the early mornings or evenings, provide a peaceful backdrop."
+      ],
+      [
+       "p",
+       "The calm environment enables focused concentration and brings out the best in the craftsman's skill and artistry."
+      ],
+      [
+       "p",
+       "Located in the heart of Stockholm, Gamla Stan offers excellent accessibility for both the violin maker Karpati and his clientele. The central location means easy access to suppliers, musicians and potential customers. This creates networking opportunities and collaboration with musicians and artists from different parts of the city."
+      ]
+     ],
+     "f": [
+      "d07b854a"
+     ]
+    },
+    {
+     "h": "Spooky side of the city's charm",
+     "b": [
+      [
+       "p",
+       "In addition to its charm and history, some residents of Gamla Stan have shared exciting stories of paranormal encounters."
+      ],
+      [
+       "p",
+       "Over the years there have been reports of ghostly apparitions, unexplained sounds and inexplicable sensations that have left the townspeople both curious and amazed."
+      ],
+      [
+       "p",
+       "While these stories add an element of mystery to the neighborhood, they are not the defining characteristic of being a violin maker in Old Town. Rather, they contribute to all the stories and legends that have been passed down through the generations, making Gamla Stan an even more enchanting place to engage in violin building."
+      ]
+     ],
+     "f": [
+      "4a4c77f3"
+     ]
+    },
+    {
+     "h": "Conclusion",
+     "b": [
+      [
+       "p",
+       "Being a professional violin maker in Old Town offers its own challenges and rewards."
+      ],
+      [
+       "p",
+       "Overcoming the distractions of tourist traffic and navigating the intricacies of renovating a studio with sloping walls requires patience, adaptability and a love of the craft. But the rewards are more satisfying."
+      ],
+      [
+       "p",
+       "The central location and accessibility provide opportunities for collaboration and growth within the vibrant music community. Despite the obstacles, the joy of creating exquisite violins in this historic neighborhood is an endeavor that resonates with passion, tradition and the timeless beauty of music."
+      ]
+     ],
+     "f": []
+    }
+   ]
+  },
+  {
+   "key": "oldtown",
+   "lang": "sv",
+   "slug": "utmaningar-och-belöningar-som-kommer-med-att-vara-en-professionell-fiolbyggare-i-gamla-stan",
+   "title": "Utmaningar och belöningar som kommer med att vara en professionell fiolbyggare i Gamla Stan",
+   "pub": "2023-08-23T11:54:58.423Z",
+   "mod": "2025-01-13T09:18:44.529Z",
+   "min": 3,
+   "desc": "Hur det är att arbeta som fiolbyggare i Gamla stan: besökare vid fönstret, sneda väggar, tysta morgnar och spökhistorier.",
+   "cover": "91336fb9",
+   "og": "91336fb9",
+   "caption": "",
+   "sections": [
+    {
+     "h": "",
+     "b": [
+      [
+       "p",
+       "Välkommen till de förtrollande gatorna i Gamla Stan, Stockholm, där konsten för fiolbyggande syns mitt i den historiska skönheten och pulserande kulturen."
+      ],
+      [
+       "p",
+       "Som en professionell fiolbyggare inbäddad i denna spännande stadsdel är resan inte utan sina utmaningar. Från nyfikna turister som tar bilder till något som tillhör det övernaturliga. Låt oss utforska de hinder och belöningar som kommer med att vara fiolmakare på denna unika plats."
+      ]
+     ],
+     "f": []
+    },
+    {
+     "h": "Turister och distraktioner",
+     "b": [
+      [
+       "p",
+       "En av utmaningarna med att ha en violinatelje i Gamla Stan är tillströmningen av turister."
+      ],
+      [
+       "p",
+       "Medan charmen i denna historiska stadsdel lockar besökare från hela världen, kan den ibland störa den fridfulla atmosfären som krävs för känsligt hantverk."
+      ],
+      [
+       "p",
+       "Just Baggensgatan där Karpati håller till råkar vara en sådan med verkligt livlig historia. Därför strosar större klungor av turister ibland förbi med kamera i hand och blir ofta nyfikna på den inbjudande ateljen. Vissa med överskjutande nyfikenhet kan ibland dyka in och ta bilder utan förfrågan, och vissa iakttar fiol byggandet genom verkstadens fönster."
+      ],
+      [
+       "p",
+       "Att hantera avbrott och besökarnas förväntningar kan vara ett minus för fokus och koncentration, men kan också vara uppfriskande när en främmande person kommer för att dela med sig av något intressant."
+      ]
+     ],
+     "f": [
+      "bf1f8bf4"
+     ]
+    },
+    {
+     "h": "Renoverings situation",
+     "b": [
+      [
+       "p",
+       "De gamla väggarna och ojämna golven som har stått i århundraden kan utgöra hinder när man vill renovera och snygga till det lite. Från att rikta in arbetsbänkar till att platsbygga bokhyllor, att övervinna de strukturella krångligheterna kan vara tidskrävande och få en att snickra mer på känsla. Men det ger också en möjlighet att bevara utrymmets historiska karaktär."
+      ],
+      [
+       "p",
+       "Trots utmaningarna finns en unik fördel – den mysiga och charmiga atmosfären i denna historiska stadsdel."
+      ],
+      [
+       "p",
+       "De smala kullerstensgatorna, de färgglada fasaderna och den bevarade arkitekturen skapar en härlig atmosfär som kan göra vem som helst lite mer kreativ."
+      ]
+     ],
+     "f": [
+      "a1afc821"
+     ]
+    },
+    {
+     "h": "Lugn miljö mitt i stora Stockholm",
+     "b": [
+      [
+       "p",
+       "Även om turister ibland kan störa lugnet, erbjuder Gamla Stan ofta en lugn paus från den livliga staden runtom. De tysta gatorna, särskilt under de tidiga morgnarna eller kvällarna, ger en fridfull bakgrund för det noggranna arbetet med fiolbyggande."
+      ],
+      [
+       "p",
+       "Den lugna miljön möjliggör fokuserad koncentration och tar fram det bästa i hantverkares skicklighet och konstnärskap."
+      ],
+      [
+       "p",
+       "Beläget i hjärtat av Stockholm erbjuder Gamla Stan utmärkt tillgänglighet för både fiolbyggaren Karpati och hans kundkrets. Det centrala läget innebär enkel tillgång till leverantörer, musiker och potentiella kunder. Denna fördelaktiga skapar nätverksmöjligheter och samarbete med musiker och artister från olika delar av staden."
+      ]
+     ],
+     "f": [
+      "d07b854a"
+     ]
+    },
+    {
+     "h": "Spöklik sida av stadens charm",
+     "b": [
+      [
+       "p",
+       "Förutom dess charm och historia har några boende i Gamla Stan delat med sig av spännande historier om paranormala möten."
+      ],
+      [
+       "p",
+       "Under årens lopp har det förekommit rapporter om spöklika uppenbarelser, oförklarliga ljud och oförklarliga förnimmelser som har gjort stadsborna både nyfikna och förvånade."
+      ],
+      [
+       "p",
+       "Även om dessa berättelser tillför ett element av mystik till grannskapet, är de inte det avgörande Vilket gör Gamla Stan till en ännu mer förtrollande plats att ägna sig åt fiolbyggande."
+      ]
+     ],
+     "f": [
+      "4a4c77f3"
+     ]
+    },
+    {
+     "h": "Slutsats",
+     "b": [
+      [
+       "p",
+       "Att vara en professionell fiolmakare i Gamla Stan erbjuder sina egna utmaningar och belöningar."
+      ],
+      [
+       "p",
+       "Att övervinna distraktionerna från turisttrafiken och navigera i krångligheterna med att renovera en studio med sneda väggar kräver tålamod, anpassningsförmåga och kärlek till hantverket. Men belöningarna är mer tillfredsställande – från den mysiga och charmiga platsen som väcker kreativitet till den lugna miljön som främjar fokuserat arbete. Det centrala läget och tillgängligheten ger möjligheter till samarbete och tillväxt inom det pulserande musiksamhället. Trots hindren är glädjen att skapa ioler i denna historiska stadsdel en strävan som resonerar med passion, tradition och musikens tidlösa skönhet."
+      ]
+     ],
+     "f": []
+    }
+   ]
+  },
+  {
+   "key": "varnish",
+   "lang": "en",
+   "slug": "karpati-s-techniques-and-tips-for-a-beautiful-classic-varnish",
+   "title": "Karpati's techniques and tips for a beautiful classic varnish",
+   "pub": "2023-06-14T08:35:09.881Z",
+   "mod": "2025-01-13T09:28:28.931Z",
+   "min": 2,
+   "desc": "How a violin is varnished, step by step: mixing the varnish, brushing it on in thin layers, drying, and antiquing the surface.",
+   "cover": "931c951f",
+   "og": "931c951f",
+   "caption": "",
+   "sections": [
+    {
+     "h": "",
+     "b": [
+      [
+       "p",
+       "In the world of violin building, craftsmanship and attention to detail are most important. Among the many talented craftsmen, one name shines brightly: Karpati, a master violin maker known for his classical Italian-style instruments and unique lacquer techniques."
+      ],
+      [
+       "p",
+       "In this article, we will delve into Karpati's fascinating varnishing process, and find out just what makes Karpati's instruments stand out and achieve their charming appearance and resonance."
+      ]
+     ],
+     "f": []
+    },
+    {
+     "h": "Mixing the varnish",
+     "b": [
+      [
+       "p",
+       "Karpati begins by choosing the finest natural materials, including resins such as amber, copper or mastic, known for their tonal and protective properties."
+      ],
+      [
+       "p",
+       "These resins are dissolved in a carefully selected solvent, often a mixture of alcohol and oil, to create a liquid varnish."
+      ],
+      [
+       "p",
+       "To achieve the desired color and depth, Karpati pours in a pigment from natural sources and carefully mixes them into the lacquer mixture. This step allows him to bring out the warm, golden hues reminiscent of the classic Italian instruments."
+      ]
+     ],
+     "f": [
+      "bf0cb223",
+      "2839352f"
+     ]
+    },
+    {
+     "h": "Application",
+     "b": [
+      [
+       "p",
+       "When the lacquer mixture is prepared, Karpati skilfully applies it to the wooden surface of the violin. Using a brush or brush, he carefully covers the instrument in thin, transparent layers."
+      ],
+      [
+       "p",
+       "This technique allows the natural grain of the wood to shine through, making the instrument more appealing. One of Karpati's secrets to bringing out better sound characteristics in his instruments is to apply extremely thin layers of varnish but instead more of the color mixture."
+      ],
+      [
+       "p",
+       "This means that the vibration of the wood is not suffocated by a thick varnish. The instrument thus resonates better, at the same time that the varnish gets the same nice color but shows the wood's own appearance more."
+      ],
+      [
+       "p",
+       "After each layer of varnish is applied, Karpati patiently allows it to dry and harden before continuing with the next layer."
+      ],
+      [
+       "p",
+       "This process ensures an even and smooth finish, allowing the lacquer to protect the wood while improving its resonance."
+      ]
+     ],
+     "f": [
+      "ef8a30a7",
+      "1e4ba2dd"
+     ]
+    },
+    {
+     "h": "Antique treatment",
+     "b": [
+      [
+       "p",
+       "To complete the painting process, Karpati may choose to apply additional treatments."
+      ],
+      [
+       "p",
+       "This can, for example, be an antique treatment."
+      ],
+      [
+       "p",
+       "To begin antique processing, Karpati carefully selects suitable tools. These can include small knives, scrapers, brushes designed to mimic the wear and tear of previous centuries."
+      ],
+      [
+       "p",
+       "Karpati can also use special tools like this bottom a horse kit."
+      ],
+      [
+       "p",
+       "With a little creativity, he sets out to replicate the natural aging and patina characteristic of older violins."
+      ],
+      [
+       "p",
+       "Karpati's first step is to detail the wood surface."
+      ],
+      [
+       "p",
+       "Using the knives and scrapers, he carefully carves delicate lines, imitates wear patterns and creates small marks that mimic aging and wear."
+      ],
+      [
+       "p",
+       "These meticulous details give the violin the feel of an older classical Italian violin."
+      ],
+      [
+       "p",
+       "To further enhance the antique feel, Karpati can carefully add stains or dyes to specific areas. These additional treatments help create depth, emphasize the details."
+      ]
+     ],
+     "f": [
+      "9084f2c9"
+     ]
+    },
+    {
+     "h": "After patience and deep focus",
+     "b": [
+      [
+       "p",
+       "The end result of Karpati's varnishing process is a masterpiece that truly recalls the classical Italian violin tradition but with its own unique character."
+      ],
+      [
+       "p",
+       "The varnish not only protects the wood, but also adds depth, warmth and an unmistakable aesthetic charm to the instrument."
+      ]
+     ],
+     "f": [
+      "8d09797e",
+      "d7777651"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "varnish",
+   "lang": "sv",
+   "slug": "konsten-att-lacka-karpati-s-tekniker-och-tips-för-en-vacker-klassisk-lack",
+   "title": "Karpati's tekniker och tips för en vacker klassisk lack",
+   "pub": "2023-06-08T11:27:28.917Z",
+   "mod": "2025-01-13T09:44:41.361Z",
+   "min": 2,
+   "desc": "Så lackas en fiol, steg för steg: lacken blandas, penslas på i tunna lager och får torka, och ytan kan antikbehandlas.",
+   "cover": "931c951f",
+   "og": "931c951f",
+   "caption": "",
+   "sections": [
+    {
+     "h": "",
+     "b": [
+      [
+       "p",
+       "I en värld av fiolbygge är hantverk och känsla för detaljer viktigast av allt. Bland de många begåvade hantverkarna lyser ett namn starkt: Karpati, en mästar violinmakare känd för sina klassiska instrument i italiensk stil och unika lacktekniker."
+      ],
+      [
+       "p",
+       "I den här artikeln kommer vi att fördjupa oss i Karpatis fascinerande lackeringsprocess, och ta reda på just vad som får Karpati’s instrument att sticka ut och uppnå sitt charmiga utseende och resonans."
+      ]
+     ],
+     "f": []
+    },
+    {
+     "h": "Ihopblandning av lacken",
+     "b": [
+      [
+       "p",
+       "Karpati börjar med att välja de finaste naturliga materialen, inklusive hartser som bärnsten från Nya Zeeland eller mastix, kända för sina tonala och skyddande egenskaper men också den vackra färgen från den fossila kodan."
+      ],
+      [
+       "p",
+       "För att uppnå önskad färg och djup, häller Karpati in ett pigment från naturliga källor och blandar dem försiktigt i lack blandningen. Detta steg gör att han kan få fram de varma, gyllene nyanser som påminner om de klassiska italienska instrumenten."
+      ]
+     ],
+     "f": [
+      "bf0cb223",
+      "2839352f"
+     ]
+    },
+    {
+     "h": "Applicering",
+     "b": [
+      [
+       "p",
+       "När lack blandningen är förberedd applicerar Karpati den skickligt på fiolens träyta. Med hjälp av en borste eller pensel täcker han försiktigt instrumentet i tunna, genomskinliga lager."
+      ],
+      [
+       "p",
+       "Denna teknik låter träets naturliga ådring lysa igenom, vilket gör instrumentet mer tilltalande. En av Karpati's hemligheter till att få fram bättre ljud egenskaper i sina instrument är att lägga ytterst tunna lager lack men istället mer av färgblandningen."
+      ],
+      [
+       "p",
+       "Detta gör att träets vibration inte blir kvävt av en tjock lack. Instrumentet resonerar därmed bättre, samtidigt som lacken får samma fina färg men visar träets egna utseende mer."
+      ],
+      [
+       "p",
+       "Efter att varje lager av lack applicerats låter Karpati det tålmodigt torka och härda innan han fortsätter med nästa lager."
+      ],
+      [
+       "p",
+       "Denna process säkerställer en jämn och slät finish, vilket gör att lacken skyddar träet samtidigt som det förbättrar dess resonans."
+      ]
+     ],
+     "f": [
+      "ef8a30a7",
+      "1e4ba2dd"
+     ]
+    },
+    {
+     "h": "Antikbehandling",
+     "b": [
+      [
+       "p",
+       "För att slutföra lackering processen kan Karpati välja att applicera ytterligare behandlingar."
+      ],
+      [
+       "p",
+       "Detta kan till exempel vara en antikbehandling."
+      ],
+      [
+       "p",
+       "För att påbörja antikbehandling väljer Karpati noggrant ut lämpliga verktyg. Dessa kan inkludera små knivar, skrapor, borstar utformade för att efterlikna slitaget från tidigare århundraden."
+      ],
+      [
+       "p",
+       "Karpati kan också använda special verktyg som denna botten av en tagel sats."
+      ],
+      [
+       "p",
+       "Med lite kreativitet ger han sig ut för att replikera det naturliga åldrandet som är kännetecknande för äldre violiner."
+      ],
+      [
+       "p",
+       "Karpati's första steg är att detaljera träytan."
+      ],
+      [
+       "p",
+       "Med hjälp av knivarna och skraporna skapar han försiktigt ömtåliga linjer, imiterar slit mönster och skapar små märken som efterliknar åldring och slitage."
+      ],
+      [
+       "p",
+       "Dessa noggranna detaljer ger fiolen en känsla av äldre italienska stråkinstrument."
+      ],
+      [
+       "p",
+       "För att ytterligare förstärka antik känslan kan Karpati noggrant lägga till fläckar eller färgämnen på specifika områden. Dessa ytterligare behandlingar hjälper till att skapa djup och betona detaljerna."
+      ]
+     ],
+     "f": [
+      "9084f2c9"
+     ]
+    },
+    {
+     "h": "Efter tålamod och djupt fokus",
+     "b": [
+      [
+       "p",
+       "Slutresultatet av Karpati's lackeringsprocess är ett mästerverk som verkligen påminner om den klassiska italienska violin traditionen fast med sin egen unika karaktär."
+      ],
+      [
+       "p",
+       "Lacket skyddar inte bara träet utan framhäver också dess djup, värme och estetiska elegans, vilket låter instrumentet stråla av både visuell och auditiv skönhet."
+      ]
+     ],
+     "f": [
+      "8d09797e",
+      "d7777651"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "sound",
+   "lang": "en",
+   "slug": "violin-maker-karpati-s-secrets-to-making-a-really-good-sounding-violin",
+   "title": "Violin maker Karpati's secrets to making a really good sounding violin",
+   "pub": "2023-05-23T13:38:58.444Z",
+   "mod": "2025-01-13T11:43:24.060Z",
+   "min": 2,
+   "desc": "What shapes the sound of a violin: the wood, the thickness of the plates, the f-holes and the arching.",
+   "cover": "b5b51c4d",
+   "og": "b5b51c4d",
+   "caption": "",
+   "sections": [
+    {
+     "h": "",
+     "b": [
+      [
+       "p",
+       "Behind the making of each exceptionally good sounding violin is the skilled craftsmanship of an experienced violin maker. These craftsmen have a wealth of knowledge about the construction of the instrument, the science of acoustics and the secrets passed down through generations. In this article we explore the hidden secrets that violin maker Karpati uses to create violins with a truly exceptional sound."
+      ]
+     ],
+     "f": []
+    },
+    {
+     "h": "Choice of material",
+     "b": [
+      [
+       "p",
+       "The foundation of any good violin lies in the careful choice of wood."
+      ],
+      [
+       "p",
+       "Karpati begins by searching for woods with acoustic properties, usually with spruce for the top plate and maple for the back, sides, neck and shell. The selection process involves assessing factors such as the wood's density, grain and resonance. Karpati understands the importance of these characteristics and how they affect the tonal qualities of the instrument."
+      ],
+      [
+       "p",
+       "The wood that Karpati uses for his instruments is spruce from the alpine slopes of Italy and maple from Transylvania. On Karpati's most exclusive instruments, he uses woods that are from 100 to 200 years old precisely for their acoustic properties."
+      ]
+     ],
+     "f": [
+      "b85479e4"
+     ]
+    },
+    {
+     "h": "Thickness &amp; Soundholes",
+     "b": [
+      [
+       "p",
+       "One of the critical secrets lies in the gradation and thickness of the violin's plates. Karpati carefully cuts and shapes the top and back to create an optimal balance between flexibility and stiffness."
+      ],
+      [
+       "p",
+       "By carefully grading the plates, especially in the areas around the sound holes, Karpati achieves a desirable tonal response and enhances the instrument's resonance."
+      ],
+      [
+       "p",
+       "The design and placement of the sound holes (f-holes) are also crucial for Karpati's instruments. The F-holes contribute to several things: enhancing the instrument's resonance, controlling air flow, and allowing the violin to produce its characteristic timbre. Karpati uses precise measurements and variations in the shape, length and width of the sound holes to achieve specific tonal qualities and make the instrument sound even more."
+      ]
+     ],
+     "f": [
+      "0de72127"
+     ]
+    },
+    {
+     "h": "Arching of the plates",
+     "b": [
+      [
+       "p",
+       "The arching of the violin's plates is another secret weapon of violin maker Karpati."
+      ],
+      [
+       "p",
+       "The shape and curvature of the plates greatly affect the tonal properties of the instrument. Karpati carefully cuts the arch, to bring out tonal balance and response in the violin. The arching contributes to the violin's sound level and a warm, resonant and balanced tone."
+      ]
+     ],
+     "f": [
+      "890dea1f",
+      "1c7d815d"
+     ]
+    },
+    {
+     "h": "Ambition",
+     "b": [
+      [
+       "p",
+       "In addition to the technical aspects, one of the most important secrets lies in Karpati's ambition for craftsmanship. Years of experience, refined skills and understanding of the instrument help bring out really good sound and resonance in his violins. He has a deep connection to his craft and sees each instrument as a unique work of art. The material, the tools and the techniques are what separate the exceptional from the ordinary."
+      ]
+     ],
+     "f": []
+    }
+   ]
+  },
+  {
+   "key": "sound",
+   "lang": "sv",
+   "slug": "fiolbyggaren-karpati-s-hemligheter-till-att-tillverka-en-riktigt-bra-klingande-fiol",
+   "title": "Karpati’s hemligheter till att tillverka en riktigt bra klingande fiol",
+   "pub": "2023-05-23T13:31:48.579Z",
+   "mod": "2025-01-13T11:59:13.248Z",
+   "min": 2,
+   "desc": "Det här påverkar hur en fiol låter: träet, plattornas tjocklek, f-hålen och välvningen.",
+   "cover": "b5b51c4d",
+   "og": "b5b51c4d",
+   "caption": "",
+   "sections": [
+    {
+     "h": "",
+     "b": [
+      [
+       "p",
+       "Bakom tillverkandet av varje exceptionellt bra klingande fiol ligger hantverket av en erfaren fiolbyggare. Dessa hantverkare sitter på mycket kunskap om instrumentets konstruktion, vetenskapen om akustik och de hemligheter som gått i arv genom generationer. I den här artikeln utforskar vi de dolda hemligheterna som violinmakaren Karpati använder för att skapa fioler med ett riktigt exceptionellt ljud."
+      ]
+     ],
+     "f": []
+    },
+    {
+     "h": "Val av material",
+     "b": [
+      [
+       "p",
+       "Grunden för vilken bra violin som helst ligger i det noggranna valet av trä."
+      ],
+      [
+       "p",
+       "Karpati börjar med att söka efter träslag med akustiska egenskaper, vanligtvis med gran för topp plattan och lönn för rygg, sidor, hals och snäcka. Urvalsprocessen innebär att bedöma faktorer som träets densitet, ådring och resonans. Karpati förstår betydelsen av dessa egenskaper och hur de påverkar instrumentets tonala kvaliteter."
+      ],
+      [
+       "p",
+       "Det trä som Karpati använder för sina instrument är gran från alpsluttningarna i Italien och lönn från transylvanien. På Karpati’s mest exklusiva instrument använder han träslag som är från 100 till 200 år gammalt just för deras akustiska egenskaper."
+      ]
+     ],
+     "f": [
+      "b85479e4"
+     ]
+    },
+    {
+     "h": "Tjocklek &amp; Ljudhål",
+     "b": [
+      [
+       "p",
+       "En av de kritiska hemligheterna ligger i graderingen och tjockleken på fiolens plattor. Karpati skär och formar noggrant topp och baksida för att skapa en optimal balans mellan flexibilitet och styvhet."
+      ],
+      [
+       "p",
+       "Genom att noggrann gradering av plattorna, särskilt i områdena runt ljud hålen, uppnår Karpati en önskvärd tonal respons och förstärker instrumentets resonans."
+      ],
+      [
+       "p",
+       "Designen och placeringen av ljud hålen (f-hål), är också avgörande för Karpati’s instrument."
+      ],
+      [
+       "p",
+       "F-hålen bidrar till flera saker: att förstärka instrumentets resonans, kontrollera luftflödet och att låta fiolen producera sin karakteristiska klang. Karpati använder exakta mått och variationer i form, längd och bredd på ljud hålen för att uppnå specifika tonala kvaliteter och få instrumentet att låta ännu mer."
+      ]
+     ],
+     "f": [
+      "0de72127"
+     ]
+    },
+    {
+     "h": "Välvning",
+     "b": [
+      [
+       "p",
+       "Tekniken för att forma fiolens plattor är ett annat hemligt vapen hos fiolbyggaren Karpati."
+      ],
+      [
+       "p",
+       "Formen och krökningen av plattorna påverkar instrumentets tonala egenskaper mycket. Karpati skär noggrant välvningen, för att få fram tonal balans och respons i fiolen. Välvningen bidrar till fiolens ljudnivå och en varm, resonant och balanserad ton."
+      ]
+     ],
+     "f": [
+      "890dea1f",
+      "1c7d815d"
+     ]
+    },
+    {
+     "h": "Ambition",
+     "b": [
+      [
+       "p",
+       "Utöver de tekniska aspekterna ligger en av de viktigaste hemligheterna i Karpati’s ambition för hantverk. År av erfarenhet, raffinerade färdigheter och förståelse av instrumentet bidrar till att få fram riktigt bra ljud och resonans i hans fioler. Han har en djup koppling till sitt hantverk och ser varje instrument som ett unikt konstverk. Materialet, verktygen och teknikerna är det som skiljer det exceptionella från det vanliga."
+      ]
+     ],
+     "f": []
+    }
+   ]
+  }
+ ]
+}

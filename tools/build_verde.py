@@ -1,27 +1,35 @@
 #!/usr/bin/env python3
 """Builds the Verde preview pages (English and Swedish). Run from the repo root: python3 tools/build_verde.py
 Texts follow the approved-text document. Only facts confirmed by Mikael Karpati belong here."""
-import os, re
+import json, os, re
+from urllib.parse import quote as urlq
 from html import escape as esc
 
-CSS = '20261229a'
+CSS = '20261229b'
 SYMBOLS = open('tools/symbols.html').read()
 SCHEMA = open('tools/schema.json').read().strip()
 TEL = '<a href="tel:+46730203806">%s</a>'
-MAIL = '<a href="mailto:mikael@karpati-violins.com">mikael@karpati-violins.com</a>'
+MAIL = '<a href="mailto:info@karpati-violins.com">info@karpati-violins.com</a>'
 MAP = 'https://www.google.com/maps/search/?api=1&amp;query=Karpati+Violins+Bollhusgr%C3%A4nd+3C+Stockholm'
-PAGES = ['index', 'instrumentsales', 'bows', 'service', 'about', 'gallery', 'contact']   # same addresses as the live site; bows and about are new
+PAGES = ['index', 'instrumentsales', 'bows', 'service', 'about', 'gallery', 'blog', 'contact']   # same addresses as the live site; bows and about are new
 
 L = {
- 'en': dict(phone='+46 73-020 38 06', nav=dict(index='Home', instrumentsales='Instruments', bows='Bows', service='Repair', about='About', gallery='Gallery', contact='Contact'),
+ 'en': dict(phone='+46 73-020 38 06', nav=dict(index='Home', instrumentsales='Instruments', bows='Bows', service='Repair', about='About', gallery='Gallery', blog='Blog', contact='Contact'),
             other='Svenska', main='Main', home='Karpati Violins, home', call='Call Mikael', find='Find the way', visit='Visit the workshop',
             hours='Monday to Friday, 9 to 17, by appointment.', addr='Karpati Violins AB, Bollhusgränd 3C, 111 31 Stockholm'),
- 'sv': dict(phone='073-020 38 06', nav=dict(index='Hem', instrumentsales='Instrument', bows='Stråkar', service='Reparation', about='Om Mikael', gallery='Galleri', contact='Kontakt'),
+ 'sv': dict(phone='073-020 38 06', nav=dict(index='Hem', instrumentsales='Instrument', bows='Stråkar', service='Reparation', about='Om Mikael', gallery='Galleri', blog='Blogg', contact='Kontakt'),
             other='English', main='Huvudmeny', home='Karpati Violins, startsida', call='Ring Mikael', find='Hitta hit', visit='Besök verkstaden',
             hours='Måndag till fredag, 9 till 17, efter överenskommelse.', addr='Karpati Violins AB, Bollhusgränd 3C, 111 31 Stockholm'),
 }
 
-def root(lang): return '../' if lang == 'en' else '../../'
+SITE = 'https://www.karpati-violins.com'
+UP = ''        # '../' while a blog post is built, because posts live one folder down
+ALT = None     # {lang: path} for a page whose address differs between the languages
+
+def root(lang): return UP + ('../' if lang == 'en' else '../../')
+def url(lang, page):
+    '''Final public address, the same as on the old Wix site (posts keep their Swedish letters, percent-encoded).'''
+    return SITE + ('/sv' if lang == 'sv' else '') + ('' if page == 'index' else '/' + urlq(page)) + ('/' if lang == 'en' and page == 'index' else '')
 def img(lang, name, alt, cls='', style='', eager=False):
     return f'<img src="{root(lang)}assets/img/{name}" alt="{esc(alt)}"' + ('' if eager else ' loading="lazy"') + (f' class="{cls}"' if cls else '') + (f' style="{style}"' if style else '') + '>'
 def bg(lang, name, style): return f'<img class="bg" src="{root(lang)}assets/img/line-{name}.webp" alt="" loading="lazy" style="{style}">'
@@ -34,17 +42,17 @@ def price(rows): return '<div class="prices">' + ''.join(f'<div class="price"><s
 
 def bar(lang, page):
     t = L[lang]; other = 'sv' if lang == 'en' else 'en'
-    def a(p): return f'<a href="{p}.html"' + (' aria-current="page"' if p == page else '') + f'>{t["nav"][p]}</a>'
-    sw = ('sv/' if lang == 'en' else '../') + page + '.html'
+    def a(p): return f'<a href="{UP}{p}.html"' + (' aria-current="page"' if p == page else '') + f'>{t["nav"][p]}</a>'
+    sw = UP + ('sv/' if lang == 'en' else '../') + (ALT[other] if ALT else page) + '.html'
     return f'''<header class="bar">
 <nav aria-label="{t['main']}">{''.join(a(p) for p in ('instrumentsales','bows','service','about'))}</nav>
-<a class="crest" href="index.html" aria-label="{t['home']}"><svg aria-hidden="true"><use href="#fh-ring"/></svg><span>KARPATI VIOLINS</span></a>
-<nav class="right" aria-label="{t['nav']['contact']}">{''.join(a(p) for p in ('gallery','contact'))}<a href="{sw}" lang="{other}" hreflang="{other}">{t['other']}</a></nav>
+<a class="crest" href="{UP}index.html" aria-label="{t['home']}"><svg aria-hidden="true"><use href="#fh-ring"/></svg><span>KARPATI VIOLINS</span></a>
+<nav class="right" aria-label="{t['nav']['contact']}">{''.join(a(p) for p in ('gallery','blog','contact'))}<a href="{sw}" lang="{other}" hreflang="{other}">{t['other']}</a></nav>
 </header>'''
 
 def foot(lang):
     t = L[lang]; m = '<svg width="14" height="14"><use href="#fh-pair"/></svg>'
-    links = ''.join(f'<a href="{p}.html">{t["nav"][p]}</a>' for p in PAGES[1:])
+    links = ''.join(f'<a href="{UP}{p}.html">{t["nav"][p]}</a>' for p in PAGES[1:])
     return f'''<footer class="ebony end">
 <div class="wrap">
 <div class="rule" aria-hidden="true"><span></span>{(m + '<span></span>') * 5}</div>
@@ -67,8 +75,24 @@ def visit(lang, h='h2'):
 </div>
 </section>'''
 
-def shell(lang, page, title, desc, body, extra=''):
-    r = root(lang)
+BUILT = []
+def shell(lang, page, title, desc, body, extra='', og=None, kind='website'):
+    r = root(lang); alts = ALT or {'en': page, 'sv': page}; me = url(lang, page)
+    pic = SITE + '/assets/' + (og or 'img/v-mikael-violin.jpg')
+    seo = f'''<link rel="canonical" href="{me}">
+<link rel="alternate" hreflang="en-gb" href="{url('en', alts['en'])}">
+<link rel="alternate" hreflang="sv-se" href="{url('sv', alts['sv'])}">
+<link rel="alternate" hreflang="x-default" href="{url('en', alts['en'])}">
+<link rel="alternate" type="application/rss+xml" title="Karpati Violins" href="{SITE}/blog-feed.xml">
+<meta property="og:type" content="{kind}">
+<meta property="og:site_name" content="Karpati Violins">
+<meta property="og:locale" content="{'en_GB' if lang == 'en' else 'sv_SE'}">
+<meta property="og:title" content="{esc(title)}">
+<meta property="og:description" content="{esc(desc)}">
+<meta property="og:url" content="{me}">
+<meta property="og:image" content="{pic}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="IXbR-lTUgvjifmqESAXM42OLSAKafA49xUT2xgtj0XY">'''
     html = f'''<!doctype html>
 <html lang="{lang}">
 <head>
@@ -79,6 +103,7 @@ def shell(lang, page, title, desc, body, extra=''):
 <!-- PREVIEW BUILD: keep out of search until launch on karpati-violins.com -->
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#1C1A18">
+{seo}
 <link rel="icon" href="{r}assets/favicon-kit.svg" type="image/svg+xml">
 <link rel="preload" href="{r}assets/fonts/im-fell-english-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{r}assets/verde.css?v={CSS}">
@@ -93,7 +118,7 @@ if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelect
 </body>
 </html>
 '''
-    p = f'verde/{"sv/" if lang == "sv" else ""}{page}.html'
+    p = f'verde/{"sv/" if lang == "sv" else ""}{page}.html'; BUILT.append((lang, page, alts))
     os.makedirs(os.path.dirname(p), exist_ok=True); open(p, 'w').write(html)
 
 def head(lang, page, colour, h1, lead, pic, more='', deco=''):
@@ -406,6 +431,114 @@ def contact(lang):
     shell(lang,'contact',e('Contact Karpati Violins, Old Town, Stockholm','Kontakta Karpati Violins i Gamla stan'),
       e('Bollhusgränd 3C, Stockholm. Monday to Friday, 9 to 17, by appointment. Call +46 73-020 38 06.','Bollhusgränd 3C, Stockholm. Måndag till fredag, 9 till 17, efter överenskommelse. Ring 073-020 38 06.'),b)
 
+# ---------------------------------------------------------------- blog
+BLOG = json.load(open('tools/blog.json')); PICS = BLOG['images']
+MONTHS = dict(en='January February March April May June July August September October November December'.split(),
+              sv='januari februari mars april maj juni juli augusti september oktober november december'.split())
+def date(lang, iso): return f"{int(iso[8:10])} {MONTHS[lang][int(iso[5:7]) - 1]} {iso[:4]}"
+def when(lang, p): return f'<time datetime="{p["pub"][:10]}">{date(lang, p["pub"])}</time>'
+def posts_in(lang): return sorted((p for p in BLOG['posts'] if p['lang'] == lang), key=lambda p: p['pub'], reverse=True)
+def twin(p): return next(q for q in BLOG['posts'] if q['key'] == p['key'] and q['lang'] != p['lang'])
+def pic(lang, k, eager=False, style=''):
+    i = PICS[k]
+    return f'<img src="{root(lang)}assets/blog/{i["src"]}" width="{i["w"]}" height="{i["h"]}" alt="{esc(i[lang])}"' + ('' if eager else ' loading="lazy"') + (f' style="{style}"' if style else '') + '>'
+
+# One line and one page to go on to, after each article. Only facts confirmed by Mikael.
+NEXT = {
+ 'rehair': ('bows', 'Rehairing a bow costs 1,300 kr including cleaning, and takes about an hour.', 'Bows and rehairing', 'Att tagla om en stråke kostar 1 300 kr inklusive rengöring och tar ungefär en timme.', 'Stråkar och omtagling'),
+ 'buy': ('instrumentsales', 'You can take an instrument home for one to two weeks before you decide.', 'Instruments', 'Du kan låna hem ett instrument i en till två veckor innan du bestämmer dig.', 'Instrument'),
+ 'price': ('instrumentsales', 'Prices are given on request. You can try an instrument at home for one to two weeks.', 'Instruments', 'Pris lämnas på förfrågan. Du kan prova ett instrument hemma i en till två veckor.', 'Instrument'),
+ 'wood': ('about', 'Mikael Karpati has had his own workshop in Stockholm since 2002.', 'About Mikael', 'Mikael Karpati har haft egen verkstad i Stockholm sedan 2002.', 'Om Mikael'),
+ 'sound': ('about', 'Mikael Karpati has had his own workshop in Stockholm since 2002.', 'About Mikael', 'Mikael Karpati har haft egen verkstad i Stockholm sedan 2002.', 'Om Mikael'),
+ 'varnish': ('about', 'Mikael Karpati has had his own workshop in Stockholm since 2002.', 'About Mikael', 'Mikael Karpati har haft egen verkstad i Stockholm sedan 2002.', 'Om Mikael'),
+ 'day': ('contact', 'The workshop has moved from Baggensgatan and is now at Bollhusgränd 3C.', 'Contact', 'Verkstaden har flyttat från Baggensgatan och ligger nu på Bollhusgränd 3C.', 'Kontakt'),
+ 'oldtown': ('contact', 'The workshop has moved from Baggensgatan and is now at Bollhusgränd 3C.', 'Contact', 'Verkstaden har flyttat från Baggensgatan och ligger nu på Bollhusgränd 3C.', 'Kontakt'),
+ 'moving': ('contact', 'The move is done. You will find the workshop at Bollhusgränd 3C.', 'Contact', 'Flytten är klar. Verkstaden ligger på Bollhusgränd 3C.', 'Kontakt'),
+}
+VIDEO = {'dac8_g0UNnY': ('Watch the film about sorting horsehair on YouTube', 'Se filmen om hur tagel sorteras på YouTube'),
+         'ndsN3b4AK8Q': ('Watch Mikael rehair a bow on YouTube', 'Se Mikael tagla om en stråke på YouTube')}
+
+def block(lang, kind, x):
+    if kind in ('ul', 'ol'): return f'<{kind}>' + ''.join(f'<li>{i}</li>' for i in x) + f'</{kind}>'
+    if kind == 'video':
+        t = next(v for k, v in VIDEO.items() if k in x)[lang == 'sv']
+        return f'<p class="watch"><a href="{esc(x)}" target="_blank" rel="noopener"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="none" stroke="currentColor"/><path d="M13.5 10.5v13l10.5-6.5z" fill="currentColor"/></svg>{t}</a></p>'
+    return f'<{kind}>{x}</{kind}>'
+
+def plist(lang, items, here=''):
+    out = ''
+    for p in items:
+        h = f'{here}{p["slug"]}.html'
+        out += f'<article><a class="pic" href="{h}" tabindex="-1" aria-hidden="true">{pic(lang, p["cover"])}</a><div><h2><a href="{h}">{p["title"]}</a></h2><p>{esc(p["desc"])}</p><p class="by">{when(lang, p)}</p></div></article>'
+    return f'<div class="plist">{out}</div>'
+
+def blog(lang):
+    e = lambda a, b: pick(lang, a, b); P = posts_in(lang); f = P[0]; h = f'post/{f["slug"]}.html'
+    ld = {'@context': 'https://schema.org', '@type': 'Blog', '@id': url(lang, 'blog') + '#blog', 'url': url(lang, 'blog'), 'name': e('Karpati Violins blog', 'Karpati Violins blogg'), 'inLanguage': e('en-GB', 'sv-SE'), 'publisher': {'@id': SITE + '/#business'},
+          'blogPost': [{'@type': 'BlogPosting', 'headline': p['title'], 'url': url(lang, 'post/' + p['slug']), 'datePublished': p['pub']} for p in P]}
+    b = f"""<div class="green top">
+{bg(lang,'scroll','right:-160px;top:20px;height:900px;transform:rotate(8deg);opacity:.12')}
+{bar(lang,'blog')}
+<div class="wrap bloghead"><h1>{e('Blog','Blogg')}</h1><p>{e('About wood, varnish, bows and working in the Old Town. Written by Hannes Karpaty.','Om trä, lack, stråkar och arbetet i Gamla stan. Skrivet av Hannes Karpaty.')}</p></div>
+</div>
+<main class="papper">
+<div class="wrap blogs">
+{plist(lang, P, 'post/')}
+</div>
+</main>"""
+    shell(lang, 'blog', e('Blog on Violin Making in Stockholm | Karpati Violins', 'Blogg om fiolbygge i Stockholm | Karpati Violins'),
+      e('Articles from a violin maker’s workshop in Stockholm’s Old Town: choosing a violin, rehairing a bow, wood, varnish and sound.', 'Artiklar från en violinateljé i Gamla stan i Stockholm: välja fiol, tagla om stråken, trä, lack och ljud.'),
+      b, '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + '</script>\n')
+
+def post(p):
+    global UP, ALT
+    lang = p['lang']; q = twin(p); ALT = {lang: 'post/' + p['slug'], q['lang']: 'post/' + q['slug']}; UP = '../'
+    e = lambda a, b: pick(lang, a, b); me = url(lang, 'post/' + p['slug']); P = posts_in(lang); i = P.index(p); more = [P[(i + k) % len(P)] for k in (1, 2, 3)]
+    og = PICS[p['og']]; page, en, enl, sv, svl = NEXT[p['key']]
+    ld = {'@context': 'https://schema.org', '@graph': [
+      {'@type': 'BlogPosting', '@id': me + '#article', 'mainEntityOfPage': me, 'url': me, 'headline': p['title'], 'description': p['desc'], 'inLanguage': e('en-GB', 'sv-SE'), 'datePublished': p['pub'], 'dateModified': p['mod'],
+       'author': {'@type': 'Person', 'name': 'Hannes Karpaty'}, 'publisher': {'@type': 'Organization', '@id': SITE + '/#business', 'name': 'Karpati Violins', 'url': SITE + '/'},
+       'image': {'@type': 'ImageObject', 'url': f"{SITE}/assets/blog/{og['src']}", 'width': og['w'], 'height': og['h']}},
+      {'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': e('Blog', 'Blogg'), 'item': url(lang, 'blog')}, {'@type': 'ListItem', 'position': 2, 'name': p['title'], 'item': me}]}]}
+    body = ''
+    for n, s in enumerate(p['sections']):
+        t = (f'<h2>{s["h"]}</h2>' if s['h'] else '') + ''.join(block(lang, k, x) for k, x in s['b'])
+        figs = ''.join(f'<span style="flex:{PICS[k]["w"] / PICS[k]["h"]:.3f}">{pic(lang, k)}</span>' for k in s['f'])
+        body += f'<section class="part{" pics" if figs else ""}{" two" if len(s["f"]) > 1 else ""}"><div class="txt">{t}</div>' + (f'<div class="figs">{figs}</div>' if figs else '') + '</section>\n'
+    cap = f'<figcaption>{p["caption"]}</figcaption>' if p['caption'] else ''
+    c = PICS[p['cover']]
+    b = f"""<article>
+<header class="ebony top">
+{mark('left:-230px;bottom:-330px;width:800px;height:800px;opacity:.045')}
+{bar(lang,'blog')}
+<div class="wrap head posthead{' wide' if c['w'] > c['h'] else ''}">
+<div class="stack"><p class="back"><a href="../blog.html">{e('Blog','Blogg')}</a></p><h1>{p['title']}</h1><p class="by">Hannes Karpaty, {when(lang, p)}. {e(f"{p['min']} min read", f"{p['min']} min läsning")}</p></div>
+<figure>{pic(lang, p['cover'], True)}{cap}</figure>
+</div>
+</header>
+<div class="papper"><div class="wrap post">
+{body}</div></div>
+</article>
+<aside class="green next"><div class="wrap"><p>{e(en, sv)}</p><a class="btn" href="../{page}.html">{e(enl, svl)}</a></div></aside>
+<aside class="papper"><div class="wrap blogs more"><h2 class="lbl">{e('More from the blog','Mer från bloggen')}</h2>
+{plist(lang, more).replace('<h2><a','<h3><a').replace('</a></h2>','</a></h3>')}
+<p><a href="../blog.html">{e('All articles','Alla artiklar')}</a></p></div></aside>"""
+    b = b.replace('<article>\n<header', '<main>\n<article>\n<header', 1).replace('</article>\n<aside class="green', '</article>\n</main>\n<aside class="green', 1)
+    shell(lang, 'post/' + p['slug'], p['title'] + ' | Karpati Violins', p['desc'], b, f'<meta property="article:author" content="Hannes Karpaty">\n<meta property="article:published_time" content="{p["pub"]}">\n<meta property="article:modified_time" content="{p["mod"]}">\n<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + '</script>\n', 'blog/' + og['src'], 'article')
+    UP = ''; ALT = None
+
 for lang in ('en', 'sv'):
-    for f in (home, instruments, bows, service, about, gallery, contact): f(lang)
-print('built', len(PAGES) * 2, 'pages')
+    for f in (home, instruments, bows, service, about, gallery, blog, contact): f(lang)
+for p in BLOG['posts']: post(p)
+
+# Files for the site root at launch: sitemap, RSS at the old address, and redirects from old Wix addresses
+mod = {(p['lang'], 'post/' + p['slug']): p['mod'][:10] for p in BLOG['posts']}
+open('verde/sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + ''.join(
+  f'<url><loc>{url(l, p)}</loc>' + (f'<lastmod>{mod[l, p]}</lastmod>' if (l, p) in mod else '') + f'<xhtml:link rel="alternate" hreflang="en-gb" href="{url("en", a["en"])}"/><xhtml:link rel="alternate" hreflang="sv-se" href="{url("sv", a["sv"])}"/><xhtml:link rel="alternate" hreflang="x-default" href="{url("en", a["en"])}"/></url>\n' for l, p, a in BUILT) + '</urlset>\n')
+from email.utils import format_datetime
+from datetime import datetime
+rfc = lambda s: format_datetime(datetime.fromisoformat(s.replace('Z', '+00:00')))
+open('verde/blog-feed.xml', 'w').write(f'<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/"><channel><title>Karpati Violins</title><link>{SITE}/blog</link><description>Karpati Violins</description><atom:link href="{SITE}/blog-feed.xml" rel="self" type="application/rss+xml"/>\n' + ''.join(
+  f'<item><title>{p["title"]}</title><link>{url(p["lang"], "post/" + p["slug"])}</link><guid>{url(p["lang"], "post/" + p["slug"])}</guid><pubDate>{rfc(p["pub"])}</pubDate><dc:creator>Hannes Karpaty</dc:creator><description>{esc(p["desc"])}</description></item>\n' for p in sorted(BLOG['posts'], key=lambda p: p['pub'], reverse=True)) + '</channel></rss>\n')
+open('verde/_redirects', 'w').write('\n'.join(['/welcome / 301', '/sv/welcome /sv 301'] + [f'{l}/blog/{x}/* {l}/blog 301' for l in ('', '/sv') for x in ('page', 'categories', 'archive', 'tags', 'hash-tags')] + ['/sv/blog-feed.xml /blog-feed.xml 301'] + [f'/{x} /sitemap.xml 301' for x in ('pages-sitemap.xml', 'blog-posts-sitemap.xml', 'blog-categories-sitemap.xml', 'sv_se-sitemap.xml', 'sv_se-pages-sitemap.xml', 'sv_se-blog-posts-sitemap.xml', 'sv_se-blog-categories-sitemap.xml')]) + '\n')
+print('built', len(BUILT), 'pages')
