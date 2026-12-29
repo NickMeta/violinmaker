@@ -5,21 +5,23 @@ import json, os, re
 from urllib.parse import quote as urlq
 from html import escape as esc
 
-CSS = '20261229b'
+CSS = '20261230a'
 SYMBOLS = open('tools/symbols.html').read()
 SCHEMA = open('tools/schema.json').read().strip()
 TEL = '<a href="tel:+46730203806">%s</a>'
 MAIL = '<a href="mailto:info@karpati-violins.com">info@karpati-violins.com</a>'
+GOOGLE = 'https://www.google.com/maps?cid=8876640211218472275'   # the business profile with its reviews
+REVIEW = 'https://g.page/r/CVMdoNw9KTB7EBM/review'
 MAP = 'https://www.google.com/maps/search/?api=1&amp;query=Karpati+Violins+Bollhusgr%C3%A4nd+3C+Stockholm'
 PAGES = ['index', 'instrumentsales', 'bows', 'service', 'about', 'gallery', 'blog', 'contact']   # same addresses as the live site; bows and about are new
 
 L = {
  'en': dict(phone='+46 73-020 38 06', nav=dict(index='Home', instrumentsales='Instruments', bows='Bows', service='Repair', about='About', gallery='Gallery', blog='Blog', contact='Contact'),
             other='Svenska', main='Main', home='Karpati Violins, home', call='Call Mikael', find='Find the way', visit='Visit the workshop',
-            hours='Monday to Friday, 9 to 17, by appointment.', addr='Karpati Violins AB, Bollhusgränd 3C, 111 31 Stockholm'),
+            hours='Monday to Friday, 9 to 17, by appointment.', hours_short='Mon to Fri 9–17, by appointment', footnav='Footer', addr='Karpati Violins AB, Bollhusgränd 3C, 111 31 Stockholm'),
  'sv': dict(phone='073-020 38 06', nav=dict(index='Hem', instrumentsales='Instrument', bows='Stråkar', service='Reparation', about='Om Mikael', gallery='Galleri', blog='Blogg', contact='Kontakt'),
             other='English', main='Huvudmeny', home='Karpati Violins, startsida', call='Ring Mikael', find='Hitta hit', visit='Besök verkstaden',
-            hours='Måndag till fredag, 9 till 17, efter överenskommelse.', addr='Karpati Violins AB, Bollhusgränd 3C, 111 31 Stockholm'),
+            hours='Måndag till fredag, 9 till 17, efter överenskommelse.', hours_short='Mån–fre 9–17, efter överenskommelse', footnav='Sidfot', addr='Karpati Violins AB, Bollhusgränd 3C, 111 31 Stockholm'),
 }
 
 SITE = 'https://www.karpati-violins.com'
@@ -31,8 +33,9 @@ def url(lang, page):
     '''Final public address, the same as on the old Wix site (posts keep their Swedish letters, percent-encoded).'''
     return SITE + ('/sv' if lang == 'sv' else '') + ('' if page == 'index' else '/' + urlq(page)) + ('/' if lang == 'en' and page == 'index' else '')
 def img(lang, name, alt, cls='', style='', eager=False):
+    if name.startswith('v-') and '?' not in name: name += '?v=4'   # graded photos, 29 Dec 2026
     return f'<img src="{root(lang)}assets/img/{name}" alt="{esc(alt)}"' + ('' if eager else ' loading="lazy"') + (f' class="{cls}"' if cls else '') + (f' style="{style}"' if style else '') + '>'
-def bg(lang, name, style): return f'<img class="bg" src="{root(lang)}assets/img/line-{name}.webp" alt="" loading="lazy" style="{style}">'
+def bg(lang, name, style): return f'<img class="bg" src="{root(lang)}assets/img/line-{name}.{"svg" if name in ("fholes", "scroll") else "webp"}" alt="" loading="lazy" style="{style}">'
 def mark(style): return f'<svg class="bg" aria-hidden="true" style="{style}"><use href="#fh-pair"/></svg>'
 def ps(t): return ''.join(f'<p>{x}</p>' for x in t)
 def quote(q, who, lang=None, cls=''):
@@ -53,11 +56,19 @@ def bar(lang, page):
 def foot(lang):
     t = L[lang]; m = '<svg width="14" height="14"><use href="#fh-pair"/></svg>'
     links = ''.join(f'<a href="{UP}{p}.html">{t["nav"][p]}</a>' for p in PAGES[1:])
+    ig, fb = 'https://www.instagram.com/karpati_violins/', 'https://www.facebook.com/karpativiolins'
     return f'''<footer class="ebony end">
 <div class="wrap">
-<div class="rule" aria-hidden="true"><span></span>{(m + '<span></span>') * 5}</div>
-<div class="foot"><span>{links}</span><span><a href="https://www.instagram.com/karpati_violins/">Instagram</a><a href="https://www.facebook.com/karpativiolins">Facebook</a></span></div>
-<div class="foot small"><span>{t['addr']}</span><span>{TEL % t['phone']}{MAIL}</span><a class="nlc-site" href="https://www.nicklaskarpaty.com" target="_blank" rel="nofollow noopener" aria-label="Site by Nordic Light">Site by <img src="'''+root(lang)+'''assets/img/site-by-n.svg" width="32" height="32" alt="" loading="lazy"></a></div>
+<div class="rule" aria-hidden="true"><span></span>{m}<span></span></div>
+<div class="feet">
+<a class="crest" href="{UP}index.html" aria-label="{t['home']}"><svg aria-hidden="true"><use href="#fh-ring"/></svg><span>KARPATI VIOLINS</span></a>
+<p>Karpati Violins AB<br>Bollhusgränd 3C, 111 31 Stockholm<br>{t['hours_short']}</p>
+<p>{TEL % t['phone']}<br>{MAIL}</p>
+</div>
+<div class="sole">
+<nav aria-label="{t['footnav']}">{links}</nav>
+<div class="marks"><a href="{ig}" aria-label="Instagram"><svg aria-hidden="true"><use href="#i-instagram"/></svg></a><a href="{fb}" aria-label="Facebook"><svg aria-hidden="true"><use href="#i-facebook"/></svg></a><a class="nlc-site" href="https://www.nicklaskarpaty.com" target="_blank" rel="nofollow noopener" aria-label="Site by Nordic Light">Site by <img src="'''+root(lang)+'''assets/img/site-by-n.svg" width="32" height="32" alt="" loading="lazy"></a></div>
+</div>
 </div>
 </footer>'''
 
@@ -65,7 +76,7 @@ def visit(lang, h='h2'):
     t = L[lang]
     alt = 'The workshop on Bollhusgränd, with Mikael Karpati in the doorway' if lang == 'en' else 'Verkstaden på Bollhusgränd, med Mikael Karpati i dörren'
     return f'''<section class="visit ebony" id="visit">
-{img(lang, 'v-street.jpg?v=2', alt, 'photo')}
+{img(lang, 'v-street.jpg', alt, 'photo')}
 {mark('right:-150px;bottom:-190px;width:620px;height:620px;opacity:.06')}
 <div class="txt">
 <{h}>Bollhusgränd&nbsp;3C<br>Gamla stan</{h}>
@@ -114,6 +125,7 @@ def shell(lang, page, title, desc, body, extra='', og=None, kind='website'):
 {foot(lang)}
 <script>
 if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('video').forEach(function (v) {{ v.removeAttribute('autoplay'); v.pause(); }});
+document.addEventListener('play', function (ev) {{ if (ev.target.controls) document.querySelectorAll('video[controls]').forEach(function (v) {{ if (v !== ev.target) v.pause(); }}); }}, true);
 </script>
 </body>
 </html>
@@ -136,15 +148,23 @@ def rows(items): return '<div class="rows">' + ''.join(f'<div><h3>{h}</h3><div c
 def pick(lang, en, sv): return en if lang == 'en' else sv
 
 # ---------------------------------------------------------------- home
+# Google reviews: the English is the reviewer's own wording, the Swedish is our translation
+RV = [('If you are looking for a new made viola that sounds and feels like an old italian? This is the place. I’m so happy with my Karpati viola, made after Matteo Gofriller 1712.',
+       'Letar du efter en nybyggd altfiol som låter och känns som en gammal italienare? Då har du kommit rätt. Jag är så glad för min Karpati-altfiol, byggd efter Matteo Gofriller 1712.', 'Ron Evans', 'viola', 'altfiol'),
+      ('I have had my bow rehaired at many ateliers and I must say this is the most detailed, perfectly made and with extra care.',
+       'Jag har låtit tagla om min stråke hos många ateljéer, och det här är det mest noggranna arbetet av alla, perfekt utfört och med extra omsorg.', 'Daniel Wikslund', 'bow rehair', 'omtagling'),
+      ('Crack in my Italian violin was repaired with great skill and compassion and interst to preserve the originality of the instrument.',
+       'Sprickan i min italienska fiol lagades med stor skicklighet och känsla, och med omtanke om att bevara instrumentet i original.', 'Jan Huggare', 'restoration', 'restaurering')]
+PLAYERS = [('lozakovich','Daniel Lozakovich'), ('simonsson','Jonna Simonsson'), ('saeter','Ann Hou Saeter')]
 def home(lang):
     e = lambda a, b: pick(lang, a, b); t = L[lang]; r = root(lang)
-    en = ' lang="en"' if lang == 'sv' else ''
+    rv = lambda x, c='': quote(e(x[0], x[1]), x[2] + ', ' + e(x[3], x[4]), 'sv' if lang == 'sv' else None, c)
     b = f'''<section class="hero" id="top">
 <video src="{r}assets/video/verde-hero.mp4?v=3" poster="{r}assets/video/verde-hero.jpg?v=3" autoplay muted loop playsinline preload="auto" aria-label="{e('A row of violins hanging in the workshop','En rad fioler som hänger i verkstaden')}"></video>
 {bar(lang, 'index')}
 <div class="hero-txt">
 <h1>{e('Violins, violas and cellos, made in Stockholm’s Old Town','Fioler, altfioler och celli, byggda i Gamla stan i Stockholm')}</h1>
-<p>{e('Around fifteen instruments a year, after Guarneri, Stradivari and Matteo Goffriller.','Omkring femton instrument om året, efter Guarneri, Stradivari och Matteo Goffriller.')}</p>
+<p>{e('Around fifteen instruments a year, after Guarneri, Stradivari, Goffriller and other models.','Omkring femton instrument om året, efter Guarneri, Stradivari, Goffriller och andra modeller.')}</p>
 <div><a class="btn" href="#visit">{t['visit']}</a></div>
 </div>
 </section>
@@ -157,13 +177,23 @@ def home(lang):
 {img(lang,'v-scroll.jpg',e('Scroll and pegs of a violin seen from behind','Snäcka och stämskruvar på en fiol, bakifrån'),style='object-position:50% 60%')}
 </div>
 <section class="sec" id="reviews" aria-label="{e('Google reviews','Recensioner på Google')}">
-{mark('left:-170px;top:56px;width:700px;height:700px;opacity:.055')}
+{mark('left:-150px;top:50px;width:580px;height:580px;opacity:.055')}
 <div class="wrap rev">
-<blockquote class="lead"{en}>“If you are looking for a new made viola that sounds and feels like an old italian? This is the place. I’m so happy with my Karpati viola, made after Matteo Gofriller 1712.”<footer>Ron Evans, viola</footer></blockquote>
+{rv(RV[0], 'lead')}
 <div class="stack">
-<blockquote{en}>“I have had my bow rehaired at many ateliers and I must say this is the most detailed, perfectly made and with extra care.”<footer>Daniel Wikslund, bow rehair</footer></blockquote>
-<blockquote{en}>“Crack in my Italian violin was repaired with great skill and compassion and interst to preserve the originality of the instrument.”<footer>Jan Huggare, restoration</footer></blockquote>
-<p>{e('5.0 on Google from 39 reviews.','5,0 på Google av 39 recensioner.')} <a href="https://g.page/r/CVMdoNw9KTB7EBM/review">{e('Read or write one','Läs eller skriv en')}</a></p>
+{rv(RV[1])}
+{rv(RV[2])}
+<a class="google" href="{GOOGLE}" aria-label="{e('Karpati Violins on Google, 5.0 out of 5 from 39 reviews','Karpati Violins på Google, 5,0 av 5 från 39 recensioner')}"><svg class="g" aria-hidden="true"><use href="#i-google"/></svg><b>{e('5.0','5,0')}</b><span class="stars" aria-hidden="true">{'<svg><use href="#i-star"/></svg>' * 5}</span><span>{e('39 Google reviews','39 recensioner på Google')}</span></a>
+{e('','<p class="note">Recensionerna är översatta från engelska.</p>')}
+<div><a class="btn" href="{REVIEW}">{e('Write a review','Skriv en recension')}</a></div>
+</div>
+</div>
+</section>
+<section class="played" id="played">
+<div class="wrap">
+<h2>{e('Played by','Spelas av')}</h2>
+<div class="players">
+{''.join(f'<figure><video src="{r}assets/video/{f}.mp4" poster="{r}assets/video/{f}.jpg" controls playsinline preload="none" aria-label="{e("Film: " + n + " plays a Karpati violin", "Film: " + n + " spelar på en Karpati-fiol")}"></video><figcaption>{n}</figcaption></figure>' for f, n in PLAYERS)}
 </div>
 </div>
 </section>
@@ -183,30 +213,30 @@ def home(lang):
 {img(lang,'v-d-scroll.jpg',e('Scroll and pegs of a violin','Snäcka och stämskruvar på en fiol'))}
 {img(lang,'v-d-bridge.jpg',e('Bridge and strings, close up','Stall och strängar i närbild'))}
 {img(lang,'v-d-fholes.jpg',e('F-holes, bridge and tailpiece of a varnished violin','F-hål, stall och stränghållare på en lackad fiol'))}
-{img(lang,'v-d-knife.jpg',e('Bridge on the workbench beside a chisel and a file','Stall på arbetsbänken bredvid ett stämjärn och en fil'),style='object-position:50% 62%')}
+{img(lang,'v-d-tools.jpg',e('Wall of tools in the workshop, with the ribs of a violin on the bench in front','Verktygsväggen i verkstaden, med sargerna till en fiol på bänken framför'))}
 {img(lang,'v-d-back.jpg',e('Maple back of a violin','Lönnbotten på en fiol'))}
-{img(lang,'v-d-scrolls.jpg',e('Carved scrolls waiting on a shelf','Skurna snäckor på en hylla'))}
-{img(lang,'v-d-ribs.jpg',e('Flamed maple ribs of two violins','Sarger av flammig lönn på två fioler'))}
+{img(lang,'v-d-planes.jpg',e('Small planes on a shelf in front of a violin body','Små hyvlar på en hylla framför en fiolkropp'))}
+{img(lang,'v-d-shavings.jpg',e('A plane among wood shavings on the workbench','En hyvel bland spån på arbetsbänken'))}
 </div>
 </div>
 </section>
 
 <section class="sec draw" id="drawings">
-{bg(lang,'fholes','right:-260px;bottom:-150px;width:1180px;height:auto;opacity:.18')}
+{bg(lang,'fholes','right:-330px;top:50%;transform:translateY(-50%);height:1040px;opacity:.2')}
 <div class="wrap">
 {img(lang,'line-outline.webp',e('Construction drawing of a violin outline with compass arcs and reference points','Konstruktionsritning av en fiols kontur med cirkelbågar och mätpunkter'),'main')}
 <div class="stack">
 <h2>{e('After the Cremonese masters','Efter mästarna i Cremona')}</h2>
-<p>{e('The violins and violas follow Guarneri and Stradivari. The cellos follow Matteo Goffriller.','Fiolerna och altfiolerna följer Guarneri och Stradivari. Cellona följer Matteo Goffriller.')}</p>
-{img(lang,'v-fhole.jpg',e('F-hole cut in an unvarnished spruce top','F-hål skuret i ett olackat granlock'),style='width:100%;height:320px;object-fit:cover;margin-top:14px')}
+<p>{e('Mikael builds violins and violas after Guarneri, Stradivari and other models. The cellos follow Matteo Goffriller.','Mikael bygger fioler och altfioler efter Guarneri, Stradivari och andra modeller. Cellona följer Matteo Goffriller.')}</p>
+{img(lang,'v-fhole-top.jpg',e('F-hole and edge of an unvarnished violin, seen from straight above','F-hål och sida på en olackad fiol, sedda rakt uppifrån'),style='width:100%;max-width:520px;aspect-ratio:1;object-fit:cover;margin-top:14px')}
 </div>
 </div>
 </section>
 
 <section id="instruments" class="papper">
-<div class="row-film"><video src="{r}assets/video/verde-row.mp4?v=2" poster="{r}assets/video/verde-row.jpg?v=2" autoplay muted loop playsinline preload="auto" aria-label="{e('Violins hanging in a row in the workshop','Fioler på rad i verkstaden')}"></video></div>
+<div class="row-film"><video src="{r}assets/video/verde-bench.mp4" poster="{r}assets/video/verde-bench.jpg" autoplay muted loop playsinline preload="auto" aria-label="{e('Mikael Karpati measures up a clamp against two joined pieces of wood on the workbench','Mikael Karpati passar in en tving mot två trästycken på arbetsbänken')}"></video></div>
 <div class="sec" style="padding:84px 0 110px;position:relative">
-{bg(lang,'scroll','right:-40px;top:-70px;height:880px;opacity:.2')}
+{mark('right:-200px;top:-90px;width:720px;height:720px;opacity:.05')}
 <div class="wrap try">
 <h2>{e('Try one for a week or two before you decide','Prova i en vecka eller två innan du bestämmer dig')}</h2>
 <div class="stack">
@@ -220,25 +250,25 @@ def home(lang):
 <section class="sec lack" id="repair">
 {mark('right:-210px;top:50%;width:820px;height:820px;transform:translateY(-50%);opacity:.06')}
 <div class="wrap half">
-{img(lang,'v-bridge-stamped.jpg',e('Bridge stamped Mikael Karpaty on the workbench','Stall med stämpeln Mikael Karpaty på arbetsbänken'))}
+{img(lang,'v-bridge-stamped.jpg',e('Bridge stamped Mikael Karpati on the workbench','Stall med stämpeln Mikael Karpati på arbetsbänken'))}
 <div class="stack">
 <h2>{e('If a repair would cost more than the instrument is worth, Mikael will tell you','Om en reparation kostar mer än instrumentet är värt säger Mikael det')}</h2>
 {price(PRICES[lang])}
 <p>{e('Urgent work comes first. If you have a concert tonight, call.','Akuta jobb går före. Har du konsert i kväll, ring.')}</p>
-<p><a href="service.html">{e('What Mikael repairs','Vad Mikael reparerar')}</a></p>
+<div><a class="btn" href="service.html">{e('What Mikael repairs','Vad Mikael reparerar')}</a></div>
 </div>
 </div>
 </section>
 
 <section class="sec green" id="maker">
-{bg(lang,'outline','left:-260px;bottom:-560px;height:1300px;opacity:.13')}
+{bg(lang,'scroll','left:-90px;top:-70px;height:1040px;opacity:.17')}
 <div class="wrap half">
 <div class="stack">
 <h2>Mikael Karpati</h2>
 <p>{e('Trained with Jan Larsson in Sweden, then in Cremona and Australia. Own workshop in Stockholm since 2002.','Utbildad hos Jan Larsson i Sverige, sedan i Cremona och Australien. Egen verkstad i Stockholm sedan 2002.')}</p>
-<p><a href="about.html">{e('About Mikael','Mer om Mikael')}</a></p>
+<div><a class="btn" href="about.html">{e('More about Mikael','Mer om Mikael')}</a></div>
 </div>
-{img(lang,'v-doorway.jpg',e('Mikael Karpati in the workshop doorway with a violin, another hanging on the door frame','Mikael Karpati i verkstadens dörr med en fiol, en annan hänger på dörrkarmen'),'tall')}
+<div class="vig">{img(lang,'v-doorway.jpg',e('Mikael Karpati in the workshop doorway with a violin, another hanging on the door frame','Mikael Karpati i verkstadens dörr med en fiol, en annan hänger på dörrkarmen'))}</div>
 </div>
 </section>
 
@@ -248,8 +278,8 @@ def home(lang):
           e('Violins, violas and cellos made in Stockholm\'s Old Town. Try an instrument for one to two weeks. Repairs and bow rehairing.','Fioler, altfioler och celli byggda i Gamla stan. Prova ett instrument i en till två veckor. Reparation och omtagling av stråkar.'),
           b, f'<script type="application/ld+json">\n{SCHEMA}\n</script>\n' if lang == 'en' else '')
 
-PRICES = {'en': [('Bow rehair with cleaning, about 1 hour','SEK&nbsp;1,300'),('Violin service, 2 to 4 hours','SEK&nbsp;1,500–6,000')],
-          'sv': [('Omtagling av stråke med rengöring, cirka 1 timme','1&nbsp;300&nbsp;kr'),('Service av fiol, 2 till 4 timmar','1&nbsp;500–6&nbsp;000&nbsp;kr')]}
+PRICES = {'en': [('Bow rehair with cleaning, about 1 hour','from SEK&nbsp;1,300'),('Violin service, 2 to 4 hours','from SEK&nbsp;1,500')],
+          'sv': [('Omtagling av stråke med rengöring, cirka 1 timme','från 1&nbsp;300&nbsp;kr'),('Service av fiol, 2 till 4 timmar','från 1&nbsp;500&nbsp;kr')]}
 
 # ---------------------------------------------------------------- instruments
 def instruments(lang):
@@ -264,8 +294,8 @@ def instruments(lang):
 {mark('right:-190px;top:-60px;width:680px;height:680px;opacity:.05')}
 <div class="wrap duo">
 <div class="stack"><h2>{e('New instruments','Nya instrument')}</h2>
-{ps(e(['Mikael makes eight to ten violins, four or five violas and two cellos a year. The violins and violas follow Guarneri and Stradivari. The cellos follow Matteo Goffriller.','He buys only wood that is at least fifty years old, chosen for low density. The varnish differs from model to model.'],
-      ['Mikael bygger åtta till tio fioler, fyra till fem altfioler och två celli om året. Fiolerna och altfiolerna följer Guarneri och Stradivari. Cellona följer Matteo Goffriller.','Han köper bara trä som är minst femtio år gammalt och väljer det för den låga densiteten. Lacken skiljer sig mellan modellerna.']))}</div>
+{ps(e(['Mikael makes eight to ten violins, four or five violas and two cellos a year. The violins and violas follow Guarneri, Stradivari and other models. The cellos follow Matteo Goffriller.','He buys only wood that is at least fifty years old, chosen for low density. The varnish differs from model to model.'],
+      ['Mikael bygger åtta till tio fioler, fyra till fem altfioler och två celli om året. Fiolerna och altfiolerna följer Guarneri, Stradivari och andra modeller. Cellona följer Matteo Goffriller.','Han köper bara trä som är minst femtio år gammalt och väljer det för den låga densiteten. Lacken skiljer sig mellan modellerna.']))}</div>
 <div class="stack"><h2>{e('Older master instruments','Äldre mästarinstrument')}</h2>
 {ps(e(['Mikael also sells older master instruments at different price levels. Call or write and ask what is in the workshop now.'],['Mikael säljer även äldre mästarinstrument i olika prisklasser. Ring eller skriv och fråga vad som finns i verkstaden just nu.']))}</div>
 </div>
@@ -317,14 +347,14 @@ def bows(lang):
 {bg(lang,'outline','right:-300px;top:-260px;height:1150px;transform:rotate(18deg);opacity:.13')}
 <div class="wrap duo">
 <div class="stack"><h2>{e('Bow rehair','Omtagling av stråke')}</h2>
-{ps(e(['A rehair with cleaning takes about one hour and costs SEK 1,300. Mikael also repairs bows.'],['Behöver stråken nytt tagel? Omtagling med rengöring tar cirka en timme och kostar 1&nbsp;300 kr. Mikael reparerar också stråkar.']))}</div>
-{quote('I have had my bow rehaired at many ateliers and I must say this is the most detailed, perfectly made and with extra care.','Daniel Wikslund',e(None,'en'),'lead')}
+{ps(e(['A rehair with cleaning takes about one hour and costs from SEK 1,300. Mikael also repairs bows.'],['Behöver stråken nytt tagel? Omtagling med rengöring tar cirka en timme och kostar från 1&nbsp;300 kr. Mikael reparerar också stråkar.']))}</div>
+{quote(e(RV[1][0],RV[1][1]),e('Daniel Wikslund','Daniel Wikslund, översatt från engelska'),e(None,'sv'),'lead')}
 </div>
 </section>
 {visit(lang)}
 </main>'''
     shell(lang,'bows',e('French Violin, Viola and Cello Bows, Stockholm','Fiolstråkar och byte av tagel i Stockholm'),
-      e('Master bows, most of them French. Borrow a bow for one to two weeks. Bow rehair with cleaning SEK 1,300, about one hour.','Mästarstråkar för fiol, altfiol och cello, de flesta franska. Låna hem i en till två veckor. Omtagling med rengöring 1 300 kr.'),b)
+      e('Master bows, most of them French. Borrow a bow for one to two weeks. Bow rehair with cleaning from SEK 1,300, about one hour.','Mästarstråkar för fiol, altfiol och cello, de flesta franska. Låna hem i en till två veckor. Omtagling med rengöring från 1 300 kr.'),b)
 
 # ---------------------------------------------------------------- repair
 def service(lang):
@@ -332,7 +362,7 @@ def service(lang):
     ul = lambda x: '<ul>' + ''.join(f'<li>{i}</li>' for i in x) + '</ul>'
     b = head(lang,'service','lack',e('Violin, viola and cello repair in Stockholm','Reparation av fiol, altfiol och cello i Stockholm'),
       [e('Mikael takes on most repairs, from a new bridge to a cracked top.','Mikael reparerar och renoverar fioler, altfioler och celli. Han tar emot de flesta arbeten, från ett nytt stall till ett sprucket lock.')],
-      img(lang,'v-bridge-stamped.jpg',e('Bridge stamped Mikael Karpaty on the workbench','Stall med stämpeln Mikael Karpaty på arbetsbänken'),eager=True),
+      img(lang,'v-bridge-stamped.jpg',e('Bridge stamped Mikael Karpati on the workbench','Stall med stämpeln Mikael Karpati på arbetsbänken'),eager=True),
       price(PRICES[lang]) + f'<div><a class="btn" href="tel:+46730203806">{t["call"]}</a></div>', mark('left:-240px;top:200px;width:760px;height:760px;opacity:.05'))
     b += f'''
 <main>
@@ -357,7 +387,7 @@ def service(lang):
 {visit(lang)}
 </main>'''
     shell(lang,'service',e('Violin Repair and Bow Rehair in Stockholm','Fiolreparation och omtagling av stråke i Stockholm'),
-      e('Repair of violins, violas, cellos and bows in the Old Town. Bow rehair SEK 1,300. Violin service SEK 1,500–6,000. Urgent work comes first.','Reparation av fiol, altfiol, cello och stråke i Gamla stan. Omtagling 1 300 kr. Service av fiol 1 500–6 000 kr. Akuta jobb går före.'),b)
+      e('Repair of violins, violas, cellos and bows in the Old Town. Bow rehair from SEK 1,300. Violin service from SEK 1,500. Urgent work comes first.','Reparation av fiol, altfiol, cello och stråke i Gamla stan. Omtagling från 1 300 kr. Service av fiol från 1 500 kr. Akuta jobb går före.'),b)
 
 # ---------------------------------------------------------------- about
 def about(lang):
@@ -411,7 +441,7 @@ def gallery(lang):
 {grp(e('Mikael building a cello, in the earlier workshop on Baggensgatan','Mikael bygger en cello, i den tidigare verkstaden på Baggensgatan'),'g2',[('k-cello-bench.jpg',e('Mikael Karpati leaning over an unvarnished cello body','Mikael Karpati lutad över en olackad cellokropp')),('k-cello-neck.jpg',e('Mikael Karpati holding the neck beside the cello body','Mikael Karpati håller halsen bredvid cellokroppen'))])}
 {grp(e('Scroll','Snäcka'),'g3',[('v-scroll.jpg',e('Scroll and pegs of a violin seen from behind','Snäcka och stämskruvar på en fiol, bakifrån')),('k-scroll-shavings.jpg',e('Carved cello scroll among wood shavings','Skuren cellosnäcka bland hyvelspån')),('v-d-scrolls.jpg',e('Carved scrolls on a shelf','Skurna snäckor på en hylla'))])}
 {grp(e('F-hole','F-hål'),'g2 flip',[('v-fhole.jpg',e('F-hole cut in an unvarnished spruce top','F-hål skuret i ett olackat granlock')),('k-fholes-pair.jpg',e('F-holes of three varnished violins','F-hål på tre lackade fioler'))])}
-{grp(e('Bridge','Stall'),'g2',[('v-bridge-stamped.jpg',e('Bridge stamped Mikael Karpaty','Stall med stämpeln Mikael Karpaty')),('v-d-bridge.jpg',e('Bridge and strings, close up','Stall och strängar i närbild'))])}
+{grp(e('Bridge','Stall'),'g2',[('v-bridge-stamped.jpg',e('Bridge stamped Mikael Karpati','Stall med stämpeln Mikael Karpati')),('v-d-bridge.jpg',e('Bridge and strings, close up','Stall och strängar i närbild'))])}
 </div>
 </main>'''
     shell(lang,'gallery',e('Gallery, Karpati Violins in Stockholm','Galleri, Karpati Violins i Stockholm'),
@@ -445,7 +475,7 @@ def pic(lang, k, eager=False, style=''):
 
 # One line and one page to go on to, after each article. Only facts confirmed by Mikael.
 NEXT = {
- 'rehair': ('bows', 'Rehairing a bow costs 1,300 kr including cleaning, and takes about an hour.', 'Bows and rehairing', 'Att tagla om en stråke kostar 1 300 kr inklusive rengöring och tar ungefär en timme.', 'Stråkar och omtagling'),
+ 'rehair': ('bows', 'Rehairing a bow costs from 1,300 kr including cleaning, and takes about an hour.', 'Bows and rehairing', 'Att tagla om en stråke kostar från 1 300 kr inklusive rengöring och tar ungefär en timme.', 'Stråkar och omtagling'),
  'buy': ('instrumentsales', 'You can take an instrument home for one to two weeks before you decide.', 'Instruments', 'Du kan låna hem ett instrument i en till två veckor innan du bestämmer dig.', 'Instrument'),
  'price': ('instrumentsales', 'Prices are given on request. You can try an instrument at home for one to two weeks.', 'Instruments', 'Pris lämnas på förfrågan. Du kan prova ett instrument hemma i en till två veckor.', 'Instrument'),
  'wood': ('about', 'Mikael Karpati has had his own workshop in Stockholm since 2002.', 'About Mikael', 'Mikael Karpati har haft egen verkstad i Stockholm sedan 2002.', 'Om Mikael'),
@@ -522,7 +552,7 @@ def post(p):
 <aside class="green next"><div class="wrap"><p>{e(en, sv)}</p><a class="btn" href="../{page}.html">{e(enl, svl)}</a></div></aside>
 <aside class="papper"><div class="wrap blogs more"><h2 class="lbl">{e('More from the blog','Mer från bloggen')}</h2>
 {plist(lang, more).replace('<h2><a','<h3><a').replace('</a></h2>','</a></h3>')}
-<p><a href="../blog.html">{e('All articles','Alla artiklar')}</a></p></div></aside>"""
+<div><a class="btn" href="../blog.html">{e('All articles','Alla artiklar')}</a></div></div></aside>"""
     b = b.replace('<article>\n<header', '<main>\n<article>\n<header', 1).replace('</article>\n<aside class="green', '</article>\n</main>\n<aside class="green', 1)
     shell(lang, 'post/' + p['slug'], p['title'] + ' | Karpati Violins', p['desc'], b, f'<meta property="article:author" content="Hannes Karpaty">\n<meta property="article:published_time" content="{p["pub"]}">\n<meta property="article:modified_time" content="{p["mod"]}">\n<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + '</script>\n', 'blog/' + og['src'], 'article')
     UP = ''; ALT = None
