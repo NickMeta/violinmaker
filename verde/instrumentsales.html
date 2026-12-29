@@ -26,7 +26,7 @@
 <meta name="google-site-verification" content="IXbR-lTUgvjifmqESAXM42OLSAKafA49xUT2xgtj0XY">
 <link rel="icon" href="../assets/favicon-kit.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/im-fell-english-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/verde.css?v=20261230i">
+<link rel="stylesheet" href="../assets/verde.css?v=20261230k">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -58,7 +58,7 @@
 <p>Mikael also sells older master instruments at different price levels. Call or write and ask what is in the workshop now.</p></div>
 </div>
 </section>
-<div class="strip"><img src="../assets/img/k-row.jpg" alt="Violins hanging in a long row" loading="lazy"><img src="../assets/img/k-fholes-pair.jpg" alt="F-holes of three varnished violins, close up" loading="lazy"><img src="../assets/img/k-scroll-side.jpg" alt="Carved cello scroll beside an unvarnished cello body" loading="lazy"></div>
+<div class="strip big"><a href="../assets/img/full-row.jpg"><img src="../assets/img/v-row.jpg?v=8" alt="Violins hanging in a row in the workshop" loading="lazy" style="object-position:60% 45%"></a><a href="../assets/img/full-front.jpg"><img src="../assets/img/v-front-whole.jpg?v=8" alt="Varnished violin on the workbench, violins hanging behind it" loading="lazy"></a><a href="../assets/img/v-scroll-side.jpg?v=8"><img src="../assets/img/v-scroll-side.jpg?v=8" alt="Carved cello scroll beside an unvarnished cello body" loading="lazy"></a></div>
 <section class="sec green">
 <img class="bg" src="../assets/img/line-scroll.svg?v=2" alt="" loading="lazy" style="right:-60px;bottom:-160px;height:900px;opacity:.12">
 <div class="wrap">
@@ -81,6 +81,25 @@
 </div>
 </section>
 </main>
+<dialog class="look" aria-label="Picture from the workshop">
+<figure><img alt=""><figcaption></figcaption></figure>
+<button type="button" class="prev" aria-label="Previous picture"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button>
+<button type="button" class="nxt" aria-label="Next picture"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button>
+<button type="button" class="shut" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+</dialog>
+<script>
+(function () {
+  var d = document.querySelector('.look'), a = [].slice.call(document.querySelectorAll('.mosaic a, .strip a')), im = d.querySelector('img'), c = d.querySelector('figcaption'), n = 0;
+  if (!d.showModal) return;
+  function show(k) { n = (k + a.length) % a.length; var t = a[n].querySelector('img').alt; im.removeAttribute('src'); im.src = a[n].href; im.alt = t; c.textContent = t; }
+  a.forEach(function (x, k) { x.addEventListener('click', function (ev) { if (ev.metaKey || ev.ctrlKey) return; ev.preventDefault(); show(k); d.showModal(); }); });
+  d.querySelector('.prev').onclick = function () { show(n - 1); };
+  d.querySelector('.nxt').onclick = function () { show(n + 1); };
+  d.querySelector('.shut').onclick = function () { d.close(); };
+  d.addEventListener('click', function (ev) { if (ev.target === d || ev.target.tagName === 'FIGURE') d.close(); });
+  d.addEventListener('keydown', function (ev) { if (ev.key === 'ArrowLeft') show(n - 1); if (ev.key === 'ArrowRight') show(n + 1); });
+})();
+</script>
 <footer class="green end">
 <div class="wrap">
 <div class="rule" aria-hidden="true"><span></span><svg width="14" height="14"><use href="#fh-pair"/></svg><span></span></div>

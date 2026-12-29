@@ -5,7 +5,7 @@ import json, os, re
 from urllib.parse import quote as urlq
 from html import escape as esc
 
-CSS = '20261230i'
+CSS = '20261230k'
 SYMBOLS = open('tools/symbols.html').read()
 SCHEMA = open('tools/schema.json').read().strip()
 TEL = '<a href="tel:+46730203806">%s</a>'
@@ -150,6 +150,28 @@ def head(lang, page, colour, h1, lead, pic, more='', deco=''):
 
 def rows(items): return '<div class="rows">' + ''.join(f'<div><h3>{h}</h3><div class="stack">{ps(t)}</div></div>' for h, t in items) + '</div>'
 
+def look(lang):
+    e = lambda a, b: a if lang == 'en' else b
+    return f'''<dialog class="look" aria-label="{e('Picture from the workshop','Bild från verkstaden')}">
+<figure><img alt=""><figcaption></figcaption></figure>
+<button type="button" class="prev" aria-label="{e('Previous picture','Föregående bild')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button>
+<button type="button" class="nxt" aria-label="{e('Next picture','Nästa bild')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button>
+<button type="button" class="shut" aria-label="{e('Close','Stäng')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+</dialog>
+<script>
+(function () {{
+  var d = document.querySelector('.look'), a = [].slice.call(document.querySelectorAll('.mosaic a, .strip a')), im = d.querySelector('img'), c = d.querySelector('figcaption'), n = 0;
+  if (!d.showModal) return;
+  function show(k) {{ n = (k + a.length) % a.length; var t = a[n].querySelector('img').alt; im.removeAttribute('src'); im.src = a[n].href; im.alt = t; c.textContent = t; }}
+  a.forEach(function (x, k) {{ x.addEventListener('click', function (ev) {{ if (ev.metaKey || ev.ctrlKey) return; ev.preventDefault(); show(k); d.showModal(); }}); }});
+  d.querySelector('.prev').onclick = function () {{ show(n - 1); }};
+  d.querySelector('.nxt').onclick = function () {{ show(n + 1); }};
+  d.querySelector('.shut').onclick = function () {{ d.close(); }};
+  d.addEventListener('click', function (ev) {{ if (ev.target === d || ev.target.tagName === 'FIGURE') d.close(); }});
+  d.addEventListener('keydown', function (ev) {{ if (ev.key === 'ArrowLeft') show(n - 1); if (ev.key === 'ArrowRight') show(n + 1); }});
+}})();
+</script>'''
+
 def pick(lang, en, sv): return en if lang == 'en' else sv
 
 # ---------------------------------------------------------------- home
@@ -278,25 +300,7 @@ def home(lang):
 
 {visit(lang, film=True)}
 </main>
-<dialog class="look" aria-label="{e('Picture from the workshop','Bild från verkstaden')}">
-<figure><img alt=""><figcaption></figcaption></figure>
-<button type="button" class="prev" aria-label="{e('Previous picture','Föregående bild')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button>
-<button type="button" class="nxt" aria-label="{e('Next picture','Nästa bild')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button>
-<button type="button" class="shut" aria-label="{e('Close','Stäng')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
-</dialog>
-<script>
-(function () {{
-  var d = document.querySelector('.look'), a = [].slice.call(document.querySelectorAll('.mosaic a')), im = d.querySelector('img'), c = d.querySelector('figcaption'), n = 0;
-  if (!d.showModal) return;
-  function show(k) {{ n = (k + a.length) % a.length; var t = a[n].querySelector('img').alt; im.removeAttribute('src'); im.src = a[n].href; im.alt = t; c.textContent = t; }}
-  a.forEach(function (x, k) {{ x.addEventListener('click', function (ev) {{ if (ev.metaKey || ev.ctrlKey) return; ev.preventDefault(); show(k); d.showModal(); }}); }});
-  d.querySelector('.prev').onclick = function () {{ show(n - 1); }};
-  d.querySelector('.nxt').onclick = function () {{ show(n + 1); }};
-  d.querySelector('.shut').onclick = function () {{ d.close(); }};
-  d.addEventListener('click', function (ev) {{ if (ev.target === d || ev.target.tagName === 'FIGURE') d.close(); }});
-  d.addEventListener('keydown', function (ev) {{ if (ev.key === 'ArrowLeft') show(n - 1); if (ev.key === 'ArrowRight') show(n + 1); }});
-}})();
-</script>'''
+{look(lang)}'''
     shell(lang, 'index', e('Violin Maker in Stockholm, Karpati Violins','Fiolbyggare och violinateljé i Stockholm, Karpati Violins'),
           e('Violins, violas and cellos made in Stockholm\'s Old Town. Try an instrument for one to two weeks. Repairs and bow rehairing.','Fioler, altfioler och cello byggda i Gamla stan. Prova ett instrument i en till två veckor. Reparation och omtagling av stråkar.'),
           b, f'<script type="application/ld+json">\n{SCHEMA}\n</script>\n' if lang == 'en' else '')
@@ -323,7 +327,7 @@ def instruments(lang):
 {ps(e(['Mikael also sells older master instruments at different price levels. Call or write and ask what is in the workshop now.'],['Mikael säljer även äldre mästarinstrument i olika prisklasser. Ring eller skriv och fråga vad som finns i verkstaden just nu.']))}</div>
 </div>
 </section>
-<div class="strip">{img(lang,'k-row.jpg',e('Violins hanging in a long row','Fioler i en lång rad'))}{img(lang,'k-fholes-pair.jpg',e('F-holes of three varnished violins, close up','F-hål på tre lackade fioler, i närbild'))}{img(lang,'k-scroll-side.jpg',e('Carved cello scroll beside an unvarnished cello body','Skuren cellosnäcka bredvid en olackad cellokropp'))}</div>
+<div class="strip big"><a href="{root(lang)}assets/img/full-row.jpg">{img(lang,'v-row.jpg',e('Violins hanging in a row in the workshop','Fioler på rad i verkstaden'),style='object-position:60% 45%')}</a><a href="{root(lang)}assets/img/full-front.jpg">{img(lang,'v-front-whole.jpg',e('Varnished violin on the workbench, violins hanging behind it','Lackad fiol på arbetsbänken, med fioler på rad bakom'))}</a><a href="{root(lang)}assets/img/v-scroll-side.jpg?v=8">{img(lang,'v-scroll-side.jpg',e('Carved cello scroll beside an unvarnished cello body','Skuren cellosnäcka bredvid en olackad cellokropp'))}</a></div>
 <section class="sec green">
 {bg(lang,'scroll','right:-60px;bottom:-160px;height:900px;opacity:.12')}
 <div class="wrap">
@@ -344,7 +348,8 @@ def instruments(lang):
 </div>
 </section>
 {visit(lang)}
-</main>'''
+</main>
+{look(lang)}'''
     shell(lang,'instrumentsales',e('Violins, Violas and Cellos for Sale in Stockholm','Köpa fiol, altfiol eller cello i Stockholm'),
       e('New instruments by Mikael Karpati and older master instruments. Borrow one for one to two weeks. Commissions take three to seven months.','Nya instrument av Mikael Karpati och äldre mästarinstrument. Låna hem i en till två veckor. En beställning tar tre till sju månader.'),b)
 

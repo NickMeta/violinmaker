@@ -26,7 +26,7 @@
 <meta name="google-site-verification" content="IXbR-lTUgvjifmqESAXM42OLSAKafA49xUT2xgtj0XY">
 <link rel="icon" href="../../assets/favicon-kit.svg" type="image/svg+xml">
 <link rel="preload" href="../../assets/fonts/im-fell-english-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/verde.css?v=20261230i">
+<link rel="stylesheet" href="../../assets/verde.css?v=20261230k">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -171,7 +171,7 @@
 </dialog>
 <script>
 (function () {
-  var d = document.querySelector('.look'), a = [].slice.call(document.querySelectorAll('.mosaic a')), im = d.querySelector('img'), c = d.querySelector('figcaption'), n = 0;
+  var d = document.querySelector('.look'), a = [].slice.call(document.querySelectorAll('.mosaic a, .strip a')), im = d.querySelector('img'), c = d.querySelector('figcaption'), n = 0;
   if (!d.showModal) return;
   function show(k) { n = (k + a.length) % a.length; var t = a[n].querySelector('img').alt; im.removeAttribute('src'); im.src = a[n].href; im.alt = t; c.textContent = t; }
   a.forEach(function (x, k) { x.addEventListener('click', function (ev) { if (ev.metaKey || ev.ctrlKey) return; ev.preventDefault(); show(k); d.showModal(); }); });
