@@ -5,7 +5,7 @@ import json, os, re
 from urllib.parse import quote as urlq
 from html import escape as esc
 
-CSS = '20261230a'
+CSS = '20261230b'
 SYMBOLS = open('tools/symbols.html').read()
 SCHEMA = open('tools/schema.json').read().strip()
 TEL = '<a href="tel:+46730203806">%s</a>'
@@ -33,7 +33,7 @@ def url(lang, page):
     '''Final public address, the same as on the old Wix site (posts keep their Swedish letters, percent-encoded).'''
     return SITE + ('/sv' if lang == 'sv' else '') + ('' if page == 'index' else '/' + urlq(page)) + ('/' if lang == 'en' and page == 'index' else '')
 def img(lang, name, alt, cls='', style='', eager=False):
-    if name.startswith('v-') and '?' not in name: name += '?v=4'   # graded photos, 29 Dec 2026
+    if name.startswith('v-') and '?' not in name: name += '?v=5'   # graded photos, 29 Dec 2026
     return f'<img src="{root(lang)}assets/img/{name}" alt="{esc(alt)}"' + ('' if eager else ' loading="lazy"') + (f' class="{cls}"' if cls else '') + (f' style="{style}"' if style else '') + '>'
 def bg(lang, name, style): return f'<img class="bg" src="{root(lang)}assets/img/line-{name}.{"svg" if name in ("fholes", "scroll") else "webp"}" alt="" loading="lazy" style="{style}">'
 def mark(style): return f'<svg class="bg" aria-hidden="true" style="{style}"><use href="#fh-pair"/></svg>'
@@ -72,11 +72,15 @@ def foot(lang):
 </div>
 </footer>'''
 
-def visit(lang, h='h2'):
+def visit(lang, h='h2', film=False):
     t = L[lang]
     alt = 'The workshop on Bollhusgränd, with Mikael Karpati in the doorway' if lang == 'en' else 'Verkstaden på Bollhusgränd, med Mikael Karpati i dörren'
+    media = img(lang, 'v-street.jpg', alt, 'photo')
+    if film:
+        alt = 'Mikael Karpati steps out of the workshop door at Bollhusgränd 3C with a violin' if lang == 'en' else 'Mikael Karpati kommer ut genom dörren på Bollhusgränd 3C med en fiol'
+        media = f'<video class="photo" src="{root(lang)}assets/video/verde-door.mp4" poster="{root(lang)}assets/video/verde-door.jpg" autoplay muted loop playsinline preload="metadata" aria-label="{alt}"></video>'
     return f'''<section class="visit ebony" id="visit">
-{img(lang, 'v-street.jpg', alt, 'photo')}
+{media}
 {mark('right:-150px;bottom:-190px;width:620px;height:620px;opacity:.06')}
 <div class="txt">
 <{h}>Bollhusgränd&nbsp;3C<br>Gamla stan</{h}>
@@ -160,10 +164,10 @@ def home(lang):
     e = lambda a, b: pick(lang, a, b); t = L[lang]; r = root(lang)
     rv = lambda x, c='': quote(e(x[0], x[1]), x[2] + ', ' + e(x[3], x[4]), 'sv' if lang == 'sv' else None, c)
     b = f'''<section class="hero" id="top">
-<video src="{r}assets/video/verde-hero.mp4?v=3" poster="{r}assets/video/verde-hero.jpg?v=3" autoplay muted loop playsinline preload="auto" aria-label="{e('A row of violins hanging in the workshop','En rad fioler som hänger i verkstaden')}"></video>
+<video src="{r}assets/video/verde-hero.mp4?v=4" poster="{r}assets/video/verde-hero.jpg?v=4" autoplay muted loop playsinline preload="auto" aria-label="{e('Small brass planes and wood shavings on the workbench, then violins hanging in a row','Små mässingshyvlar och spån på arbetsbänken, sedan fioler på rad')}"></video>
 {bar(lang, 'index')}
 <div class="hero-txt">
-<h1>{e('Violins, violas and cellos, made in Stockholm’s Old Town','Fioler, altfioler och celli, byggda i Gamla stan i Stockholm')}</h1>
+<h1>{e('Violins, violas and cellos, made in Stockholm’s Old Town','Fioler, altfioler och cello, byggda i Gamla stan i Stockholm')}</h1>
 <p>{e('Around fifteen instruments a year, after Guarneri, Stradivari, Goffriller and other models.','Omkring femton instrument om året, efter Guarneri, Stradivari, Goffriller och andra modeller.')}</p>
 <div><a class="btn" href="#visit">{t['visit']}</a></div>
 </div>
@@ -208,15 +212,15 @@ def home(lang):
 <p>{e('Mikael makes most of his varnish himself, from cold-pressed linseed oil and natural tree resins.','Mikael gör det mesta av lacken själv, av kallpressad linolja och naturliga hartser.')}</p>
 </div>
 <div class="mosaic">
-{img(lang,'k-cello-neck.jpg',e('Mikael Karpati at the workbench with the neck and body of an unvarnished cello','Mikael Karpati vid arbetsbänken med halsen och kroppen till en olackad cello'),'w2 h2','object-position:50% 22%')}
-{img(lang,'v-d-corner.jpg',e('Unvarnished spruce top with f-holes and purfling','Olackat granlock med f-hål och inläggning'))}
-{img(lang,'v-d-scroll.jpg',e('Scroll and pegs of a violin','Snäcka och stämskruvar på en fiol'))}
-{img(lang,'v-d-bridge.jpg',e('Bridge and strings, close up','Stall och strängar i närbild'))}
-{img(lang,'v-d-fholes.jpg',e('F-holes, bridge and tailpiece of a varnished violin','F-hål, stall och stränghållare på en lackad fiol'))}
-{img(lang,'v-d-tools.jpg',e('Wall of tools in the workshop, with the ribs of a violin on the bench in front','Verktygsväggen i verkstaden, med sargerna till en fiol på bänken framför'))}
-{img(lang,'v-d-back.jpg',e('Maple back of a violin','Lönnbotten på en fiol'))}
-{img(lang,'v-d-planes.jpg',e('Small planes on a shelf in front of a violin body','Små hyvlar på en hylla framför en fiolkropp'))}
-{img(lang,'v-d-shavings.jpg',e('A plane among wood shavings on the workbench','En hyvel bland spån på arbetsbänken'))}
+<a href="{r}assets/img/k-cello-neck.jpg?v=5" class="w2 h2">{img(lang,'k-cello-neck.jpg',e('Mikael Karpati at the workbench with the neck and body of an unvarnished cello','Mikael Karpati vid arbetsbänken med halsen och kroppen till en olackad cello'),'','object-position:50% 22%')}</a>
+<a href="{r}assets/img/full-corner.jpg?v=5">{img(lang,'v-d-corner.jpg',e('Unvarnished spruce top with f-holes and purfling','Olackat granlock med f-hål och inläggning'))}</a>
+<a href="{r}assets/img/full-scroll.jpg?v=5">{img(lang,'v-d-scroll.jpg',e('Scroll and pegs of a violin','Snäcka och stämskruvar på en fiol'))}</a>
+<a href="{r}assets/img/v-d-bridge.jpg?v=5">{img(lang,'v-d-bridge.jpg',e('Bridge and strings, close up','Stall och strängar i närbild'))}</a>
+<a href="{r}assets/img/full-fholes.jpg?v=5">{img(lang,'v-d-fholes.jpg',e('F-holes, bridge and tailpiece of a varnished violin','F-hål, stall och stränghållare på en lackad fiol'))}</a>
+<a href="{r}assets/img/full-tools.jpg?v=5">{img(lang,'v-d-tools.jpg',e('Wall of tools in the workshop, with the ribs of a violin on the bench in front','Verktygsväggen i verkstaden, med sargerna till en fiol på bänken framför'))}</a>
+<a href="{r}assets/img/full-back.jpg?v=5">{img(lang,'v-d-back.jpg',e('Maple back of a violin','Lönnbotten på en fiol'))}</a>
+<a href="{r}assets/img/full-planes.jpg?v=5">{img(lang,'v-d-planes.jpg',e('Small planes on a shelf in front of a violin body','Små hyvlar på en hylla framför en fiolkropp'))}</a>
+<a href="{r}assets/img/full-shavings.jpg?v=5">{img(lang,'v-d-shavings.jpg',e('A plane among wood shavings on the workbench','En hyvel bland spån på arbetsbänken'))}</a>
 </div>
 </div>
 </section>
@@ -227,8 +231,8 @@ def home(lang):
 {img(lang,'line-outline.webp',e('Construction drawing of a violin outline with compass arcs and reference points','Konstruktionsritning av en fiols kontur med cirkelbågar och mätpunkter'),'main')}
 <div class="stack">
 <h2>{e('After the Cremonese masters','Efter mästarna i Cremona')}</h2>
-<p>{e('Mikael builds violins and violas after Guarneri, Stradivari and other models. The cellos follow Matteo Goffriller.','Mikael bygger fioler och altfioler efter Guarneri, Stradivari och andra modeller. Cellona följer Matteo Goffriller.')}</p>
-{img(lang,'v-fhole-top.jpg',e('F-hole and edge of an unvarnished violin, seen from straight above','F-hål och sida på en olackad fiol, sedda rakt uppifrån'),style='width:100%;max-width:520px;aspect-ratio:1;object-fit:cover;margin-top:14px')}
+<p>{e('Mikael builds violins and violas after Guarneri, Stradivari and other models. The cellos follow Matteo Goffriller.','Mikael bygger fioler och altfioler efter Guarneri, Stradivari och andra modeller. Cellorna följer Matteo Goffriller.')}</p>
+{img(lang,'v-fhole-floor.jpg',e('F-hole and edge of an unvarnished violin, seen from straight above against a wooden floor','F-hål och sida på en olackad fiol, sedda rakt uppifrån mot ett trägolv'),style='width:100%;max-width:520px;aspect-ratio:1;object-fit:cover;margin-top:14px')}
 </div>
 </div>
 </section>
@@ -241,7 +245,7 @@ def home(lang):
 <h2>{e('Try one for a week or two before you decide','Prova i en vecka eller två innan du bestämmer dig')}</h2>
 <div class="stack">
 <p>{e('There are usually finished instruments in the workshop. A commission takes three to seven months. You pay when you have decided, not when you order.','Det brukar finnas färdiga instrument i verkstaden. En beställning tar tre till sju månader. Du betalar när du har bestämt dig, inte när du beställer.')}</p>
-<div class="links"><a class="btn" href="instrumentsales.html">{e('Violins, violas and cellos','Fioler, altfioler och celli')}</a><a class="btn" href="bows.html">{e('Bows','Stråkar')}</a></div>
+<div class="links"><a class="btn" href="instrumentsales.html">{e('Violins, violas and cellos','Fioler, altfioler och cello')}</a><a class="btn" href="bows.html">{e('Bows','Stråkar')}</a></div>
 </div>
 </div>
 </div>
@@ -272,10 +276,29 @@ def home(lang):
 </div>
 </section>
 
-{visit(lang)}
-</main>'''
+{visit(lang, film=True)}
+</main>
+<dialog class="look" aria-label="{e('Picture from the workshop','Bild från verkstaden')}">
+<figure><img alt=""><figcaption></figcaption></figure>
+<button type="button" class="prev" aria-label="{e('Previous picture','Föregående bild')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button>
+<button type="button" class="nxt" aria-label="{e('Next picture','Nästa bild')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button>
+<button type="button" class="shut" aria-label="{e('Close','Stäng')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+</dialog>
+<script>
+(function () {{
+  var d = document.querySelector('.look'), a = [].slice.call(document.querySelectorAll('.mosaic a')), im = d.querySelector('img'), c = d.querySelector('figcaption'), n = 0;
+  if (!d.showModal) return;
+  function show(k) {{ n = (k + a.length) % a.length; var t = a[n].querySelector('img').alt; im.removeAttribute('src'); im.src = a[n].href; im.alt = t; c.textContent = t; }}
+  a.forEach(function (x, k) {{ x.addEventListener('click', function (ev) {{ if (ev.metaKey || ev.ctrlKey) return; ev.preventDefault(); show(k); d.showModal(); }}); }});
+  d.querySelector('.prev').onclick = function () {{ show(n - 1); }};
+  d.querySelector('.nxt').onclick = function () {{ show(n + 1); }};
+  d.querySelector('.shut').onclick = function () {{ d.close(); }};
+  d.addEventListener('click', function (ev) {{ if (ev.target === d || ev.target.tagName === 'FIGURE') d.close(); }});
+  d.addEventListener('keydown', function (ev) {{ if (ev.key === 'ArrowLeft') show(n - 1); if (ev.key === 'ArrowRight') show(n + 1); }});
+}})();
+</script>'''
     shell(lang, 'index', e('Violin Maker in Stockholm, Karpati Violins','Fiolbyggare och violinateljé i Stockholm, Karpati Violins'),
-          e('Violins, violas and cellos made in Stockholm\'s Old Town. Try an instrument for one to two weeks. Repairs and bow rehairing.','Fioler, altfioler och celli byggda i Gamla stan. Prova ett instrument i en till två veckor. Reparation och omtagling av stråkar.'),
+          e('Violins, violas and cellos made in Stockholm\'s Old Town. Try an instrument for one to two weeks. Repairs and bow rehairing.','Fioler, altfioler och cello byggda i Gamla stan. Prova ett instrument i en till två veckor. Reparation och omtagling av stråkar.'),
           b, f'<script type="application/ld+json">\n{SCHEMA}\n</script>\n' if lang == 'en' else '')
 
 PRICES = {'en': [('Bow rehair with cleaning, about 1 hour','from SEK&nbsp;1,300'),('Violin service, 2 to 4 hours','from SEK&nbsp;1,500')],
@@ -284,7 +307,7 @@ PRICES = {'en': [('Bow rehair with cleaning, about 1 hour','from SEK&nbsp;1,300'
 # ---------------------------------------------------------------- instruments
 def instruments(lang):
     e = lambda a, b: pick(lang, a, b); t = L[lang]
-    b = head(lang, 'instrumentsales', 'ebony', e('Violins, violas and cellos for sale','Fioler, altfioler och celli till salu'),
+    b = head(lang, 'instrumentsales', 'ebony', e('Violins, violas and cellos for sale','Fioler, altfioler och cello till salu'),
       [e('There are usually one or more instruments in the workshop to try. Mikael builds to order, and also without an order.','Det finns oftast ett eller flera instrument i verkstaden att prova. Mikael bygger på beställning, men också utan.')],
       img(lang,'k-cello-body.jpg',e('Mikael Karpati with an unvarnished cello on the workbench, a carved scroll in front of him','Mikael Karpati med en olackad cello på arbetsbänken och en skuren snäcka framför sig'),eager=True,style='object-position:50% 30%'),
       f'<div><a class="btn" href="tel:+46730203806">{t["call"]}</a></div>', bg(lang,'outline','left:-380px;top:120px;height:1100px;transform:rotate(-16deg);opacity:.11'))
@@ -295,7 +318,7 @@ def instruments(lang):
 <div class="wrap duo">
 <div class="stack"><h2>{e('New instruments','Nya instrument')}</h2>
 {ps(e(['Mikael makes eight to ten violins, four or five violas and two cellos a year. The violins and violas follow Guarneri, Stradivari and other models. The cellos follow Matteo Goffriller.','He buys only wood that is at least fifty years old, chosen for low density. The varnish differs from model to model.'],
-      ['Mikael bygger åtta till tio fioler, fyra till fem altfioler och två celli om året. Fiolerna och altfiolerna följer Guarneri, Stradivari och andra modeller. Cellona följer Matteo Goffriller.','Han köper bara trä som är minst femtio år gammalt och väljer det för den låga densiteten. Lacken skiljer sig mellan modellerna.']))}</div>
+      ['Mikael bygger åtta till tio fioler, fyra till fem altfioler och två cellor om året. Fiolerna och altfiolerna följer Guarneri, Stradivari och andra modeller. Cellorna följer Matteo Goffriller.','Han köper bara trä som är minst femtio år gammalt och väljer det för den låga densiteten. Lacken skiljer sig mellan modellerna.']))}</div>
 <div class="stack"><h2>{e('Older master instruments','Äldre mästarinstrument')}</h2>
 {ps(e(['Mikael also sells older master instruments at different price levels. Call or write and ask what is in the workshop now.'],['Mikael säljer även äldre mästarinstrument i olika prisklasser. Ring eller skriv och fråga vad som finns i verkstaden just nu.']))}</div>
 </div>
@@ -361,7 +384,7 @@ def service(lang):
     e = lambda a, b: pick(lang, a, b); t = L[lang]
     ul = lambda x: '<ul>' + ''.join(f'<li>{i}</li>' for i in x) + '</ul>'
     b = head(lang,'service','lack',e('Violin, viola and cello repair in Stockholm','Reparation av fiol, altfiol och cello i Stockholm'),
-      [e('Mikael takes on most repairs, from a new bridge to a cracked top.','Mikael reparerar och renoverar fioler, altfioler och celli. Han tar emot de flesta arbeten, från ett nytt stall till ett sprucket lock.')],
+      [e('Mikael takes on most repairs, from a new bridge to a cracked top.','Mikael reparerar och renoverar fioler, altfioler och cello. Han tar emot de flesta arbeten, från ett nytt stall till ett sprucket lock.')],
       img(lang,'v-bridge-stamped.jpg',e('Bridge stamped Mikael Karpati on the workbench','Stall med stämpeln Mikael Karpati på arbetsbänken'),eager=True),
       price(PRICES[lang]) + f'<div><a class="btn" href="tel:+46730203806">{t["call"]}</a></div>', mark('left:-240px;top:200px;width:760px;height:760px;opacity:.05'))
     b += f'''
