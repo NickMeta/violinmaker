@@ -5,7 +5,7 @@ import json, os, re
 from urllib.parse import quote as urlq
 from html import escape as esc
 
-CSS = '20261230c'
+CSS = '20261230d'
 SYMBOLS = open('tools/symbols.html').read()
 SCHEMA = open('tools/schema.json').read().strip()
 TEL = '<a href="tel:+46730203806">%s</a>'
@@ -33,9 +33,9 @@ def url(lang, page):
     '''Final public address, the same as on the old Wix site (posts keep their Swedish letters, percent-encoded).'''
     return SITE + ('/sv' if lang == 'sv' else '') + ('' if page == 'index' else '/' + urlq(page)) + ('/' if lang == 'en' and page == 'index' else '')
 def img(lang, name, alt, cls='', style='', eager=False):
-    if name.startswith('v-') and '?' not in name: name += '?v=6'   # graded photos, 29 Dec 2026
+    if name.startswith('v-') and '?' not in name: name += '?v=7'   # graded photos, 29 Dec 2026
     return f'<img src="{root(lang)}assets/img/{name}" alt="{esc(alt)}"' + ('' if eager else ' loading="lazy"') + (f' class="{cls}"' if cls else '') + (f' style="{style}"' if style else '') + '>'
-def bg(lang, name, style): return f'<img class="bg" src="{root(lang)}assets/img/line-{name}.{"svg" if name in ("fholes", "scroll") else "webp"}" alt="" loading="lazy" style="{style}">'
+def bg(lang, name, style): return f'<img class="bg" src="{root(lang)}assets/img/line-{name}.{"svg?v=2" if name in ("fholes", "scroll") else "webp"}" alt="" loading="lazy" style="{style}">'
 def mark(style): return f'<svg class="bg" aria-hidden="true" style="{style}"><use href="#fh-pair"/></svg>'
 def ps(t): return ''.join(f'<p>{x}</p>' for x in t)
 def quote(q, who, lang=None, cls=''):
@@ -164,7 +164,7 @@ def home(lang):
     e = lambda a, b: pick(lang, a, b); t = L[lang]; r = root(lang)
     rv = lambda x, c='': quote(e(x[0], x[1]), x[2] + ', ' + e(x[3], x[4]), 'sv' if lang == 'sv' else None, c)
     b = f'''<section class="hero" id="top">
-<video src="{r}assets/video/verde-hero.mp4?v=4" poster="{r}assets/video/verde-hero.jpg?v=4" autoplay muted loop playsinline preload="auto" aria-label="{e('Small brass planes and wood shavings on the workbench, then violins hanging in a row','Små mässingshyvlar och spån på arbetsbänken, sedan fioler på rad')}"></video>
+<video src="{r}assets/video/verde-hero.mp4?v=5" poster="{r}assets/video/verde-hero.jpg?v=5" autoplay muted loop playsinline preload="auto" aria-label="{e('Mikael Karpati outside the workshop, turning a varnished violin in his hands','Mikael Karpati utanför verkstaden, vänder på en lackad fiol i händerna')}"></video>
 {bar(lang, 'index')}
 <div class="hero-txt">
 <h1>{e('Violins, violas and cellos, made in Stockholm’s Old Town','Fioler, altfioler och cello, byggda i Gamla stan i Stockholm')}</h1>
@@ -238,7 +238,7 @@ def home(lang):
 </section>
 
 <section id="instruments" class="papper">
-<div class="row-film"><video src="{r}assets/video/verde-bench.mp4" poster="{r}assets/video/verde-bench.jpg" autoplay muted loop playsinline preload="auto" aria-label="{e('Mikael Karpati measures up a clamp against two joined pieces of wood on the workbench','Mikael Karpati passar in en tving mot två trästycken på arbetsbänken')}"></video></div>
+<div class="row-film"><video src="{r}assets/video/verde-planes.mp4" poster="{r}assets/video/verde-planes.jpg" autoplay muted loop playsinline preload="auto" aria-label="{e('Small brass planes and wood shavings on the workbench, then violins hanging in a row','Små mässingshyvlar och spån på arbetsbänken, sedan fioler på rad')}"></video></div>
 <div class="sec" style="padding:84px 0 110px;position:relative">
 {mark('right:-200px;top:-90px;width:720px;height:720px;opacity:.05')}
 <div class="wrap try">
@@ -272,7 +272,7 @@ def home(lang):
 <p>{e('Trained with Jan Larsson in Sweden, then in Cremona and Australia. Own workshop in Stockholm since 2002.','Utbildad hos Jan Larsson i Sverige, sedan i Cremona och Australien. Egen verkstad i Stockholm sedan 2002.')}</p>
 <div><a class="btn" href="about.html">{e('More about Mikael','Mer om Mikael')}</a></div>
 </div>
-<div class="vig">{img(lang,'v-doorway.jpg',e('Mikael Karpati in the workshop doorway with a violin, another hanging on the door frame','Mikael Karpati i verkstadens dörr med en fiol, en annan hänger på dörrkarmen'))}</div>
+<div class="vig">{img(lang,'v-doorway-half.jpg',e('Mikael Karpati in the workshop doorway looking down at a violin in his hands','Mikael Karpati i verkstadens dörr med blicken på en fiol i händerna'))}</div>
 </div>
 </section>
 
