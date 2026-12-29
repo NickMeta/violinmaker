@@ -5,7 +5,7 @@ import json, os, re
 from urllib.parse import quote as urlq
 from html import escape as esc
 
-CSS = '20261230f'
+CSS = '20261230g'
 SYMBOLS = open('tools/symbols.html').read()
 SCHEMA = open('tools/schema.json').read().strip()
 TEL = '<a href="tel:+46730203806">%s</a>'
@@ -239,7 +239,7 @@ def home(lang):
 
 <section id="instruments" class="papper">
 <div class="sec" style="padding:120px 0 130px;position:relative">
-{bg(lang,'bridge','right:-110px;top:50%;transform:translateY(-50%) rotate(-8deg);height:560px;opacity:.13')}
+{bg(lang,'bridge','right:-300px;top:50%;transform:translateY(-50%);height:400px;opacity:.2')}
 <div class="wrap try">
 <h2>{e('Try one for a week or two before you decide','Prova i en vecka eller två innan du bestämmer dig')}</h2>
 <div class="stack">
