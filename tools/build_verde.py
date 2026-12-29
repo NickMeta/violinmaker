@@ -4,7 +4,7 @@ Texts follow the approved-text document. Only facts confirmed by Mikael Karpati 
 import os, re
 from html import escape as esc
 
-CSS = '20261227b'
+CSS = '20261229a'
 SYMBOLS = open('tools/symbols.html').read()
 SCHEMA = open('tools/schema.json').read().strip()
 TEL = '<a href="tel:+46730203806">%s</a>'
@@ -115,7 +115,7 @@ def home(lang):
     e = lambda a, b: pick(lang, a, b); t = L[lang]; r = root(lang)
     en = ' lang="en"' if lang == 'sv' else ''
     b = f'''<section class="hero" id="top">
-<video src="{r}assets/video/verde-hero.mp4?v=2" poster="{r}assets/video/verde-hero.jpg?v=2" autoplay muted loop playsinline preload="auto" aria-label="{e('A violin on the workbench, with a row of violins hanging behind it','En fiol på arbetsbänken, med en rad fioler bakom')}"></video>
+<video src="{r}assets/video/verde-hero.mp4?v=3" poster="{r}assets/video/verde-hero.jpg?v=3" autoplay muted loop playsinline preload="auto" aria-label="{e('A row of violins hanging in the workshop','En rad fioler som hänger i verkstaden')}"></video>
 {bar(lang, 'index')}
 <div class="hero-txt">
 <h1>{e('Violins, violas and cellos, made in Stockholm’s Old Town','Fioler, altfioler och celli, byggda i Gamla stan i Stockholm')}</h1>
