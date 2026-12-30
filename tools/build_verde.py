@@ -5,7 +5,7 @@ import json, os, re
 from urllib.parse import quote as urlq
 from html import escape as esc
 
-CSS = '20261230l'
+CSS = '20261230m'
 SYMBOLS = open('tools/symbols.html').read()
 SCHEMA = open('tools/schema.json').read().strip()
 TEL = '<a href="tel:+46730203806">%s</a>'
@@ -403,12 +403,13 @@ def service(lang):
 {ps([e('The waiting time is between one day and a few weeks. Urgent work comes first. If you need the instrument for a concert the same day, call.','Väntetiden är mellan en dag och några veckor. Akuta jobb går före. Behöver du instrumentet till en konsert samma dag, ring.')])}</div>
 </div>
 </section>
-<section class="sec ebony">
+<section class="sec green">
 {bg(lang,'fholes','left:-200px;bottom:-220px;width:1100px;height:auto;opacity:.12')}
 <div class="wrap half">
-{img(lang,'v-d-knife.jpg',e('Bridge on the workbench beside a chisel and a file','Stall på arbetsbänken bredvid ett stämjärn och en fil'))}
+{img(lang,'v-mikael-ruler.jpg',e('Mikael Karpati checks the edge of a piece of wood with a steel ruler','Mikael Karpati kontrollerar kanten på ett trästycke med en stållinjal'),style='height:auto;aspect-ratio:16/9')}
 <div class="stack"><h2>{e('When a repair is not worth it','När en reparation inte lönar sig')}</h2>
 {ps([e('If a repair would cost much more than the instrument is worth, Mikael says so. Sometimes it is better to buy another instrument, new or used.','Om en reparation kostar mycket mer än instrumentet är värt säger Mikael det. Ibland är det bättre att köpa ett annat instrument, nytt eller begagnat.')])}
+<div><a class="btn" href="instrumentsales.html">{e('Violins, violas and cellos','Fioler, altfioler och cello')}</a></div>
 {e('<div style="padding-top:26px">'+quote('Crack in my Italian violin was repaired with great skill and compassion and interst to preserve the originality of the instrument.','Jan Huggare')+'</div>','')}</div>
 </div>
 </section>
