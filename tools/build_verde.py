@@ -5,7 +5,7 @@ import json, os, re
 from urllib.parse import quote as urlq
 from html import escape as esc
 
-CSS = '20261230t'
+CSS = '20261230u'
 SYMBOLS = open('tools/symbols.html').read()
 SCHEMA = open('tools/schema.json').read().strip()
 TEL = '<a href="tel:+46730203806">%s</a>'
@@ -182,6 +182,7 @@ RV = [('If you are looking for a new made viola that sounds and feels like an ol
        'Jag har låtit tagla om min stråke hos många ateljéer, och det här är det mest noggranna arbetet av alla, perfekt utfört och med extra omsorg.', 'Daniel Wikslund', 'bow rehair', 'omtagling'),
       ('Crack in my Italian violin was repaired with great skill and compassion and interst to preserve the originality of the instrument.',
        'Sprickan i min italienska fiol lagades med stor skicklighet och känsla, och med omtanke om att bevara instrumentet i original.', 'Jan Huggare', 'restoration', 'restaurering')]
+ULF = '<a href="https://ulferiksson.com/instruments-and-makers/" target="_blank" rel="noopener">Ulf Eriksson Violins</a>'
 PLAYERS = [('lozakovich','Daniel Lozakovich'), ('simonsson','Jonna Simonsson'), ('saeter','Ann Hou Saeter')]
 def home(lang):
     e = lambda a, b: pick(lang, a, b); t = L[lang]; r = root(lang)
@@ -334,11 +335,13 @@ def instruments(lang):
 {rows(e([('Trying an instrument',['You can borrow an instrument for one to two weeks before you decide.']),
  ('Ordering an instrument',['Many who order have played an instrument that belongs to someone they know and want the same model. A commission takes three to seven months.']),
  ('Price and payment',['Prices are on request. You pay when you have decided, not when you order.']),
- ('Do you rent out instruments?',['No. Instruments are for sale only.'])],
+ ('Do you rent out instruments?',['No. Instruments are for sale only.']),
+ ('Copenhagen',[f'{ULF} is Mikael’s dealer in Copenhagen.'])],
  [('Prova ett instrument',['Du får låna ett instrument i en till två veckor innan du bestämmer dig.']),
  ('Beställa ett instrument',['Många som beställer har provat ett instrument hos någon de känner och vill ha samma modell. En beställning tar tre till sju månader.']),
  ('Pris och betalning',['Pris på förfrågan. Du betalar när du har bestämt dig, inte när du beställer.']),
- ('Hyr ni ut instrument?',['Nej, instrumenten är bara till salu.'])]))}
+ ('Hyr ni ut instrument?',['Nej, instrumenten är bara till salu.']),
+ ('Köpenhamn',[f'{ULF} är Mikaels återförsäljare i Köpenhamn.'])]))}
 </div>
 </section>
 <section class="sec papper" aria-label="{e('Reviews','Recensioner')}">
@@ -397,7 +400,9 @@ def service(lang):
 <section class="sec papper">
 {bg(lang,'scroll','right:-60px;top:-40px;height:820px;opacity:.12')}
 <div class="wrap duo">
-<div class="stack"><h2>{e('Common work','Vanliga arbeten')}</h2>{ul(e(['Planing the fingerboard','New soundpost or bridge','Peg adjustment','Cleaning','Tonal adjustment','Regluing open seams between ribs and top','Bow rehair and bow repair'],['Hyvling av greppbrädan','Ny ljudpinne eller nytt stall','Justering av stämskruvar','Rengöring','Klangjustering','Limning av öppningar mellan sarg och lock','Omtagling och reparation av stråkar']))}</div>
+<div class="stack"><h2>{e('Common work','Vanliga arbeten')}</h2>{ul(e(['Planing the fingerboard','New soundpost or bridge','Peg adjustment','Cleaning','Tonal adjustment','Regluing open seams between ribs and top','Bow rehair and bow repair'],['Hyvling av greppbrädan','Ny ljudpinne eller nytt stall','Justering av stämskruvar','Rengöring','Klangjustering','Limning av öppningar mellan sarg och lock','Omtagling och reparation av stråkar']))}
+<h2 style="padding-top:34px">{e('Free assessment','Kostnadsfri bedömning')}</h2>
+{ps([e('Having an instrument assessed is free. Call and describe what is wrong, and Mikael can tell you what affects the price.','Det kostar inget att få ett instrument bedömt. Ring och berätta vad som är fel, så säger Mikael vad som påverkar priset.')])}</div>
 <div class="stack"><h2>{e('Larger work','Större arbeten')}</h2>{ul(e(['Cracks','Neck resets','Soundpost patches'],['Sprickor','Omsättning av hals','Ljudpinnefoder']))}
 <h2 style="padding-top:34px">{e('Waiting time','Väntetid')}</h2>
 {ps([e('The waiting time is between one day and a few weeks. Urgent work comes first. If you need the instrument for a concert the same day, call.','Väntetiden är mellan en dag och några veckor. Akuta jobb går före. Behöver du instrumentet till en konsert samma dag, ring.')])}</div>
@@ -488,6 +493,7 @@ def contact(lang):
       img(lang,'v-street.jpg?v=2',e('The workshop on Bollhusgränd, with Mikael Karpati in the doorway','Verkstaden på Bollhusgränd, med Mikael Karpati i dörren'),eager=True,style='object-position:60% 62%'),
       f'''<address><span>Bollhusgränd 3C, 111 31 Stockholm</span><span>{TEL % t['phone']}</span><span>{MAIL}</span></address>
 <p>{e('The workshop is in the Old Town, near the Royal Palace. The nearest metro station is Gamla stan. If you need an instrument repaired for a concert the same day, call.','Violinateljén ligger i Gamla stan, nära Slottet. Närmaste tunnelbana är Gamla stan. Behöver du ett instrument lagat till en konsert samma dag, ring.')}</p>
+<p>{e('Dealer in Copenhagen: ','Återförsäljare i Köpenhamn: ')}{ULF}</p>
 <div class="links"><a class="btn" href="tel:+46730203806">{t['call']}</a><a class="btn ghost" href="{MAP}">{t['find']}</a></div>''', mark('left:-240px;bottom:-300px;width:820px;height:820px;opacity:.05'))
     b = b.replace('class="green top"','class="green top full"').replace('<div class="wrap head">','<main class="wrap head">')
     b = b[::-1].replace('</div>\n</div>'[::-1], '</main>\n</div>'[::-1], 1)[::-1]
