@@ -5,7 +5,7 @@ import glob, os, posixpath, re, shutil, sys
 from urllib.parse import unquote
 OUT = sys.argv[1]; PUB = OUT + '/public'; SITE = 'https://www.karpati-violins.com'; TEST = 'https://nickmeta.github.io/violinmaker'
 shutil.rmtree(PUB, ignore_errors=True); os.makedirs(PUB); used = set()
-PICS = 'https://karpati-violins.broken-wildflower-0bd9.workers.dev'   # link pictures. AT LAUNCH (when the domain points here): change to SITE
+PICS = SITE   # link pictures (were fetched from the workers.dev address until 30 Dec 2026)
 def fix(page):
     base = posixpath.dirname('/verde/' + page)
     def one(u):
