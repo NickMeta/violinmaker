@@ -166,6 +166,7 @@ blockquote footer{font:400 16.5px/1.5 var(--text);padding-top:8px;opacity:.8}
 address{font-style:normal;display:flex;flex-direction:column;gap:4px;font-size:19px}
 .gals{display:flex;flex-direction:column;gap:84px;padding-top:48px;padding-bottom:110px}
 .gal{margin:0}.gal>div{display:grid;gap:8px}.gal img{width:100%;height:clamp(260px,33vw,470px);object-fit:cover}
+.gal a{display:block;overflow:hidden;cursor:zoom-in}.gal a img{transition:transform .6s}.gal a:hover img{transform:scale(1.03)}.gal a:focus-visible{outline-offset:-3px}
 .gal figcaption{padding-top:14px;color:var(--muted)}
 .g3>div{grid-template-columns:repeat(3,minmax(0,1fr))}.g2>div{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}.g2.flip>div{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)}
 

@@ -5,7 +5,7 @@ import json, os, re
 from urllib.parse import quote as urlq
 from html import escape as esc
 
-CSS = '20261230o'
+CSS = '20261230p'
 SYMBOLS = open('tools/symbols.html').read()
 SCHEMA = open('tools/schema.json').read().strip()
 TEL = '<a href="tel:+46730203806">%s</a>'
@@ -34,7 +34,7 @@ def url(lang, page):
     '''Final public address, the same as on the old Wix site (posts keep their Swedish letters, percent-encoded).'''
     return SITE + ('/sv' if lang == 'sv' else '') + ('' if page == 'index' else '/' + urlq(page)) + ('/' if lang == 'en' and page == 'index' else '')
 def img(lang, name, alt, cls='', style='', eager=False):
-    if name.startswith('v-') and '?' not in name: name += '?v=9'   # graded photos, 29 Dec 2026
+    if name.startswith('v-') and '?' not in name: name += '?v=10'   # graded photos, 29 Dec 2026
     return f'<img src="{root(lang)}assets/img/{name}" alt="{esc(alt)}"' + ('' if eager else ' loading="lazy"') + (f' class="{cls}"' if cls else '') + (f' style="{style}"' if style else '') + '>'
 def bg(lang, name, style): return f'<img class="bg" src="{root(lang)}assets/img/line-{name}.{"svg?v=2" if name in ("fholes", "scroll", "bridge") else "webp"}" alt="" loading="lazy" style="{style}">'
 def mark(style): return f'<svg class="bg" aria-hidden="true" style="{style}"><use href="#fh-pair"/></svg>'
@@ -160,7 +160,7 @@ def look(lang):
 </dialog>
 <script>
 (function () {{
-  var d = document.querySelector('.look'), a = [].slice.call(document.querySelectorAll('.mosaic a, .strip a')), im = d.querySelector('img'), c = d.querySelector('figcaption'), n = 0;
+  var d = document.querySelector('.look'), a = [].slice.call(document.querySelectorAll('.mosaic a, .strip a, .gal a')), im = d.querySelector('img'), c = d.querySelector('figcaption'), n = 0;
   if (!d.showModal) return;
   function show(k) {{ n = (k + a.length) % a.length; var t = a[n].querySelector('img').alt; im.removeAttribute('src'); im.src = a[n].href; im.alt = t; c.textContent = t; }}
   a.forEach(function (x, k) {{ x.addEventListener('click', function (ev) {{ if (ev.metaKey || ev.ctrlKey) return; ev.preventDefault(); show(k); d.showModal(); }}); }});
@@ -459,20 +459,24 @@ def about(lang):
 # ---------------------------------------------------------------- gallery
 def gallery(lang):
     e = lambda a, b: pick(lang, a, b)
-    def grp(cap, cls, items): return f'<figure class="gal {cls}"><div>' + ''.join(img(lang, n, a) for n, a in items) + f'</div><figcaption>{cap}</figcaption></figure>'
+    def grp(cap, cls, items):   # thumbnail, text, whole picture (when the thumbnail is a crop)
+        return f'<figure class="gal {cls}"><div>' + ''.join(f'<a href="{root(lang)}assets/img/{(x[2:] or [x[0]])[0]}?v=10">{img(lang, x[0], x[1])}</a>' for x in items) + f'</div><figcaption>{cap}</figcaption></figure>'
     b = f'''<div class="ebony top">
 {bar(lang,'gallery')}
 <div class="wrap" style="padding-top:64px"><h1>{e('Gallery','Galleri')}</h1></div>
 </div>
 <main class="ebony">
 <div class="wrap gals">
-{grp(e('The workshop on Bollhusgränd','Verkstaden på Bollhusgränd'),'g3',[('v-doorway.jpg',e('Mikael Karpati in the workshop doorway with a violin','Mikael Karpati i verkstadens dörr med en fiol')),('v-mikael-violin.jpg',e('Mikael Karpati outside the workshop with a violin','Mikael Karpati utanför verkstaden med en fiol')),('v-front.jpg',e('Front of a violin on the workbench','Framsidan av en fiol på arbetsbänken'))])}
-{grp(e('Mikael building a cello, in the earlier workshop on Baggensgatan','Mikael bygger en cello, i den tidigare verkstaden på Baggensgatan'),'g2',[('k-cello-bench.jpg',e('Mikael Karpati leaning over an unvarnished cello body','Mikael Karpati lutad över en olackad cellokropp')),('k-cello-neck.jpg',e('Mikael Karpati holding the neck beside the cello body','Mikael Karpati håller halsen bredvid cellokroppen'))])}
-{grp(e('Scroll','Snäcka'),'g3',[('v-scroll.jpg',e('Scroll and pegs of a violin seen from behind','Snäcka och stämskruvar på en fiol, bakifrån')),('k-scroll-shavings.jpg',e('Carved cello scroll among wood shavings','Skuren cellosnäcka bland hyvelspån')),('v-d-scrolls.jpg',e('Carved scrolls on a shelf','Skurna snäckor på en hylla'))])}
+{grp(e('The workshop on Bollhusgränd','Verkstaden på Bollhusgränd'),'g3',[('v-doorway-half.jpg',e('Mikael Karpati in the workshop doorway, looking at a violin','Mikael Karpati i verkstadens dörr, tittar på en fiol')),('v-front.jpg',e('Front of a violin on the workbench','Framsidan av en fiol på arbetsbänken')),('v-mikael-violin.jpg',e('Mikael Karpati outside the workshop with a violin','Mikael Karpati utanför verkstaden med en fiol'))])}
+{grp(e('Mikael at the workbench','Mikael vid arbetsbänken'),'g3',[('g-hyvla.jpg',e('Mikael Karpati planes the edge of a piece of wood','Mikael Karpati hyvlar kanten på ett trästycke'),'full-hyvla.jpg'),('g-linjal.jpg',e('Mikael Karpati sights along a steel ruler','Mikael Karpati siktar längs en stållinjal'),'full-linjal.jpg'),('g-limma.jpg',e('Mikael Karpati brushes glue on two pieces of wood','Mikael Karpati penslar lim på två trästycken'),'full-limma.jpg')])}
+{grp(e('Mikael building a cello, in the earlier workshop on Baggensgatan','Mikael bygger en cello, i den tidigare verkstaden på Baggensgatan'),'g2',[('v-cello-bench.jpg',e('Mikael Karpati leaning over an unvarnished cello body','Mikael Karpati lutad över en olackad cellokropp')),('v-cello-neck.jpg',e('Mikael Karpati holding the neck beside the cello body','Mikael Karpati håller halsen bredvid cellokroppen'))])}
+{grp(e('Scroll','Snäcka'),'g3',[('v-scroll.jpg',e('Scroll and pegs of a violin seen from behind','Snäcka och stämskruvar på en fiol, bakifrån')),('v-scroll-shavings.jpg',e('Carved cello scroll among wood shavings','Skuren cellosnäcka bland hyvelspån')),('v-d-scroll.jpg',e('Scroll of a varnished violin in profile','Snäckan på en lackad fiol, i profil'),'full-scroll.jpg')])}
 {grp(e('F-hole','F-hål'),'g2 flip',[('v-fhole.jpg',e('F-hole cut in an unvarnished spruce top','F-hål skuret i ett olackat granlock')),('k-fholes-pair.jpg',e('F-holes of three varnished violins','F-hål på tre lackade fioler'))])}
-{grp(e('Bridge','Stall'),'g2',[('v-bridge-stamped.jpg',e('Bridge stamped Mikael Karpati','Stall med stämpeln Mikael Karpati')),('v-d-bridge.jpg',e('Newly cut bridge on the workbench','Nyskuret stall på arbetsbänken'))])}
+{grp(e('Bridge and tools','Stall och verktyg'),'g2',[('v-bridge-stamped.jpg',e('Bridge stamped Mikael Karpati','Stall med stämpeln Mikael Karpati')),('v-d-shavings.jpg',e('A plane among wood shavings on the workbench','En hyvel bland spån på arbetsbänken'),'full-shavings.jpg')])}
+{grp(e('Mikael in Gamla stan, Stockholm’s Old Town','Mikael i Gamla stan'),'g3',[('g-gata.jpg',e('Mikael Karpati walking down a street in Gamla stan','Mikael Karpati går genom en gata i Gamla stan'),'full-gata.jpg'),('g-valv.jpg',e('Mikael Karpati walking through an archway in Gamla stan','Mikael Karpati går genom ett valv i Gamla stan'),'full-valv.jpg'),('g-backe.jpg',e('Mikael Karpati walking up a cobbled street between red and yellow houses','Mikael Karpati går uppför en kullerstensgata mellan röda och gula hus'),'full-backe.jpg')])}
 </div>
-</main>'''
+</main>
+{look(lang)}'''
     shell(lang,'gallery',e('Gallery, Karpati Violins in Stockholm','Galleri, Karpati Violins i Stockholm'),
       e('Photos from the workshop on Bollhusgränd in Stockholm\'s Old Town, and of a cello being built.','Bilder från verkstaden på Bollhusgränd i Gamla stan, och från ett cellobygge.'),b)
 
