@@ -5,6 +5,7 @@ import glob, os, posixpath, re, shutil, sys
 from urllib.parse import unquote
 OUT = sys.argv[1]; PUB = OUT + '/public'; SITE = 'https://www.karpati-violins.com'; TEST = 'https://nickmeta.github.io/violinmaker'
 shutil.rmtree(PUB, ignore_errors=True); os.makedirs(PUB); used = set()
+PICS = 'https://karpati-violins.broken-wildflower-0bd9.workers.dev'   # link pictures. AT LAUNCH (when the domain points here): change to SITE
 def fix(page):
     base = posixpath.dirname('/verde/' + page)
     def one(u):
@@ -21,8 +22,8 @@ for f in sorted(glob.glob('verde/**/*.html', recursive=True)):
     h = re.sub(r'url\((?![\'"]?(?:data:|#))([\'"]?)([^\'")]+)\1\)', lambda m: f'url({m[1]}{one(m[2])}{m[1]})', h)
     if page != '404.html': h = re.sub(r'<!-- PREVIEW BUILD.*?-->\n<meta name="robots"[^>]*>\n', '', h, count=1)
     else: h = re.sub(r'<!-- PREVIEW BUILD.*?-->\n|<link rel="(?:canonical|alternate)"[^>]*>\n', '', h)
-    h = h.replace(TEST + '/assets/', SITE + '/assets/')
-    used |= {unquote(x) for x in re.findall(re.escape(SITE) + r'/assets/([\w%./-]+\.\w+)', h)}
+    h = h.replace(TEST + '/assets/', PICS + '/assets/')
+    used |= {unquote(x) for x in re.findall(r'(?:' + re.escape(SITE) + '|' + re.escape(PICS) + r')/assets/([\w%./-]+\.\w+)', h)}
     assert 'github.io' not in h and (page == '404.html' or 'noindex' not in h), page
     t = PUB + '/' + ('sv.html' if page == 'sv/index.html' else page); os.makedirs(os.path.dirname(t), exist_ok=True); open(t, 'w').write(h)
 css = open('assets/verde.css').read(); used |= {'verde.css'} | {re.split('[?#]', u)[0] for u in re.findall(r'url\([\'"]?(?!data:|#)([^\'")]+)', css)}
