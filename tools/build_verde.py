@@ -5,7 +5,7 @@ import json, os, re
 from urllib.parse import quote as urlq
 from html import escape as esc
 
-CSS = '20261230p'
+CSS = '20261230r'
 SYMBOLS = open('tools/symbols.html').read()
 SCHEMA = open('tools/schema.json').read().strip()
 TEL = '<a href="tel:+46730203806">%s</a>'
@@ -469,11 +469,11 @@ def gallery(lang):
 <div class="wrap gals">
 {grp(e('The workshop on Bollhusgränd','Verkstaden på Bollhusgränd'),'g3',[('v-doorway-half.jpg',e('Mikael Karpati in the workshop doorway, looking at a violin','Mikael Karpati i verkstadens dörr, tittar på en fiol')),('v-front.jpg',e('Front of a violin on the workbench','Framsidan av en fiol på arbetsbänken')),('v-mikael-violin.jpg',e('Mikael Karpati outside the workshop with a violin','Mikael Karpati utanför verkstaden med en fiol'))])}
 {grp(e('Mikael at the workbench','Mikael vid arbetsbänken'),'g3',[('g-hyvla.jpg',e('Mikael Karpati planes the edge of a piece of wood','Mikael Karpati hyvlar kanten på ett trästycke'),'full-hyvla.jpg'),('g-linjal.jpg',e('Mikael Karpati sights along a steel ruler','Mikael Karpati siktar längs en stållinjal'),'full-linjal.jpg'),('g-limma.jpg',e('Mikael Karpati brushes glue on two pieces of wood','Mikael Karpati penslar lim på två trästycken'),'full-limma.jpg')])}
-{grp(e('Mikael building a cello, in the earlier workshop on Baggensgatan','Mikael bygger en cello, i den tidigare verkstaden på Baggensgatan'),'g2',[('v-cello-bench.jpg',e('Mikael Karpati leaning over an unvarnished cello body','Mikael Karpati lutad över en olackad cellokropp')),('v-cello-neck.jpg',e('Mikael Karpati holding the neck beside the cello body','Mikael Karpati håller halsen bredvid cellokroppen'))])}
+{grp(e('Mikael building a cello, in the earlier workshop on Baggensgatan','Mikael bygger en cello, i den tidigare verkstaden på Baggensgatan'),'g2 even',[('v-cello-bench-crop.jpg',e('Mikael Karpati leaning over an unvarnished cello body','Mikael Karpati lutad över en olackad cellokropp')),('v-cello-neck.jpg',e('Mikael Karpati holding the neck beside the cello body','Mikael Karpati håller halsen bredvid cellokroppen'))])}
 {grp(e('Scroll','Snäcka'),'g3',[('v-scroll.jpg',e('Scroll and pegs of a violin seen from behind','Snäcka och stämskruvar på en fiol, bakifrån')),('v-scroll-shavings.jpg',e('Carved cello scroll among wood shavings','Skuren cellosnäcka bland hyvelspån')),('v-d-scroll.jpg',e('Scroll of a varnished violin in profile','Snäckan på en lackad fiol, i profil'),'full-scroll.jpg')])}
 {grp(e('F-hole','F-hål'),'g2 flip',[('v-fhole.jpg',e('F-hole cut in an unvarnished spruce top','F-hål skuret i ett olackat granlock')),('k-fholes-pair.jpg',e('F-holes of three varnished violins','F-hål på tre lackade fioler'))])}
 {grp(e('Bridge and tools','Stall och verktyg'),'g2',[('v-bridge-stamped.jpg',e('Bridge stamped Mikael Karpati','Stall med stämpeln Mikael Karpati')),('v-d-shavings.jpg',e('A plane among wood shavings on the workbench','En hyvel bland spån på arbetsbänken'),'full-shavings.jpg')])}
-{grp(e('Mikael in Gamla stan, Stockholm’s Old Town','Mikael i Gamla stan'),'g3',[('g-gata.jpg',e('Mikael Karpati walking down a street in Gamla stan','Mikael Karpati går genom en gata i Gamla stan'),'full-gata.jpg'),('g-valv.jpg',e('Mikael Karpati walking through an archway in Gamla stan','Mikael Karpati går genom ett valv i Gamla stan'),'full-valv.jpg'),('g-backe.jpg',e('Mikael Karpati walking up a cobbled street between red and yellow houses','Mikael Karpati går uppför en kullerstensgata mellan röda och gula hus'),'full-backe.jpg')])}
+{grp(e('Gamla stan, Stockholm’s Old Town','Gamla stan'),'g3',[('g-skeppsbron.jpg',e('Gamla stan seen across the water at dusk, with a church spire','Gamla stan sedd över vattnet i skymningen, med en kyrkspira'),'full-skeppsbron.jpg'),('g-fiol-grand.jpg',e('Back of a varnished violin held up in a cobbled alley','Baksidan av en lackad fiol, upphållen i en gränd med kullersten'),'full-fiol-grand.jpg'),('g-hus.jpg',e('Yellow houses with grey shutters on a cobbled street in Gamla stan','Gula hus med grå fönsterluckor vid en kullerstensgata i Gamla stan'),'full-hus.jpg')])}
 </div>
 </main>
 {look(lang)}'''

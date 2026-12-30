@@ -167,6 +167,7 @@ address{font-style:normal;display:flex;flex-direction:column;gap:4px;font-size:1
 .gals{display:flex;flex-direction:column;gap:84px;padding-top:48px;padding-bottom:110px}
 .gal{margin:0}.gal>div{display:grid;gap:8px}.gal img{width:100%;height:clamp(260px,33vw,470px);object-fit:cover}
 .gal a{display:block;overflow:hidden;cursor:zoom-in}.gal a img{transition:transform .6s}.gal a:hover img{transform:scale(1.03)}.gal a:focus-visible{outline-offset:-3px}
+.gal.even>div{grid-template-columns:1fr 1fr}.gal.even img{object-position:50% 18%}
 .gal figcaption{padding-top:14px;color:var(--muted)}
 .g3>div{grid-template-columns:repeat(3,minmax(0,1fr))}.g2>div{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}.g2.flip>div{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)}
 
@@ -236,8 +237,8 @@ figcaption{font-size:16px;padding-top:10px;opacity:.8}
   .rows>div{gap:10px;padding:26px 0}.listen>p:last-child{grid-column:auto}
   .strip{grid-template-columns:1fr 1fr}.strip img{height:180px}.strip img:first-child{grid-column:1/-1;height:230px}.strip.big{grid-template-columns:1fr 1fr}.strip.big a:first-child{grid-column:1/-1}.strip.big a:first-child img{height:290px}.strip.big a+a img,.strip.big a+a img:first-child{height:360px}
   .half>img.square{height:auto}
-  .gals{gap:56px;padding-top:30px;padding-bottom:72px}.gal img{height:250px}
-  .g3>div,.g2>div,.g2.flip>div{grid-template-columns:1fr 1fr}.g3 img:first-child,.g2 img:first-child{grid-column:1/-1;height:290px}.g2 img:last-child{grid-column:1/-1}
+  .gals{gap:56px;padding-top:30px;padding-bottom:72px}.gal img{height:230px}
+  .g3>div,.g2>div,.g2.flip>div{grid-template-columns:1fr 1fr}.gal.even>div{grid-template-columns:1fr}.g3 a:first-child,.g2 a{grid-column:1/-1}.g3 a:first-child img,.g2 a img{height:300px}
   .bloghead{grid-template-columns:minmax(0,1fr);padding-top:36px;padding-bottom:48px}
   .blogs{padding-top:40px;padding-bottom:64px}
   .plist article,main>.blogs>.plist>article:first-child{grid-template-columns:minmax(0,1fr);gap:18px;padding:28px 0}.plist article:first-child{padding-top:0}
