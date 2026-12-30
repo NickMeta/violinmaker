@@ -5,7 +5,7 @@ import json, os, re
 from urllib.parse import quote as urlq
 from html import escape as esc
 
-CSS = '20261230n'
+CSS = '20261230o'
 SYMBOLS = open('tools/symbols.html').read()
 SCHEMA = open('tools/schema.json').read().strip()
 TEL = '<a href="tel:+46730203806">%s</a>'
@@ -429,14 +429,14 @@ def about(lang):
     b += f'''
 <main>
 <section class="sec papper">
-{bg(lang,'scroll','right:-60px;top:-50px;height:760px;opacity:.16')}
+{bg(lang,'scroll','left:-250px;top:-60px;height:640px;opacity:.13')}
 <div class="wrap listen">
 {e('<h2>What he listens for</h2><blockquote class="big">“How far it carries in the hall, evenness across the range, the overtones. That’s what I listen for.”</blockquote>','<h2>Vad han lyssnar efter</h2><p class="big">Hur långt instrumentet bär ut i salen, om ljudet är jämnt och hur övertonerna låter.</p>')}
 {ps([e('A new instrument should feel played in from the start. Mikael puts that down largely to the wood, and he takes his time choosing it.','Ett nytt instrument ska kännas inspelat från början. Det beror till stor del på träet, säger Mikael, och han tar tid på sig att välja det.')])}
 </div>
 </section>
 <section class="sec green">
-{bg(lang,'fholes','right:-800px;bottom:-190px;width:1150px;height:auto;opacity:.18')}
+{bg(lang,'fholes','right:-930px;bottom:-190px;width:1150px;height:auto;opacity:.18')}
 <div class="wrap half">
 {img(lang,'k-plane.jpg',e('Small brass plane on a spruce top, beside the purfling','Liten mässingshyvel på ett granlock, bredvid inläggningen'),'square')}
 <div class="stack"><h2>{e('Wood and varnish','Trä och lack')}</h2>
