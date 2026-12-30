@@ -5,7 +5,7 @@ import json, os, re
 from urllib.parse import quote as urlq
 from html import escape as esc
 
-CSS = '20261230r'
+CSS = '20261230s'
 SYMBOLS = open('tools/symbols.html').read()
 SCHEMA = open('tools/schema.json').read().strip()
 TEL = '<a href="tel:+46730203806">%s</a>'
@@ -368,7 +368,7 @@ def bows(lang):
 {ps(e(['You can borrow a bow for one to two weeks before you decide. Bring your own instrument if you want to try bows in the workshop.'],['Du får låna en stråke i en till två veckor innan du bestämmer dig. Ta med ditt eget instrument om du vill prova stråkar i verkstaden.']))}
 <h2 style="padding-top:34px">{e('Strings, cases and accessories','Strängar, fodral och tillbehör')}</h2>
 {ps([e('There are often different cases, strings and accessories for sale.','Det finns ofta olika fodral, strängar och tillbehör till försäljning.')])}</div>
-{img(lang,'k-row.jpg',e('Violins hanging in a long row','Fioler i en lång rad'))}
+{img(lang,'s-strake-hand.jpg',e('A hand holding the frog of a bow, with the horsehair loose','En hand håller i froschen på en stråke, med taglet löst'))}
 </div>
 </section>
 <section class="sec lack">
@@ -471,7 +471,7 @@ def gallery(lang):
 {grp(e('Mikael at the workbench','Mikael vid arbetsbänken'),'g3',[('g-hyvla.jpg',e('Mikael Karpati planes the edge of a piece of wood','Mikael Karpati hyvlar kanten på ett trästycke'),'full-hyvla.jpg'),('g-linjal.jpg',e('Mikael Karpati sights along a steel ruler','Mikael Karpati siktar längs en stållinjal'),'full-linjal.jpg'),('g-limma.jpg',e('Mikael Karpati brushes glue on two pieces of wood','Mikael Karpati penslar lim på två trästycken'),'full-limma.jpg')])}
 {grp(e('Mikael building a cello, in the earlier workshop on Baggensgatan','Mikael bygger en cello, i den tidigare verkstaden på Baggensgatan'),'g2 even',[('v-cello-bench-crop.jpg',e('Mikael Karpati leaning over an unvarnished cello body','Mikael Karpati lutad över en olackad cellokropp')),('v-cello-neck.jpg',e('Mikael Karpati holding the neck beside the cello body','Mikael Karpati håller halsen bredvid cellokroppen'))])}
 {grp(e('Scroll','Snäcka'),'g3',[('v-scroll.jpg',e('Scroll and pegs of a violin seen from behind','Snäcka och stämskruvar på en fiol, bakifrån')),('v-scroll-shavings.jpg',e('Carved cello scroll among wood shavings','Skuren cellosnäcka bland hyvelspån')),('v-d-scroll.jpg',e('Scroll of a varnished violin in profile','Snäckan på en lackad fiol, i profil'),'full-scroll.jpg')])}
-{grp(e('F-hole','F-hål'),'g2 flip',[('v-fhole.jpg',e('F-hole cut in an unvarnished spruce top','F-hål skuret i ett olackat granlock')),('k-fholes-pair.jpg',e('F-holes of three varnished violins','F-hål på tre lackade fioler'))])}
+{grp(e('F-hole','F-hål'),'g2',[('g-etikett.jpg',e('F-hole of a varnished violin with the label Mikael Sandor Karpati, Anno 2020, visible inside','F-hål på en lackad fiol där etiketten Mikael Sandor Karpati, Anno 2020, syns inuti'),'full-etikett.jpg'),('k-fholes-pair.jpg',e('F-holes of three varnished violins','F-hål på tre lackade fioler'))])}
 {grp(e('Bridge and tools','Stall och verktyg'),'g2',[('v-bridge-stamped.jpg',e('Bridge stamped Mikael Karpati','Stall med stämpeln Mikael Karpati')),('v-d-shavings.jpg',e('A plane among wood shavings on the workbench','En hyvel bland spån på arbetsbänken'),'full-shavings.jpg')])}
 {grp(e('Gamla stan, Stockholm’s Old Town','Gamla stan'),'g3',[('g-skeppsbron.jpg',e('Gamla stan seen across the water at dusk, with a church spire','Gamla stan sedd över vattnet i skymningen, med en kyrkspira'),'full-skeppsbron.jpg'),('g-fiol-grand.jpg',e('Back of a varnished violin held up in a cobbled alley','Baksidan av en lackad fiol, upphållen i en gränd med kullersten'),'full-fiol-grand.jpg'),('g-hus.jpg',e('Yellow houses with grey shutters on a cobbled street in Gamla stan','Gula hus med grå fönsterluckor vid en kullerstensgata i Gamla stan'),'full-hus.jpg')])}
 </div>
