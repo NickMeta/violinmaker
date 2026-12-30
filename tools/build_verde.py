@@ -5,7 +5,7 @@ import json, os, re
 from urllib.parse import quote as urlq
 from html import escape as esc
 
-CSS = '20261230m'
+CSS = '20261230n'
 SYMBOLS = open('tools/symbols.html').read()
 SCHEMA = open('tools/schema.json').read().strip()
 TEL = '<a href="tel:+46730203806">%s</a>'
@@ -422,21 +422,21 @@ def service(lang):
 def about(lang):
     e = lambda a, b: pick(lang, a, b)
     b = head(lang,'about','ebony',e('Mikael Karpati, violin maker in Stockholm since 2002','Mikael Karpati, fiolbyggare i Stockholm sedan 2002'),
-      e(['Mikael began in 1995 with the violin maker Jan Larsson in Sweden and stayed for three years. In 1998 he worked in Cremona under Giorgio Grisales and Edgar Russ. From 1999 to 2001 he worked in Australia with John Simmers.','In 2000 he received a prize from the Royal Swedish Academy of Music. He opened his own workshop in 2002.'],
-        ['Mikael började 1995 hos fiolbyggaren Jan Larsson i Sverige och stannade i tre år. 1998 arbetade han i Cremona hos Giorgio Grisales och Edgar Russ. Mellan 1999 och 2001 arbetade han i Australien hos John Simmers.','År 2000 fick han pris från Kungliga Musikaliska Akademien. Han öppnade egen verkstad 2002.']),
-      img(lang,'k-cello-portrait.jpg',e('Mikael Karpati beside an unvarnished cello, violins on the wall behind him','Mikael Karpati bredvid en olackad cello, med fioler på väggen bakom'),eager=True,style='object-position:50% 40%'),
+      e(['Mikael began in 1995 with the violin maker Jan Larsson in Lima, Dalarna, and stayed for three years. In 1998 he worked in Cremona under Giorgio Grisales and Edgar Russ. From 1999 to 2001 he worked in Australia with John Simmers.','In 2000 he received a prize from the Royal Swedish Academy of Music. He opened his own workshop in 2002.'],
+        ['Mikael började 1995 hos fiolbyggaren Jan Larsson i Lima, Dalarna, och stannade i tre år. 1998 arbetade han i Cremona hos Giorgio Grisales och Edgar Russ. Mellan 1999 och 2001 arbetade han i Australien hos John Simmers.','År 2000 fick han pris från Kungliga Musikaliska Akademien. Han öppnade egen verkstad 2002.']),
+      img(lang,'v-mikael-cello.jpg',e('Mikael Karpati beside an unvarnished cello, violins on the wall behind him','Mikael Karpati bredvid en olackad cello, med fioler på väggen bakom'),eager=True,style='object-position:50% 40%'),
       '', bg(lang,'outline','left:-420px;top:60px;height:1200px;transform:rotate(-14deg);opacity:.11'))
     b += f'''
 <main>
 <section class="sec papper">
-{mark('right:-190px;top:-40px;width:720px;height:720px;opacity:.05')}
+{bg(lang,'scroll','right:-60px;top:-50px;height:760px;opacity:.16')}
 <div class="wrap listen">
 {e('<h2>What he listens for</h2><blockquote class="big">“How far it carries in the hall, evenness across the range, the overtones. That’s what I listen for.”</blockquote>','<h2>Vad han lyssnar efter</h2><p class="big">Hur långt instrumentet bär ut i salen, om ljudet är jämnt och hur övertonerna låter.</p>')}
 {ps([e('A new instrument should feel played in from the start. Mikael puts that down largely to the wood, and he takes his time choosing it.','Ett nytt instrument ska kännas inspelat från början. Det beror till stor del på träet, säger Mikael, och han tar tid på sig att välja det.')])}
 </div>
 </section>
 <section class="sec green">
-{bg(lang,'fholes','right:-260px;bottom:-190px;width:1150px;height:auto;opacity:.15')}
+{bg(lang,'fholes','right:-800px;bottom:-190px;width:1150px;height:auto;opacity:.18')}
 <div class="wrap half">
 {img(lang,'k-plane.jpg',e('Small brass plane on a spruce top, beside the purfling','Liten mässingshyvel på ett granlock, bredvid inläggningen'),'square')}
 <div class="stack"><h2>{e('Wood and varnish','Trä och lack')}</h2>
@@ -444,11 +444,11 @@ def about(lang):
  ['Granen kommer från Alperna, lönnen från Bosnien och Transsylvanien. Träet är mellan femtio och hundrafemtio år gammalt.','Före lackningen behandlas det med mineralsalter. Mikael gör det mesta av lacken själv, av kallpressad linolja och naturliga hartser. Han följer Stradivaris sätt att arbeta i 1700-talets Cremona.']))}</div>
 </div>
 </section>
-<section class="sec ebony">
+<section class="sec lack">
 <div class="wrap half">
 <div class="stack"><h2>{e('The workshop','Verkstaden')}</h2>
 {ps([e('Mikael usually works alone. The workshop is on Bollhusgränd in the Old Town, near the Royal Palace.','Mikael arbetar oftast ensam. Verkstaden ligger på Bollhusgränd i Gamla stan, nära Slottet.')])}</div>
-{img(lang,'v-doorway.jpg',e('Mikael Karpati in the workshop doorway with a violin','Mikael Karpati i verkstadens dörr med en fiol'),'tall')}
+{img(lang,'v-mikael-plane.jpg',e('Mikael Karpati planes the edge of a piece of wood in the workshop','Mikael Karpati hyvlar kanten på ett trästycke i verkstaden'),style='height:auto;aspect-ratio:16/10')}
 </div>
 </section>
 {visit(lang)}
