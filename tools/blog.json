@@ -7,13 +7,6 @@
    "en": "Mikael Karpati looking at a spruce board with straight grain",
    "sv": "Mikael Karpati tittar på en granbräda med raka årsringar"
   },
-  "130e69e3": {
-   "src": "forest-trees.jpg",
-   "w": 770,
-   "h": 433,
-   "en": "Old trees in a green mountain forest",
-   "sv": "Gamla träd i en grön bergsskog"
-  },
   "b5b51c4d": {
    "src": "workshop-window.jpg",
    "w": 1209,
@@ -63,33 +56,12 @@
    "en": "Room with dark walls and a stepladder during renovation",
    "sv": "Rum med mörka väggar och en stege under renoveringen"
   },
-  "d07b854a": {
-   "src": "old-town-dusk.jpg",
-   "w": 600,
-   "h": 400,
-   "en": "Cobbled street in the Old Town at dusk",
-   "sv": "Kullerstensgata i Gamla stan i skymningen"
-  },
-  "4a4c77f3": {
-   "src": "old-town-night.jpg",
-   "w": 635,
-   "h": 1024,
-   "en": "Empty alley in the Old Town at night",
-   "sv": "Tom gränd i Gamla stan om natten"
-  },
   "91336fb9": {
    "src": "baggensgatan-sign.jpg",
    "w": 975,
    "h": 1300,
    "en": "Man in a street in the Old Town, beside the sign of the earlier workshop",
    "sv": "Man i en gränd i Gamla stan, bredvid den tidigare verkstadens skylt"
-  },
-  "931c951f": {
-   "src": "violin-paint-box.jpg",
-   "w": 1000,
-   "h": 650,
-   "en": "Violin beside a paint box and two brushes",
-   "sv": "Fiol bredvid en färglåda och två penslar"
   },
   "bf0cb223": {
    "src": "varnish-jars.jpg",
@@ -175,20 +147,6 @@
    "en": "Bow held by the frog, with the hair hanging loose",
    "sv": "Stråke som hålls vid froschen, med taglet löst"
   },
-  "06f4f295": {
-   "src": "horsehair-sorting-man.jpg",
-   "w": 374,
-   "h": 435,
-   "en": "Man sorting horsehair outdoors",
-   "sv": "Man sorterar tagel utomhus"
-  },
-  "af01a949": {
-   "src": "horsehair-sorting-hands.jpg",
-   "w": 315,
-   "h": 228,
-   "en": "Four people sorting horsehair by hand",
-   "sv": "Fyra personer sorterar tagel för hand"
-  },
   "2237b73d": {
    "src": "mikael-bow-hair.jpg",
    "w": 975,
@@ -231,13 +189,6 @@
    "en": "Violins hanging in a row under a wooden shelf",
    "sv": "Fioler som hänger i rad under en trähylla"
   },
-  "73df316c": {
-   "src": "factory-violins.jpg",
-   "w": 1280,
-   "h": 720,
-   "en": "Factory-made violins hanging close together",
-   "sv": "Fabrikstillverkade fioler som hänger tätt"
-  },
   "6a06e66e": {
    "src": "bollhusgrand-street.jpg",
    "w": 1400,
@@ -272,6 +223,13 @@
    "h": 1333,
    "en": "Scroll and pegs of a violin seen from behind",
    "sv": "Snäcka och stämskruvar på en fiol, bakifrån"
+  },
+  "k-grand1": {
+   "src": "old-town-lane-summer.jpg",
+   "w": 1440,
+   "h": 1920,
+   "en": "Yellow and red houses along a cobbled lane in Gamla stan",
+   "sv": "Gula och röda hus längs en kullerstensgränd i Gamla stan"
   }
  },
  "posts": [
@@ -286,18 +244,18 @@
    "desc": "Karpati Violins has moved from Baggensgatan 24 to Bollhusgränd 3C in Stockholm’s Old Town. About the premises and why the workshop moved.",
    "cover": "6a06e66e",
    "og": "6a06e66e",
-   "caption": "The house was built in 1635",
+   "caption": "",
    "sections": [
     {
      "h": "",
      "b": [
       [
        "p",
-       "Violin maker Karpati has moved his workshop, and the new place has a link to a master violin maker of the 18th century."
+       "Violin maker Karpati has moved his workshop within Gamla stan."
       ],
       [
        "p",
-       "The workshop is now next door to the house where master violin maker Johan Öhberg worked in the 18th century. Johan Öhberg made instruments of high quality, and his cellos are sought after today. Having Karpati's workshop so close ties violin making then and now together."
+       "The workshop is now at Bollhusgränd 3C, near the Royal Palace."
       ],
       [
        "p",
@@ -340,26 +298,18 @@
    "desc": "Karpati Violins har flyttat från Baggensgatan 24 till Bollhusgränd 3C i Gamla stan. Om lokalen och varför violinateljén flyttade.",
    "cover": "6a06e66e",
    "og": "6a06e66e",
-   "caption": "Huset är byggt år 1635",
+   "caption": "",
    "sections": [
     {
      "h": "",
      "b": [
       [
        "p",
-       "Fiolbyggaren Karpati har flyttat sin verkstad, och den nya platsen har en koppling till en fiolbyggarmästare från 1700-talet."
+       "Fiolbyggaren Karpati har flyttat sin verkstad inom Gamla stan."
       ],
       [
        "p",
-       "Violinateljén ligger nu granne med huset där fiolbyggarmästaren Johan Öhberg arbetade på 1700-talet."
-      ],
-      [
-       "p",
-       "Johan Öhberg byggde instrument av hög kvalitet, och hans cellor är eftertraktade i dag."
-      ],
-      [
-       "p",
-       "Att Karpatis ateljé ligger så nära den platsen knyter ihop fiolbygget då och nu."
+       "Violinateljén ligger nu på Bollhusgränd 3C, nära Slottet."
       ],
       [
        "p",
@@ -465,9 +415,7 @@
        "Handmade violins cost more because they take a long time to make and are built from carefully chosen wood. Each one is unique and has its own sound."
       ]
      ],
-     "f": [
-      "73df316c"
-     ]
+     "f": []
     }
    ]
   },
@@ -541,9 +489,7 @@
        "Handgjorda fioler kostar mer eftersom de tar lång tid att bygga och görs av noga utvalt trä. Var och en är unik och har sitt eget ljud."
       ]
      ],
-     "f": [
-      "73df316c"
-     ]
+     "f": []
     }
    ]
   },
@@ -804,10 +750,7 @@
        "The film shows how the sorting is done."
       ]
      ],
-     "f": [
-      "06f4f295",
-      "af01a949"
-     ]
+     "f": []
     },
     {
      "h": "How a bow is rehaired",
@@ -886,10 +829,7 @@
        "Filmen visar hur sorteringen går till."
       ]
      ],
-     "f": [
-      "06f4f295",
-      "af01a949"
-     ]
+     "f": []
     },
     {
      "h": "Så går omtaglingen till",
@@ -974,9 +914,7 @@
        "Wood changes over the years, and you can hear it in the instrument."
       ]
      ],
-     "f": [
-      "130e69e3"
-     ]
+     "f": []
     },
     {
      "h": "In the workshop in Gamla stan",
@@ -1043,9 +981,7 @@
        "Trä förändras med åren, och det hörs i instrumentet."
       ]
      ],
-     "f": [
-      "130e69e3"
-     ]
+     "f": []
     },
     {
      "h": "I verkstaden i Gamla stan",
@@ -1417,7 +1353,7 @@
       ]
      ],
      "f": [
-      "d07b854a"
+      "k-grand1"
      ]
     },
     {
@@ -1436,9 +1372,7 @@
        "The stories belong to the district and make it a little more exciting to work in."
       ]
      ],
-     "f": [
-      "4a4c77f3"
-     ]
+     "f": []
     },
     {
      "h": "Conclusion",
@@ -1548,7 +1482,7 @@
       ]
      ],
      "f": [
-      "d07b854a"
+      "k-grand1"
      ]
     },
     {
@@ -1567,9 +1501,7 @@
        "Berättelserna hör till stadsdelen och gör den lite mer spännande att arbeta i."
       ]
      ],
-     "f": [
-      "4a4c77f3"
-     ]
+     "f": []
     },
     {
      "h": "Slutsats",

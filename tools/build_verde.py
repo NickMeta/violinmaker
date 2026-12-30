@@ -5,7 +5,7 @@ import json, os, re
 from urllib.parse import quote as urlq
 from html import escape as esc
 
-CSS = '20261230y'
+CSS = '20261230z'
 SYMBOLS = open('tools/symbols.html').read()
 SCHEMA = open('tools/schema.json').read().strip()
 TEL = '<a href="tel:+46730203806">%s</a>'
@@ -67,7 +67,7 @@ def foot(lang):
 <p>{TEL % t['phone']}<br>{MAIL}</p>
 </div>
 <div class="sole">
-<nav aria-label="{t['footnav']}">{links}</nav>
+<nav aria-label="{t['footnav']}">{links}<a href="{UP}privacy.html">{"Privacy" if lang == "en" else "Integritet"}</a></nav>
 <div class="marks"><a href="{ig}" aria-label="Instagram"><svg aria-hidden="true"><use href="#i-instagram"/></svg></a><a href="{fb}" aria-label="Facebook"><svg aria-hidden="true"><use href="#i-facebook"/></svg></a><a class="nlc-site" href="https://www.nicklaskarpaty.com" target="_blank" rel="nofollow noopener" aria-label="Site by Nordic Light">Site by <img src="'''+root(lang)+'''assets/img/site-by-n.svg" width="32" height="32" alt="" loading="lazy"></a></div>
 </div>
 </div>
@@ -596,9 +596,34 @@ def post(p):
     shell(lang, 'post/' + p['slug'], p['title'] + ' | Karpati Violins', p['desc'], b, f'<meta property="article:author" content="Hannes Karpaty">\n<meta property="article:published_time" content="{p["pub"]}">\n<meta property="article:modified_time" content="{p["mod"]}">\n<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + '</script>\n', 'blog/' + og['src'], 'article')
     UP = ''; ALT = None
 
+def plain(lang, page, title, desc, h1, lead, secs):
+    b = f'''<div class="green top">
+{bar(lang, page)}
+<div class="wrap bloghead"><h1>{h1}</h1><p>{lead}</p></div>
+</div>
+<main class="papper"><div class="wrap post">
+''' + ''.join(f'<section class="part"><div class="txt"><h2>{h}</h2>{ps(t)}</div></section>' for h, t in secs) + '</div></main>'
+    shell(lang, page, title, desc, b)
+def privacy(lang):
+    if lang == 'en': plain(lang, 'privacy', 'Privacy | Karpati Violins', 'How Karpati Violins handles personal data on this website and when you get in touch.', 'Privacy', 'How Karpati Violins AB handles your personal data.', [
+      ('This website', ['The website has no forms, no advertising and no visitor statistics of its own, and it sets no cookies of its own. It is delivered by Cloudflare, which handles technical data such as your IP address in order to show the pages and protect the website.', 'Links to Google, YouTube, Instagram and Facebook take you to those services, where their own terms apply.']),
+      ('When you call, write or leave an instrument', ['Karpati Violins uses the details you give, such as your name, phone number and e-mail, to answer you and to carry out the work. E-mail is handled in Google Workspace. Accounting documents are kept for as long as the law requires.']),
+      ('Your rights', [f'You can ask which details are held about you, and ask to have them corrected or deleted. Write to {MAIL} or call {TEL % L[lang]["phone"]}. If you are not satisfied, you can complain to the Swedish Authority for Privacy Protection (IMY).']),
+      ('Responsible', ['Karpati Violins AB, Bollhusgränd 3C, 111 31 Stockholm.'])])
+    else: plain(lang, 'privacy', 'Integritet | Karpati Violins', 'Så hanterar Karpati Violins personuppgifter på webbplatsen och när du hör av dig.', 'Integritet', 'Så hanterar Karpati Violins AB dina personuppgifter.', [
+      ('Webbplatsen', ['Webbplatsen har inga formulär, ingen reklam och ingen egen besöksstatistik, och den sätter inga egna kakor. Den levereras av Cloudflare, som hanterar tekniska uppgifter som din IP-adress för att kunna visa sidorna och skydda webbplatsen.', 'Länkar till Google, YouTube, Instagram och Facebook leder till de tjänsterna, och där gäller deras egna villkor.']),
+      ('När du ringer, skriver eller lämnar in ett instrument', ['Karpati Violins använder uppgifterna du lämnar, till exempel namn, telefonnummer och mejl, för att svara dig och utföra arbetet. Mejlen hanteras i Google Workspace. Underlag till bokföringen sparas så länge lagen kräver.']),
+      ('Dina rättigheter', [f'Du kan fråga vilka uppgifter som finns om dig och be att få dem rättade eller borttagna. Skriv till {MAIL} eller ring {TEL % L[lang]["phone"]}. Är du inte nöjd kan du klaga hos Integritetsskyddsmyndigheten (IMY).']),
+      ('Ansvarig', ['Karpati Violins AB, Bollhusgränd 3C, 111 31 Stockholm.'])])
+
 for lang in ('en', 'sv'):
-    for f in (home, instruments, bows, service, about, gallery, blog, contact): f(lang)
+    for f in (privacy, home, instruments, bows, service, about, gallery, blog, contact): f(lang)
 for p in BLOG['posts']: post(p)
+
+ALT = {'en': '404', 'sv': 'index'}
+plain('en', '404', 'Page not found | Karpati Violins', 'The page does not exist.', 'Page not found', 'Sidan finns inte.', [
+  ('In English', ['The address may have changed. Start from the <a href="index.html">front page</a> or <a href="contact.html">contact Mikael</a>.']),
+  ('På svenska', ['Adressen kan ha ändrats. Börja på <a href="sv/index.html">startsidan</a> eller <a href="sv/contact.html">kontakta Mikael</a>.'])]); BUILT.pop(); ALT = None
 
 # Files for the site root at launch: sitemap, RSS at the old address, and redirects from old Wix addresses
 mod = {(p['lang'], 'post/' + p['slug']): p['mod'][:10] for p in BLOG['posts']}
