@@ -5,7 +5,7 @@ import json, os, re
 from urllib.parse import quote as urlq
 from html import escape as esc
 
-CSS = '20261230s'
+CSS = '20261230t'
 SYMBOLS = open('tools/symbols.html').read()
 SCHEMA = open('tools/schema.json').read().strip()
 TEL = '<a href="tel:+46730203806">%s</a>'
@@ -368,7 +368,7 @@ def bows(lang):
 {ps(e(['You can borrow a bow for one to two weeks before you decide. Bring your own instrument if you want to try bows in the workshop.'],['Du får låna en stråke i en till två veckor innan du bestämmer dig. Ta med ditt eget instrument om du vill prova stråkar i verkstaden.']))}
 <h2 style="padding-top:34px">{e('Strings, cases and accessories','Strängar, fodral och tillbehör')}</h2>
 {ps([e('There are often different cases, strings and accessories for sale.','Det finns ofta olika fodral, strängar och tillbehör till försäljning.')])}</div>
-{img(lang,'s-strake-hand.jpg',e('A hand holding the frog of a bow, with the horsehair loose','En hand håller i froschen på en stråke, med taglet löst'))}
+{img(lang,'s-strake-hand.jpg',e('A hand holding the frog of a bow, with the horsehair loose','En hand håller i froschen på en stråke, med taglet löst'),style='object-position:50% 0')}
 </div>
 </section>
 <section class="sec lack">

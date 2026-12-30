@@ -238,7 +238,7 @@ figcaption{font-size:16px;padding-top:10px;opacity:.8}
   .strip{grid-template-columns:1fr 1fr}.strip img{height:180px}.strip img:first-child{grid-column:1/-1;height:230px}.strip.big{grid-template-columns:1fr 1fr}.strip.big a:first-child{grid-column:1/-1}.strip.big a:first-child img{height:290px}.strip.big a+a img,.strip.big a+a img:first-child{height:360px}
   .half>img.square{height:auto}
   .gals{gap:56px;padding-top:30px;padding-bottom:72px}.gal img{height:230px}
-  .g3>div,.g2>div,.g2.flip>div{grid-template-columns:1fr 1fr}.gal.even>div{grid-template-columns:1fr}.g3 a:first-child,.g2 a{grid-column:1/-1}.g3 a:first-child img,.g2 a img{height:300px}
+  .g3>div,.g2>div,.g2.flip>div{grid-template-columns:1fr 1fr}.gal.even>div{grid-template-columns:1fr}.g3 a:first-child,.g2 a{grid-column:1/-1}.g3 a:first-child img,.g2 a img{height:300px}.gal a img[src*="g-etikett"]{height:auto;aspect-ratio:3/2}
   .bloghead{grid-template-columns:minmax(0,1fr);padding-top:36px;padding-bottom:48px}
   .blogs{padding-top:40px;padding-bottom:64px}
   .plist article,main>.blogs>.plist>article:first-child{grid-template-columns:minmax(0,1fr);gap:18px;padding:28px 0}.plist article:first-child{padding-top:0}
