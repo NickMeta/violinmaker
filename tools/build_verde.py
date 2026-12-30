@@ -5,7 +5,7 @@ import json, os, re
 from urllib.parse import quote as urlq
 from html import escape as esc
 
-CSS = '20261230v'
+CSS = '20261230w'
 SYMBOLS = open('tools/symbols.html').read()
 SCHEMA = open('tools/schema.json').read().strip()
 TEL = '<a href="tel:+46730203806">%s</a>'
@@ -182,7 +182,7 @@ RV = [('If you are looking for a new made viola that sounds and feels like an ol
        'Jag har låtit tagla om min stråke hos många ateljéer, och det här är det mest noggranna arbetet av alla, perfekt utfört och med extra omsorg.', 'Daniel Wikslund', 'bow rehair', 'omtagling'),
       ('Crack in my Italian violin was repaired with great skill and compassion and interst to preserve the originality of the instrument.',
        'Sprickan i min italienska fiol lagades med stor skicklighet och känsla, och med omtanke om att bevara instrumentet i original.', 'Jan Huggare', 'restoration', 'restaurering')]
-ULF = '<a href="https://ulferiksson.com/instruments-and-makers/" target="_blank" rel="noopener">Ulf Eriksson Violins</a>'
+ULF = '<a href="https://ulferiksson.com/" target="_blank" rel="noopener">Ulf Eriksson Violins</a>'
 PLAYERS = [('lozakovich','Daniel Lozakovich'), ('simonsson','Jonna Simonsson'), ('saeter','Ann Hou Saeter')]
 def home(lang):
     e = lambda a, b: pick(lang, a, b); t = L[lang]; r = root(lang)
@@ -490,7 +490,7 @@ def contact(lang):
     e = lambda a, b: pick(lang, a, b); t = L[lang]
     b = head(lang,'contact','green',e('Visit the workshop','Besök verkstaden'),
       [e('Visits are by appointment. Call or write first, Monday to Friday, 9 to 17.','Besök sker efter överenskommelse. Ring eller skriv först, måndag till fredag, 9 till 17.')],
-      img(lang,'v-street.jpg?v=2',e('The workshop on Bollhusgränd, with Mikael Karpati in the doorway','Verkstaden på Bollhusgränd, med Mikael Karpati i dörren'),eager=True,style='object-position:60% 62%'),
+      img(lang,'s-dorren.jpg',e('The workshop door on Bollhusgränd: a white door between grey shutters, with green plants in front','Dörren till verkstaden på Bollhusgränd: vit dörr mellan grå luckor, med gröna växter framför'),eager=True),
       f'''<address><span>Bollhusgränd 3C, 111 31 Stockholm</span><span>{TEL % t['phone']}</span><span>{MAIL}</span></address>
 <p>{e('The workshop is in the Old Town, near the Royal Palace. The nearest metro station is Gamla stan. If you need an instrument repaired for a concert the same day, call.','Violinateljén ligger i Gamla stan, nära Slottet. Närmaste tunnelbana är Gamla stan. Behöver du ett instrument lagat till en konsert samma dag, ring.')}</p>
 <p>{e('Dealer in Copenhagen: ','Återförsäljare i Köpenhamn: ')}{ULF}</p>
