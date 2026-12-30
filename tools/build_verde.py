@@ -5,7 +5,7 @@ import json, os, re
 from urllib.parse import quote as urlq
 from html import escape as esc
 
-CSS = '20261230x'
+CSS = '20261230y'
 SYMBOLS = open('tools/symbols.html').read()
 SCHEMA = open('tools/schema.json').read().strip()
 TEL = '<a href="tel:+46730203806">%s</a>'
@@ -219,7 +219,7 @@ def home(lang):
 </section>
 <section class="played" id="played">
 <div class="wrap">
-<h2>{e('Played by','Spelas av')}</h2>
+<h2>{e('Players include','Spelas av bland andra')}</h2>
 <div class="players">
 {''.join(f'<figure><video src="{r}assets/video/{f}.mp4" poster="{r}assets/video/{f}.jpg" controls playsinline preload="none" aria-label="{e("Film: " + n + " plays a Karpati violin", "Film: " + n + " spelar på en Karpati-fiol")}"></video><figcaption>{n}</figcaption></figure>' for f, n in PLAYERS)}
 </div>
@@ -232,7 +232,7 @@ def home(lang):
 <div class="wrap">
 <div class="shop">
 <h2>{e('The workshop','Verkstaden')}</h2>
-<p>{e('Spruce from the Alps, maple from Bosnia and Transylvania. The wood is between fifty and a hundred and fifty years old.','Gran från Alperna, lönn från Bosnien och Transsylvanien. Träet är mellan femtio och hundrafemtio år gammalt.')}</p>
+<p>{e('Spruce from the Alps, maple from Bosnia and Transylvania. The wood is between 30 and 150 years old.','Gran från Alperna, lönn från Bosnien och Transsylvanien. Träet är mellan 30 och 150 år gammalt.')}</p>
 <p>{e('Mikael makes most of his varnish himself, from cold-pressed linseed oil and natural tree resins.','Mikael gör det mesta av lacken själv, av kallpressad linolja och naturliga hartser.')}</p>
 </div>
 <div class="mosaic">
@@ -254,8 +254,8 @@ def home(lang):
 <div class="wrap">
 {img(lang,'line-outline.webp',e('Construction drawing of a violin outline with compass arcs and reference points','Konstruktionsritning av en fiols kontur med cirkelbågar och mätpunkter'),'main')}
 <div class="stack">
-<h2>{e('After the Cremonese masters','Efter mästarna i Cremona')}</h2>
-<p>{e('Mikael builds violins and violas after Guarneri, Stradivari and other models. The cellos follow Matteo Goffriller.','Mikael bygger fioler och altfioler efter Guarneri, Stradivari och andra modeller. Cellorna följer Matteo Goffriller.')}</p>
+<h2>{e('After the Italian masters','Efter mästarna i Italien')}</h2>
+<p>{e('Mikael builds violins and violas after Guarneri, Stradivari and other models. He builds cellos after Goffriller, Montagnana and Stradivari.','Mikael bygger fioler och altfioler efter Guarneri, Stradivari och andra modeller. Cello bygger Mikael efter modell av Goffriller, Montagnana och Stradivari.')}</p>
 {img(lang,'v-fhole-floor.jpg',e('F-hole and edge of an unvarnished violin, seen from straight above against a wooden floor','F-hål och sida på en olackad fiol, sedda rakt uppifrån mot ett trägolv'),style='width:100%;max-width:520px;aspect-ratio:1;object-fit:cover;margin-top:14px')}
 </div>
 </div>
@@ -267,7 +267,7 @@ def home(lang):
 <div class="wrap try">
 <h2>{e('Try one for a week or two before you decide','Prova i en vecka eller två innan du bestämmer dig')}</h2>
 <div class="stack">
-<p>{e('There are usually finished instruments in the workshop. A commission takes three to seven months. You pay when you have decided, not when you order.','Det brukar finnas färdiga instrument i verkstaden. En beställning tar tre till sju månader. Du betalar när du har bestämt dig, inte när du beställer.')}</p>
+<p>{e('There are usually finished instruments in the workshop to try. A commission takes three to seven months. You pay when you have decided, not when you order.','Det brukar finnas färdiga instrument i verkstaden att prova. En beställning tar tre till sju månader. Du betalar när du har bestämt dig, inte när du beställer.')}</p>
 <div class="links"><a class="btn" href="instrumentsales.html">{e('Violins, violas and cellos','Fioler, altfioler och cello')}</a><a class="btn" href="bows.html">{e('Bows','Stråkar')}</a></div>
 </div>
 </div>
@@ -279,7 +279,7 @@ def home(lang):
 <div class="wrap half">
 {img(lang,'v-bridge-stamped.jpg',e('Bridge stamped Mikael Karpati on the workbench','Stall med stämpeln Mikael Karpati på arbetsbänken'))}
 <div class="stack">
-<h2>{e('If a repair would cost more than the instrument is worth, Mikael will tell you','Om en reparation kostar mer än instrumentet är värt säger Mikael det')}</h2>
+<h2>{e('If a repair would cost more than the instrument is worth, Mikael will tell you','Mikael säger till om en reparation inte lönar sig')}</h2>
 {price(PRICES[lang])}
 <p>{e('Urgent work comes first. If you have a concert tonight, call.','Akuta jobb går före. Har du konsert i kväll, ring.')}</p>
 <div><a class="btn" href="service.html">{e('What Mikael repairs','Vad Mikael reparerar')}</a></div>
@@ -322,8 +322,8 @@ def instruments(lang):
 {mark('right:-190px;top:-60px;width:680px;height:680px;opacity:.05')}
 <div class="wrap duo">
 <div class="stack"><h2>{e('New instruments','Nya instrument')}</h2>
-{ps(e(['Mikael makes eight to ten violins, four or five violas and two cellos a year. The violins and violas follow Guarneri, Stradivari and other models. The cellos follow Matteo Goffriller.','He buys only wood that is at least fifty years old, chosen for low density. The varnish differs from model to model.'],
-      ['Mikael bygger åtta till tio fioler, fyra till fem altfioler och två cellor om året. Fiolerna och altfiolerna följer Guarneri, Stradivari och andra modeller. Cellorna följer Matteo Goffriller.','Han köper bara trä som är minst femtio år gammalt och väljer det för den låga densiteten. Lacken skiljer sig mellan modellerna.']))}</div>
+{ps(e(['Mikael makes eight to ten violins, four or five violas and two cellos a year. The violins and violas follow Guarneri, Stradivari and other models. He builds cellos after Goffriller, Montagnana and Stradivari.','He buys only wood that is at least 30 years old, chosen for low density. The varnish differs from model to model.'],
+      ['Mikael bygger åtta till tio fioler, fyra till fem altfioler och två cellor om året. Fiolerna och altfiolerna följer Guarneri, Stradivari och andra modeller. Cello bygger Mikael efter modell av Goffriller, Montagnana och Stradivari.','Han köper bara trä som är minst 30 år gammalt och väljer det för den låga densiteten. Lacken skiljer sig mellan modellerna.']))}</div>
 <div class="stack"><h2>{e('Older master instruments','Äldre mästarinstrument')}</h2>
 {ps(e(['Mikael also sells older master instruments at different price levels. Call or write and ask what is in the workshop now.'],['Mikael säljer även äldre mästarinstrument i olika prisklasser. Ring eller skriv och fråga vad som finns i verkstaden just nu.']))}</div>
 </div>
@@ -402,7 +402,7 @@ def service(lang):
 <div class="wrap duo">
 <div class="stack"><h2>{e('Common work','Vanliga arbeten')}</h2>{ul(e(['Planing the fingerboard','New soundpost or bridge','Peg adjustment','Cleaning','Tonal adjustment','Regluing open seams between ribs and top','Bow rehair and bow repair'],['Hyvling av greppbrädan','Ny ljudpinne eller nytt stall','Justering av stämskruvar','Rengöring','Klangjustering','Limning av öppningar mellan sarg och lock','Omtagling och reparation av stråkar']))}
 <h2 style="padding-top:34px">{e('Free assessment','Kostnadsfri bedömning')}</h2>
-{ps([e('Having an instrument assessed is free. Call and describe what is wrong, and Mikael can tell you what affects the price.','Det kostar inget att få ett instrument bedömt. Ring och berätta vad som är fel, så säger Mikael vad som påverkar priset.')])}</div>
+{ps([e('Having an instrument assessed is free. It cannot be done over the phone. Book a time and bring the instrument in, and Mikael will go through what needs to be done.','Det kostar inget att få ett instrument bedömt. Det går inte att göra på telefon. Boka en tid och kom in med instrumentet, så går Mikael igenom vad som behöver göras.')])}</div>
 <div class="stack"><h2>{e('Larger work','Större arbeten')}</h2>{ul(e(['Cracks','Neck resets','Soundpost patches'],['Sprickor','Omsättning av hals','Ljudpinnefoder']))}
 <h2 style="padding-top:34px">{e('Waiting time','Väntetid')}</h2>
 {ps([e('The waiting time is between one day and a few weeks. Urgent work comes first. If you need the instrument for a concert the same day, call.','Väntetiden är mellan en dag och några veckor. Akuta jobb går före. Behöver du instrumentet till en konsert samma dag, ring.')])}</div>
@@ -413,7 +413,7 @@ def service(lang):
 <div class="wrap half">
 {img(lang,'v-mikael-ruler.jpg',e('Mikael Karpati checks the edge of a piece of wood with a steel ruler','Mikael Karpati kontrollerar kanten på ett trästycke med en stållinjal'),style='height:auto;aspect-ratio:16/9')}
 <div class="stack"><h2>{e('When a repair is not worth it','När en reparation inte lönar sig')}</h2>
-{ps([e('If a repair would cost much more than the instrument is worth, Mikael says so. Sometimes it is better to buy another instrument, new or used.','Om en reparation kostar mycket mer än instrumentet är värt säger Mikael det. Ibland är det bättre att köpa ett annat instrument, nytt eller begagnat.')])}
+{ps([e('If a repair would cost much more than the instrument is worth, Mikael says so. Sometimes it is better to buy another instrument, new or used.','Ibland kostar reparationen mer än instrumentet är värt. Då säger Mikael det. Det kan vara bättre att köpa ett annat instrument, nytt eller begagnat.')])}
 <div><a class="btn" href="instrumentsales.html">{e('Violins, violas and cellos','Fioler, altfioler och cello')}</a></div>
 {e('<div style="padding-top:26px">'+quote('Crack in my Italian violin was repaired with great skill and compassion and interst to preserve the originality of the instrument.','Jan Huggare')+'</div>','')}</div>
 </div>
@@ -427,8 +427,8 @@ def service(lang):
 def about(lang):
     e = lambda a, b: pick(lang, a, b)
     b = head(lang,'about','ebony',e('Mikael Karpati, violin maker in Stockholm since 2002','Mikael Karpati, fiolbyggare i Stockholm sedan 2002'),
-      e(['Mikael began in 1995 with the violin maker Jan Larsson in Lima, Dalarna, and stayed for three years. In 1998 he worked in Cremona under Giorgio Grisales and Edgar Russ. From 1999 to 2001 he worked in Australia with John Simmers.','In 2000 he received a prize from the Royal Swedish Academy of Music. He opened his own workshop in 2002.'],
-        ['Mikael började 1995 hos fiolbyggaren Jan Larsson i Lima, Dalarna, och stannade i tre år. 1998 arbetade han i Cremona hos Giorgio Grisales och Edgar Russ. Mellan 1999 och 2001 arbetade han i Australien hos John Simmers.','År 2000 fick han pris från Kungliga Musikaliska Akademien. Han öppnade egen verkstad 2002.']),
+      e(['Mikael began in 1995 with the violin maker Jan Larsson in Lima, Dalarna, and stayed for three and a half years. In 1998 he worked in Cremona under Giorgio Grisales and Edgar Russ. From 1999 to 2001 he worked in Australia with John Simmers.','In 2000 he received a prize from the Royal Swedish Academy of Music. He opened his own workshop in 2002.'],
+        ['Mikael började 1995 hos fiolbyggaren Jan Larsson i Lima, Dalarna, och stannade i tre och ett halvt år. 1998 arbetade han i Cremona hos Giorgio Grisales och Edgar Russ. Mellan 1999 och 2001 arbetade han i Australien hos John Simmers.','År 2000 fick han pris från Kungliga Musikaliska Akademien. Han öppnade egen verkstad 2002.']),
       img(lang,'v-mikael-cello.jpg',e('Mikael Karpati beside an unvarnished cello, violins on the wall behind him','Mikael Karpati bredvid en olackad cello, med fioler på väggen bakom'),eager=True,style='object-position:50% 40%'),
       '', bg(lang,'outline','left:-420px;top:60px;height:1200px;transform:rotate(-14deg);opacity:.11'))
     b += f'''
@@ -436,7 +436,7 @@ def about(lang):
 <section class="sec papper">
 {bg(lang,'scroll','left:-250px;top:-60px;height:640px;opacity:.13')}
 <div class="wrap listen">
-{e('<h2>What he listens for</h2><blockquote class="big">“How far it carries in the hall, evenness across the range, the overtones. That’s what I listen for.”</blockquote>','<h2>Vad han lyssnar efter</h2><p class="big">Hur långt instrumentet bär ut i salen, om ljudet är jämnt och hur övertonerna låter.</p>')}
+{e('<h2>What he listens for</h2><blockquote class="big">“How far it carries in the hall, evenness across the range, the overtones. That’s what I listen for.”</blockquote>','<h2>Vad han lyssnar efter</h2><p class="big">Ljudet ska vara jämnt och kraftfullt, bära långt ut i salen och ha fina övertoner.</p>')}
 {ps([e('A new instrument should feel played in from the start. Mikael puts that down largely to the wood, and he takes his time choosing it.','Ett nytt instrument ska kännas inspelat från början. Det beror till stor del på träet, säger Mikael, och han tar tid på sig att välja det.')])}
 </div>
 </section>
@@ -445,15 +445,15 @@ def about(lang):
 <div class="wrap half">
 {img(lang,'k-plane.jpg',e('Small brass plane on a spruce top, beside the purfling','Liten mässingshyvel på ett granlock, bredvid inläggningen'),'square')}
 <div class="stack"><h2>{e('Wood and varnish','Trä och lack')}</h2>
-{ps(e(['The spruce comes from the Alps, the maple from Bosnia and Transylvania. It is between fifty and a hundred and fifty years old.','Before varnishing, the wood is treated with mineral salts. Mikael makes most of his varnish himself, from cold-pressed linseed oil and natural tree resins. He follows the way Stradivari worked in eighteenth-century Cremona.'],
- ['Granen kommer från Alperna, lönnen från Bosnien och Transsylvanien. Träet är mellan femtio och hundrafemtio år gammalt.','Före lackningen behandlas det med mineralsalter. Mikael gör det mesta av lacken själv, av kallpressad linolja och naturliga hartser. Han följer Stradivaris sätt att arbeta i 1700-talets Cremona.']))}</div>
+{ps(e(['The spruce comes from the Alps, the maple from Bosnia and Transylvania. It is between 30 and 150 years old.','Before varnishing, Mikael treats the wood with mineral salts. He makes most of the varnish himself, from cold-pressed linseed oil and natural tree resins. He follows the way Stradivari worked in eighteenth-century Cremona.'],
+ ['Granen kommer från Alperna, lönnen från Bosnien och Transsylvanien. Träet är mellan 30 och 150 år gammalt.','Innan instrumentet lackas behandlar Mikael träet med mineralsalter. Det mesta av lacken gör han själv, av kallpressad linolja och naturliga hartser. Han följer Stradivaris sätt att arbeta i 1700-talets Cremona.']))}</div>
 </div>
 </section>
 <section class="sec lack">
 <div class="wrap half">
 <div class="stack"><h2>{e('The workshop','Verkstaden')}</h2>
 {ps([e('Mikael usually works alone. The workshop is on Bollhusgränd in the Old Town, near the Royal Palace.','Mikael arbetar oftast ensam. Verkstaden ligger på Bollhusgränd i Gamla stan, nära Slottet.')])}</div>
-{img(lang,'v-mikael-plane.jpg',e('Mikael Karpati planes the edge of a piece of wood in the workshop','Mikael Karpati hyvlar kanten på ett trästycke i verkstaden'),style='height:auto;aspect-ratio:16/10')}
+{img(lang,'s-mikael-hyvlar.jpg',e('Mikael Karpati planes the edge of a piece of wood in the workshop','Mikael Karpati hyvlar kanten på ett trästycke i verkstaden'),style='height:auto;aspect-ratio:16/10')}
 </div>
 </section>
 {visit(lang)}
@@ -474,7 +474,7 @@ def gallery(lang):
 <div class="wrap gals">
 {grp(e('The workshop on Bollhusgränd','Verkstaden på Bollhusgränd'),'g3',[('v-doorway-half.jpg',e('Mikael Karpati in the workshop doorway, looking at a violin','Mikael Karpati i verkstadens dörr, tittar på en fiol')),('v-front.jpg',e('Front of a violin on the workbench','Framsidan av en fiol på arbetsbänken')),('v-mikael-violin.jpg',e('Mikael Karpati outside the workshop with a violin','Mikael Karpati utanför verkstaden med en fiol'))])}
 {grp(e('Mikael at the workbench','Mikael vid arbetsbänken'),'g3',[('g-hyvla.jpg',e('Mikael Karpati planes the edge of a piece of wood','Mikael Karpati hyvlar kanten på ett trästycke'),'full-hyvla.jpg'),('g-linjal.jpg',e('Mikael Karpati sights along a steel ruler','Mikael Karpati siktar längs en stållinjal'),'full-linjal.jpg'),('g-limma.jpg',e('Mikael Karpati brushes glue on two pieces of wood','Mikael Karpati penslar lim på två trästycken'),'full-limma.jpg')])}
-{grp(e('Mikael building a cello, in the earlier workshop on Baggensgatan','Mikael bygger en cello, i den tidigare verkstaden på Baggensgatan'),'g2 even',[('v-cello-bench-crop.jpg',e('Mikael Karpati leaning over an unvarnished cello body','Mikael Karpati lutad över en olackad cellokropp')),('v-cello-neck.jpg',e('Mikael Karpati holding the neck beside the cello body','Mikael Karpati håller halsen bredvid cellokroppen'))])}
+{grp(e('Mikael setting the neck of a cello, after a model by Goffriller','Mikael gör en halsinsättning på en cello, efter modell av Goffriller'),'g2 even',[('v-cello-bench-crop.jpg',e('Mikael Karpati leaning over an unvarnished cello body','Mikael Karpati lutad över en olackad cellokropp')),('v-cello-neck.jpg',e('Mikael Karpati holding the neck beside the cello body','Mikael Karpati håller halsen bredvid cellokroppen'))])}
 {grp(e('Scroll','Snäcka'),'g3',[('v-scroll.jpg',e('Scroll and pegs of a violin seen from behind','Snäcka och stämskruvar på en fiol, bakifrån')),('v-scroll-shavings.jpg',e('Carved cello scroll among wood shavings','Skuren cellosnäcka bland hyvelspån')),('v-d-scroll.jpg',e('Scroll of a varnished violin in profile','Snäckan på en lackad fiol, i profil'),'full-scroll.jpg')])}
 {grp(e('F-hole','F-hål'),'g2',[('g-etikett.jpg',e('F-hole of a varnished violin with the label Mikael Sandor Karpati, Anno 2020, visible inside','F-hål på en lackad fiol där etiketten Mikael Sandor Karpati, Anno 2020, syns inuti'),'full-etikett.jpg'),('k-fholes-pair.jpg',e('F-holes of three varnished violins','F-hål på tre lackade fioler'))])}
 {grp(e('Bridge and tools','Stall och verktyg'),'g2',[('v-bridge-stamped.jpg',e('Bridge stamped Mikael Karpati','Stall med stämpeln Mikael Karpati')),('g-hyvlar.jpg',e('Two small brass planes and a wood shaving on the workbench','Två små mässingshyvlar och en träspån på arbetsbänken'),'full-hyvlar.jpg')])}

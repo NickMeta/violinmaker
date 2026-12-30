@@ -418,7 +418,7 @@
       [
        "ol",
        [
-        "<strong>The material:</strong> Handmade violins are built from wood chosen carefully for how it sounds. Karpati uses wood that is 50 to 150 years old. Wood that has been left for so long has a tone that is hard to find in cheaper instruments.",
+        "<strong>The material:</strong> Handmade violins are built from wood chosen carefully for how it sounds. Karpati uses wood that is 30 to 150 years old. Wood that has been left for so long has a tone that is hard to find in cheaper instruments.",
         "<strong>The craft:</strong> Each instrument is carved, shaped and varnished by hand. The maker can adapt the work to each piece of wood, and a machine cannot.",
         "<strong>The sound:</strong> The maker adjusts each instrument to balance warmth, clarity and projection. It takes time, and you can hear it.",
         "<strong>Value over time:</strong> An instrument by an established maker can hold its value and sometimes gain in value. This applies above all to older and rare instruments."
@@ -494,7 +494,7 @@
       [
        "ol",
        [
-        "<strong>Materialet:</strong> Handgjorda fioler byggs av trä som väljs noga för hur det klingar. Karpati använder trä som är 50 till 150 år gammalt. Trä som har fått ligga så länge har en klang som är svår att hitta i billigare instrument.",
+        "<strong>Materialet:</strong> Handgjorda fioler byggs av trä som väljs noga för hur det klingar. Karpati använder trä som är 30 till 150 år gammalt. Trä som har fått ligga så länge har en klang som är svår att hitta i billigare instrument.",
         "<strong>Hantverket:</strong> Varje instrument snidas, formas och lackas för hand. Fiolbyggaren kan anpassa arbetet efter varje träbit, och det kan inte en maskin.",
         "<strong>Ljudet:</strong> Fiolbyggaren justerar varje instrument för att få balans mellan värme, klarhet och bärkraft. Det tar tid, och det hörs.",
         "<strong>Värdet över tid:</strong> Ett instrument av en etablerad fiolbyggare kan behålla sitt värde och ibland öka i värde. Det gäller framför allt äldre och sällsynta instrument."
@@ -963,11 +963,11 @@
      "f": []
     },
     {
-     "h": "Wood that is 50 to 150 years old",
+     "h": "Wood that is 30 to 150 years old",
      "b": [
       [
        "p",
-       "The age of the wood matters to Karpati. He uses wood that is between 50 and 150 years old and chooses it for its low density."
+       "The age of the wood matters to Karpati. He uses wood that is between 30 and 150 years old and chooses it for its low density."
       ],
       [
        "p",
@@ -1032,11 +1032,11 @@
      "f": []
     },
     {
-     "h": "Trä som är 50 till 150 år gammalt",
+     "h": "Trä som är 30 till 150 år gammalt",
      "b": [
       [
        "p",
-       "Träets ålder är viktig för Karpati. Han använder trä som är mellan 50 och 150 år gammalt och väljer det för den låga densiteten."
+       "Träets ålder är viktig för Karpati. Han använder trä som är mellan 30 och 150 år gammalt och väljer det för den låga densiteten."
       ],
       [
        "p",
@@ -1885,7 +1885,7 @@
       ],
       [
        "p",
-       "The spruce comes from the Alps and the maple from Bosnia and Transylvania. The wood is 50 to 150 years old."
+       "The spruce comes from the Alps and the maple from Bosnia and Transylvania. The wood is 30 to 150 years old."
       ]
      ],
      "f": [
@@ -1977,7 +1977,7 @@
       ],
       [
        "p",
-       "Granen kommer från Alperna och lönnen från Bosnien och Transsylvanien. Träet är 50 till 150 år gammalt."
+       "Granen kommer från Alperna och lönnen från Bosnien och Transsylvanien. Träet är 30 till 150 år gammalt."
       ]
      ],
      "f": [
