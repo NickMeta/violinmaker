@@ -5,7 +5,7 @@ import glob, os, posixpath, re, shutil, sys
 from urllib.parse import unquote
 OUT = sys.argv[1]; PUB = OUT + '/public'; SITE = 'https://www.karpati-violins.com'; TEST = 'https://nickmeta.github.io/violinmaker'
 shutil.rmtree(PUB, ignore_errors=True); os.makedirs(PUB); used = set()
-PICS = 'https://karpati-violins.com'   # link pictures. Change to SITE when www answers from Cloudflare (Wix still held www on 30 Dec 2026)
+PICS = SITE   # link pictures
 def fix(page):
     base = posixpath.dirname('/verde/' + page)
     def one(u):
